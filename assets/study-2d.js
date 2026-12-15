@@ -83,6 +83,32 @@
       const g = c.createGain(); g.gain.value = 0.09;
       src.connect(flt).connect(g).connect(c.destination); src.start();
     },
+    shutterMotor(force) {
+      if (!this.on && !force) return;
+      const c = this.ensure(); if (!c) return;
+      const t = c.currentTime;
+      // 1) 机械快门咔嚓
+      const b1 = c.createBuffer(1, Math.floor(c.sampleRate * 0.035), c.sampleRate);
+      const d1 = b1.getChannelData(0);
+      for (let i = 0; i < d1.length; i++) d1[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d1.length * 0.18));
+      const s1 = c.createBufferSource(); s1.buffer = b1;
+      const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 2600;
+      const g1 = c.createGain(); g1.gain.value = 0.16;
+      s1.connect(f1).connect(g1).connect(c.destination); s1.start(t);
+      // 2) 电动卷片马达滋——（0.42s）
+      const o = c.createOscillator(), g2 = c.createGain(), f2 = c.createBiquadFilter();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(165, t + 0.05);
+      o.frequency.linearRampToValueAtTime(195, t + 0.32);
+      o.frequency.linearRampToValueAtTime(125, t + 0.48);
+      f2.type = 'lowpass'; f2.frequency.value = 720;
+      g2.gain.setValueAtTime(0.0001, t + 0.04);
+      g2.gain.linearRampToValueAtTime(0.045, t + 0.08);
+      g2.gain.setValueAtTime(0.045, t + 0.36);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.49);
+      o.connect(f2).connect(g2).connect(c.destination);
+      o.start(t + 0.05); o.stop(t + 0.5);
+    },
     toggleRain() {
       const c = this.ensure(); if (!c) return false;
       if (this.rainOn && this.rainNode) { try { this.rainNode.stop(); } catch {} this.rainNode = null; this.rainOn = false; return false; }
@@ -746,92 +772,225 @@
           );
         }
 
-        // 6) 转场 3：关于我 → 作品长廊（魔术师开扇甩牌 → 3D 弧形展台 + 机械翻牌序号 → 末端立起变书脊）
+        // 6) 转场 3：Blender 5.0 Cycles 复古拍立得 × 滚轮/快门吐相纸 + 甩一甩显影 + 桌面自由拖拽 + 3D 翻面
         const projCards = document.getElementById('projCards');
         if (projCards && workStage) {
-          const cards = [...projCards.querySelectorAll('.card')];
-          if (cards.length > 1) {
-            projCards.classList.add('rail-mode');
-            const vp = document.createElement('div'); vp.className = 'rail-viewport';
-            const wmWrap = document.createElement('div'); wmWrap.className = 'rail-wm-wrap';
-            const wmReel = document.createElement('div'); wmReel.className = 'rail-wm-reel';
-            wmReel.innerHTML = cards.map((_, i) => `<span>${String(i + 1).padStart(2, '0')}</span>`).join('');
-            wmWrap.appendChild(wmReel);
-            projCards.parentNode.insertBefore(vp, projCards);
-            vp.append(wmWrap, projCards);
+          const rawCards = [...projCards.querySelectorAll('.card')];
+          const projects = rawCards.map((c, i) => ({
+            idx: i + 1,
+            name: (c.querySelector('h3')?.textContent || '').trim(),
+            tag: (c.querySelector('.tag')?.textContent || 'Code').trim(),
+            desc: (c.querySelector('p')?.textContent || '').trim(),
+            link: c.getAttribute('href') || 'https://github.com/qiyuechen0929'
+          }));
 
-            const workHead = workStage.querySelector('.sec-head');
-            let counterEl = null;
-            if (workHead) {
-              counterEl = document.createElement('span'); counterEl.className = 'rail-counter';
-              counterEl.innerHTML = `<b>01</b> / ${String(cards.length).padStart(2, '0')}`;
-              workHead.appendChild(counterEl);
-            }
-            const hint = document.createElement('div'); hint.className = 'rail-hint';
-            hint.innerHTML = '<span>滚轮推进或直接横向拖拽长廊</span><span>3D FAN-OUT & PERSPECTIVE RAIL</span>';
-            vp.after(hint);
+          if (projects.length) {
+            projCards.classList.add('polaroid-hidden');
+            const studio = document.createElement('div');
+            studio.className = 'polaroid-studio';
+            studio.innerHTML = `
+              <div class="polaroid-cam-col">
+                <div class="polaroid-cam-box">
+                  <img id="polaroid-seq-img" src="assets/polaroid/p_00.webp" alt="复古拍立得相机">
+                  <div class="polaroid-flash" id="polaroid-flash"></div>
+                  <button type="button" class="polaroid-shutter-hit" id="polaroid-shutter-hit" data-ctx="SHUTTER 咔嚓" aria-label="按下拍立得红色快门"></button>
+                </div>
+                <div class="polaroid-controls">
+                  <button type="button" class="p-btn primary" id="p-shoot-btn">按下快门出片</button>
+                  <button type="button" class="p-btn ghost" id="p-burst-btn">全部连拍</button>
+                </div>
+                <div class="p-film-meta">FILM <b id="p-film-cnt">00</b> / ${String(projects.length).padStart(2, '0')} · 晃动相纸可加速显影</div>
+              </div>
+              <div class="polaroid-desk" id="polaroid-desk">
+                <div class="polaroid-desk-empty">
+                  <span>按下左侧红色快门，或继续往下滚动滚轮</span>
+                  <span>相纸吐出后可自由拖拽 · 晃动加速显影 · 点击翻面看笔记</span>
+                </div>
+              </div>
+            `;
+            projCards.parentNode.insertBefore(studio, projCards);
 
-            const stepW = 378, maxShift = (cards.length - 1) * stepW;
-            let railProg = 0, dragOffset = 0, isDrag = false, dragStartX = 0, dragStartOff = 0;
+            const seqImg = studio.querySelector('#polaroid-seq-img');
+            const flashEl = studio.querySelector('#polaroid-flash');
+            const desk = studio.querySelector('#polaroid-desk');
+            const cntEl = studio.querySelector('#p-film-cnt');
+            const shootBtn = studio.querySelector('#p-shoot-btn');
+            const burstBtn = studio.querySelector('#p-burst-btn');
+            const hitBtn = studio.querySelector('#polaroid-shutter-hit');
 
-            function layoutRail(p) {
-              // 0 ~ 0.14：开扇甩牌阶段；0.14 ~ 0.88：弧形巡航阶段；0.88 ~ 1.0：合拢立起准备接书架
-              const fanT = Math.min(1, p / 0.14);
-              const cruiseP = Math.max(0, Math.min(1, (p - 0.14) / 0.74));
-              const foldT = Math.max(0, (p - 0.88) / 0.12);
+            // 预加载 24 帧透明 WebP 序列帧
+            const FRAME_COUNT = 24;
+            const frameSrcs = Array.from({ length: FRAME_COUNT }, (_, i) => `assets/polaroid/p_${String(i).padStart(2, '0')}.webp`);
+            frameSrcs.forEach((u) => { const im = new Image(); im.src = u; });
 
-              const totalX = Math.max(0, Math.min(maxShift, cruiseP * maxShift + dragOffset));
-              const skew = Math.max(-5, Math.min(5, scrollVel * -0.11));
-              projCards.style.transform = `translate3d(${-totalX.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+            const PALETTES = [
+              ['#2d241c', '#18130e'], ['#20302b', '#121b18'], ['#38231c', '#1e120e'], ['#252a36', '#14171f'],
+              ['#33281d', '#1c150f'], ['#2b2330', '#17121a'], ['#223026', '#131b15'], ['#36261d', '#1d140f']
+            ];
+            let shotIdx = 0, topZ = 10, bonusShot = false;
 
-              const activeIdx = Math.round(totalX / stepW);
-              wmReel.style.transform = `translateY(${-activeIdx}em)`;
-              if (counterEl) counterEl.innerHTML = `<b>${String(activeIdx + 1).padStart(2, '0')}</b> / ${String(cards.length).padStart(2, '0')}`;
+            function ejectPhoto(proj, isBonus) {
+              desk.classList.add('has-shots');
+              flashEl.classList.remove('pop'); void flashEl.offsetWidth; flashEl.classList.add('pop');
+              SFX.shutterMotor(true);
 
-              cards.forEach((c, i) => {
-                const dist = (i * stepW - totalX) / stepW;
-                const abs = Math.abs(dist);
-                // 开扇阶段：卡片从叠在一起展开
-                const stackPull = (1 - fanT) * (-i * 220);
-                const fanRot = (1 - fanT) * ((i - 1) * 5);
-                // 末端立起：卡片变窄微转准备接书架
-                const standX = foldT * 0.24;
-                const rotY = Math.max(-28, Math.min(28, dist * -15 - foldT * 26));
-                const scX = Math.max(0.68, (1.03 - abs * 0.11) * (1 - standX));
-                const scY = Math.max(0.86, 1.03 - abs * 0.11);
-                const op = Math.max(0.42, 1 - abs * 0.3);
-                const bl = abs < 0.38 ? 0 : Math.min(2, (abs - 0.38) * 1.3);
-                c.style.transform = `translate3d(${stackPull.toFixed(1)}px, 0, 0) rotate(${fanRot.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
-                c.style.opacity = op.toFixed(2);
-                c.style.filter = bl > 0.05 ? `blur(${bl.toFixed(1)}px)` : 'none';
-                c.classList.toggle('focus', abs < 0.45 && fanT > 0.7);
+              const card = document.createElement('div');
+              card.className = 'p-shot';
+              card.style.zIndex = String(++topZ);
+              const pal = PALETTES[(proj.idx - 1) % PALETTES.length];
+              // 初始位置在左侧靠近相机出片口，随后飞落到桌面自然位置
+              card.style.left = '-140px';
+              card.style.top = '180px';
+              card.style.transform = 'scale(0.65) rotate(-14deg)';
+              card.innerHTML = `
+                <div class="p-shot-inner">
+                  <div class="p-face p-front">
+                    <div class="p-img-win" style="--p-c1:${pal[0]};--p-c2:${pal[1]};--dev:0">
+                      <div class="pw-top"><span>#${String(proj.idx).padStart(2, '0')}</span><span>${proj.tag}</span></div>
+                      <h4>${proj.name}</h4>
+                      <div class="pw-desc">${proj.desc}</div>
+                      <div class="p-dev-badge">显影中 · 晃动加速</div>
+                    </div>
+                    <div class="p-chin">
+                      <b>${proj.name}</b>
+                      <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
+                    </div>
+                  </div>
+                  <div class="p-face p-back">
+                    <div class="pb-head"><span>PROJECT #${String(proj.idx).padStart(2, '0')}</span><span>${proj.tag}</span></div>
+                    <p>${proj.desc}</p>
+                    <div class="pb-foot">
+                      <a href="${proj.link}" target="_blank" rel="noopener">GitHub 打开 ↗</a>
+                      <button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              desk.appendChild(card);
+
+              // 计算自然散落桌面坐标（4列×2行微随机，不超出桌面）
+              const idx = proj.idx - 1;
+              const col = idx % 4, row = Math.floor(idx / 4);
+              const deskW = Math.max(460, desk.clientWidth - 224);
+              const targetX = isBonus ? deskW * 0.42 : Math.round((col / 3) * deskW + (Math.random() - 0.5) * 26);
+              const targetY = isBonus ? 120 : Math.round(24 + row * 218 + (Math.random() - 0.5) * 22);
+              const rot = ((idx % 2 === 0 ? -1 : 1) * (1.8 + Math.random() * 4.2)).toFixed(1);
+
+              requestAnimationFrame(() => {
+                card.style.left = Math.max(10, Math.min(deskW, targetX)) + 'px';
+                card.style.top = Math.max(10, targetY) + 'px';
+                card.style.transform = `scale(1) rotate(${rot}deg)`;
               });
-            }
-            layoutRail(0);
 
+              // 自动显影 + 鼠标晃动（Shake-to-Develop）加速显影！
+              const winEl = card.querySelector('.p-img-win');
+              let dev = 0, lastMx = 0, lastMy = 0;
+              const devTimer = setInterval(() => {
+                dev = Math.min(1, dev + 0.045);
+                winEl.style.setProperty('--dev', dev.toFixed(3));
+                if (dev >= 1) clearInterval(devTimer);
+              }, 110);
+
+              card.addEventListener('pointermove', (e) => {
+                if (dev < 1 && lastMx) {
+                  const speed = Math.hypot(e.clientX - lastMx, e.clientY - lastMy);
+                  if (speed > 8) {
+                    dev = Math.min(1, dev + speed * 0.008);
+                    winEl.style.setProperty('--dev', dev.toFixed(3));
+                    if (dev >= 1) { clearInterval(devTimer); unlock('polaroid', '甩拍立得加速显影'); }
+                  }
+                }
+                lastMx = e.clientX; lastMy = e.clientY;
+              });
+
+              // 3D 翻面按钮
+              card.querySelectorAll('[data-flip]').forEach((fb) => {
+                fb.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  card.classList.toggle('flipped');
+                  card.style.zIndex = String(++topZ);
+                  SFX.paperSlap();
+                });
+              });
+
+              // 桌面自由拖拽相纸
+              let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+              card.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button, a')) return;
+                dragging = true;
+                card.style.zIndex = String(++topZ);
+                card.classList.add('dragging');
+                sx = e.clientX; sy = e.clientY;
+                sl = parseFloat(card.style.left) || 0;
+                st = parseFloat(card.style.top) || 0;
+                card.setPointerCapture(e.pointerId);
+              });
+              card.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                card.style.left = (sl + e.clientX - sx) + 'px';
+                card.style.top = (st + e.clientY - sy) + 'px';
+              });
+              const endDrag = () => { if (!dragging) return; dragging = false; card.classList.remove('dragging'); };
+              card.addEventListener('pointerup', endDrag);
+              card.addEventListener('pointercancel', endDrag);
+            }
+
+            function shootNext(isUserClick) {
+              if (shotIdx < projects.length) {
+                ejectPhoto(projects[shotIdx], false);
+                shotIdx++;
+                cntEl.textContent = String(shotIdx).padStart(2, '0');
+                if (shotIdx >= projects.length) shootBtn.textContent = '再按快门（彩蛋）';
+              } else if (!bonusShot && isUserClick) {
+                bonusShot = true;
+                ejectPhoto({
+                  idx: projects.length + 1,
+                  name: '胶卷拍完啦',
+                  tag: 'FILM 08/08',
+                  desc: '这盒胶卷已经全部拍完，更多折腾中的源码与实验都在我的 GitHub 主页。',
+                  link: 'https://github.com/qiyuechen0929'
+                }, true);
+                shootBtn.textContent = '装一盒新胶卷';
+                showToast('胶卷拍完啦 — 已加印彩蛋相纸');
+              } else if (isUserClick) {
+                // 重新装卷
+                desk.querySelectorAll('.p-shot').forEach((s) => s.remove());
+                desk.classList.remove('has-shots');
+                shotIdx = 0; bonusShot = false;
+                cntEl.textContent = '00';
+                shootBtn.textContent = '按下快门出片';
+                SFX.click();
+              }
+            }
+
+            shootBtn.addEventListener('click', () => shootNext(true));
+            hitBtn.addEventListener('click', () => shootNext(true));
+            burstBtn.addEventListener('click', () => {
+              const iv = setInterval(() => {
+                if (shotIdx >= projects.length) { clearInterval(iv); return; }
+                shootNext(false);
+              }, 260);
+            });
+
+            // 滚轮驱动：前 25% 丝滑旋转拍立得机身（24帧 Cycles WebP），后 75% 随滚轮自动逐张吐相纸！
             ST.create({
               trigger: '#work', scroller: '#site',
-              start: 'top top', end: 'bottom bottom', scrub: true,
-              onUpdate: (self) => { railProg = self.progress; layoutRail(railProg); }
+              start: 'top 80%', end: 'bottom bottom', scrub: true,
+              onUpdate: (self) => {
+                const fIdx = Math.min(FRAME_COUNT - 1, Math.floor(Math.min(1, self.progress * 2.2) * (FRAME_COUNT - 1)));
+                if (seqImg.dataset.f !== String(fIdx)) {
+                  seqImg.dataset.f = String(fIdx);
+                  seqImg.src = frameSrcs[fIdx];
+                }
+                const wantShots = Math.min(projects.length, Math.floor(Math.max(0, (self.progress - 0.14) / 0.78) * projects.length));
+                while (shotIdx < wantShots) shootNext(false);
+              }
             });
-            // 作品页压退
+
             gsap.to(workStage, {
               scale: 0.94, opacity: 0.55, ease: 'none',
               scrollTrigger: { trigger: '#life', scroller: '#site', start: 'top bottom', end: 'top top', scrub: true }
             });
-
-            vp.addEventListener('pointerdown', (e) => {
-              if (e.target.closest('a')) return;
-              isDrag = true; dragStartX = e.clientX; dragStartOff = dragOffset;
-              vp.classList.add('dragging'); vp.setPointerCapture(e.pointerId);
-            });
-            vp.addEventListener('pointermove', (e) => {
-              if (!isDrag) return;
-              dragOffset = dragStartOff + (dragStartX - e.clientX) * 1.15;
-              layoutRail(railProg);
-            });
-            const endDrag = () => { isDrag = false; vp.classList.remove('dragging'); };
-            vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
           }
         }
 
