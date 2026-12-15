@@ -442,23 +442,39 @@
     const noteSec = document.createElement('section');
     noteSec.className = 'sec'; noteSec.id = 'notes-sec'; noteSec.setAttribute('data-nav', '便签');
     noteSec.innerHTML = `
-      <div class="sec-head rv in"><span class="idx">05</span><h2>桌角便签墙</h2><p>GUESTBOOK</p></div>
-      <div class="cork-grid">
-        <form class="cork-composer" id="cork-form">
-          <label for="cork-text">留一张便签（会同步出现在 3D 书房的书桌上）</label>
-          <textarea id="cork-text" maxlength="160" placeholder="写点什么都行 —— 路过打招呼、吐槽、或者留一句你喜欢的句子..." required></textarea>
-          <div style="margin-top:10px"><input type="text" id="cork-name" maxlength="24" placeholder="署名（选填，默认 路过的访客）"></div>
-          <div class="cork-row">
-            <div class="paper-swatches" id="paper-swatches">
-              <button type="button" class="paper-swatch on" data-tone="p-cream" style="background:#f7ecc8" title="奶油黄"></button>
-              <button type="button" class="paper-swatch" data-tone="p-kraft" style="background:#e8d5b7" title="牛皮纸"></button>
-              <button type="button" class="paper-swatch" data-tone="p-sage"  style="background:#d6e4da" title="青瓷绿"></button>
-              <button type="button" class="paper-swatch" data-tone="p-rose"  style="background:#eed8d4" title="复古粉"></button>
+      <div class="sec-head rv in"><span class="idx">06</span><h2>桌角访客手记簿</h2><p>GUESTBOOK · 3D</p></div>
+      <div class="guestbook-scene">
+        <div class="guestbook-3d" id="guestbook-3d">
+          <div class="gb-ribbon" aria-hidden="true"></div>
+          <div class="gb-cover" id="gb-cover" aria-hidden="true">
+            <div class="gb-cover-front">
+              <div class="gbc-frame">
+                <h3>书房访客簿</h3>
+                <small>CHENQIYUE · STUDY LOG</small>
+              </div>
             </div>
-            <button type="submit" class="cork-submit" id="cork-btn">拍到墙上</button>
+            <div class="gb-cover-back"></div>
           </div>
-        </form>
-        <div class="cork-board" id="cork-board"></div>
+          <div class="gb-left">
+            <form class="cork-composer" id="cork-form" style="--pad-bg:#f7ecc8">
+              <label for="cork-text">写一张纸条撕下贴进手记（同步 3D 书房桌面）</label>
+              <textarea id="cork-text" maxlength="160" placeholder="写点什么都行 —— 路过打招呼、吐槽、或者留一句你喜欢的句子..." required></textarea>
+              <div style="margin-top:10px"><input type="text" id="cork-name" maxlength="24" placeholder="署名（选填，默认 路过的访客）"></div>
+              <div class="cork-row">
+                <div class="paper-swatches" id="paper-swatches">
+                  <button type="button" class="paper-swatch on" data-tone="p-cream" data-hex="#f7ecc8" style="background:#f7ecc8" title="奶油黄"></button>
+                  <button type="button" class="paper-swatch" data-tone="p-kraft" data-hex="#e8d5b7" style="background:#e8d5b7" title="牛皮纸"></button>
+                  <button type="button" class="paper-swatch" data-tone="p-sage"  data-hex="#d6e4da" style="background:#d6e4da" title="青瓷绿"></button>
+                  <button type="button" class="paper-swatch" data-tone="p-rose"  data-hex="#eed8d4" style="background:#eed8d4" title="复古粉"></button>
+                </div>
+                <button type="submit" class="cork-submit" id="cork-btn">撕下贴上去</button>
+              </div>
+            </form>
+          </div>
+          <div class="gb-right">
+            <div class="cork-board" id="cork-board"></div>
+          </div>
+        </div>
       </div>
     `;
     contactSec.parentNode.insertBefore(noteSec, contactSec);
@@ -469,10 +485,12 @@
 
     let pickedTone = 'p-cream';
     const tones = ['p-cream', 'p-kraft', 'p-sage', 'p-rose'];
+    const composerEl = noteSec.querySelector('#cork-form');
     noteSec.querySelectorAll('.paper-swatch').forEach((sw) => {
       sw.addEventListener('click', () => {
         noteSec.querySelectorAll('.paper-swatch').forEach((x) => x.classList.remove('on'));
         sw.classList.add('on'); pickedTone = sw.dataset.tone;
+        if (composerEl && sw.dataset.hex) composerEl.style.setProperty('--pad-bg', sw.dataset.hex);
       });
     });
 
@@ -485,10 +503,14 @@
       const p = document.createElement('p'); p.textContent = item.text || '';
       const ft = document.createElement('div'); ft.className = 'sn-foot';
       const who = document.createElement('span'); who.textContent = item.author || item.name || '访客';
-      const dt = document.createElement('span');
-      const ts = item.ts || item.createdAt || item.time || '';
-      dt.textContent = ts ? String(ts).slice(0, 10) : '刚刚';
-      ft.append(who, dt); div.append(p, ft); return div;
+      const stamp = document.createElement('button');
+      stamp.type = 'button'; stamp.className = 'sn-stamp'; stamp.textContent = '同感';
+      stamp.addEventListener('click', () => {
+        stamp.classList.add('stamped');
+        stamp.textContent = '已印';
+        SFX.woodTap();
+      });
+      ft.append(who, stamp); div.append(p, ft); return div;
     }
 
     (async () => {
@@ -877,9 +899,95 @@
           vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
         }
 
-        // 6B) 第 4 幕：独立 Blender 5.0 Cycles 复古拍立得工作台（与作品长廊共存！）
+        // 6B) 第 4 幕：独立 Blender 5.0 Cycles 复古拍立得 × 6 款书房纪念明信片（支持一键保存 PNG！）
         const polaroidMount = document.getElementById('polaroid-mount');
-        if (polaroidMount && polaroidStage && projects.length) {
+        if (polaroidMount && polaroidStage) {
+          const nowD = new Date();
+          const dateStr = `${nowD.getFullYear()}.${String(nowD.getMonth() + 1).padStart(2, '0')}.${String(nowD.getDate()).padStart(2, '0')}`;
+          const timeStr = `${String(nowD.getHours()).padStart(2, '0')}:${String(nowD.getMinutes()).padStart(2, '0')}`;
+          const getVisitorNo = () => (document.querySelector('#vc b, #vc strong')?.textContent || '').trim() || '340+';
+
+          const POSTCARDS = [
+            {
+              idx: 1, title: '午后窗台光束', tag: 'STUDY · NO.01', c1: '#c68344', c2: '#5c3419',
+              quote: '一扇门，开成一间屋子。推门进来，光正好落在橡木地板上。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><polygon points="62,18 138,18 188,180 12,180" fill="rgba(255,238,195,0.22)"/><path d="M68,125V58a32,32 0 0 1 64,0v67z" fill="none" stroke="rgba(255,244,215,0.65)" stroke-width="2"/><line x1="100" y1="26" x2="100" y2="125" stroke="rgba(255,244,215,0.35)" stroke-width="1.2"/><line x1="68" y1="78" x2="132" y2="78" stroke="rgba(255,244,215,0.35)" stroke-width="1.2"/></svg>`
+            },
+            {
+              idx: 2, title: '深夜留灯书桌', tag: 'MIDNIGHT · NO.02', c1: '#2a221c', c2: '#120e0b',
+              quote: '大部分看起来还不错的点子，都是凌晨两点半一拍脑袋开始敲的。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><polygon points="96,42 152,180 42,180" fill="rgba(240,182,92,0.18)"/><path d="M76,46 Q98,28 122,46 Z" fill="#e2a254"/><line x1="56" y1="128" x2="146" y2="128" stroke="rgba(242,220,180,0.4)" stroke-width="1.5"/><circle cx="152" cy="36" r="1.6" fill="#f7e2b5"/><circle cx="42" cy="52" r="1.2" fill="#f7e2b5" opacity="0.6"/></svg>`
+            },
+            {
+              idx: 3, title: '好奇心供电灯泡', tag: 'SPARK · NO.03', c1: '#3b2b1d', c2: '#19120c',
+              quote: '看到新鲜想法，第一反应不是有没有用，而是这玩意儿能不能做出来。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="72" r="46" fill="rgba(245,192,98,0.16)"/><circle cx="100" cy="72" r="28" fill="none" stroke="rgba(255,235,188,0.72)" stroke-width="1.8"/><rect x="88" y="102" width="24" height="14" rx="3" fill="rgba(226,162,84,0.65)"/><path d="M90,74 L97,62 L103,76 L110,64" fill="none" stroke="#fff3cf" stroke-width="1.6"/></svg>`
+            },
+            {
+              idx: 4, title: '架子上的第 42 本书', tag: 'SHELF · NO.04', c1: '#233830', c2: '#111c18',
+              quote: '有些项目解决问题，有些项目制造问题。我主要负责把它们做出来。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect x="42" y="48" width="22" height="82" rx="3" fill="rgba(200,90,58,0.75)"/><rect x="68" y="38" width="24" height="92" rx="3" fill="rgba(59,138,120,0.75)"/><g transform="rotate(11 112 126)"><rect x="98" y="44" width="24" height="86" rx="3" fill="rgba(242,186,88,0.9)"/></g><line x1="28" y1="132" x2="172" y2="132" stroke="rgba(242,226,196,0.5)" stroke-width="2.5"/></svg>`
+            },
+            {
+              idx: 5, title: '复古信号站 060929', tag: 'SIGNAL · NO.05', c1: '#2d3142', c2: '#151822',
+              quote: '一直在折腾，偶尔有结果。踩过的坑和凌晨胡言乱语，都留在博客里。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect x="52" y="36" width="96" height="74" rx="10" fill="none" stroke="rgba(235,226,208,0.65)" stroke-width="2"/><rect x="64" y="48" width="72" height="46" rx="4" fill="rgba(240,186,102,0.16)" stroke="rgba(240,186,102,0.5)" stroke-width="1.2"/><path d="M74,71 Q86,58 98,71 T126,71" fill="none" stroke="#f5cc8c" stroke-width="1.8"/></svg>`
+            },
+            {
+              idx: 6, title: '书房到访纪念凭证', tag: 'PASS · NO.06', c1: '#8c3c22', c2: '#3d190d',
+              quote: '感谢你推门走进 ChenQiyue 的书房。这张明信片只印给此刻的你。',
+              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="42" fill="none" stroke="rgba(255,235,198,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="100" cy="78" r="30" fill="none" stroke="rgba(255,235,198,0.8)" stroke-width="1.6"/><text x="100" y="82" text-anchor="middle" fill="#fff2d6" font-size="11" font-family="monospace" letter-spacing="2">DONGGUAN</text></svg>`
+            }
+          ];
+
+          function downloadPostcardPNG(pc) {
+            const c = document.createElement('canvas');
+            c.width = 800; c.height = 960;
+            const ctx = c.getContext('2d');
+            // 暖白拍立得相纸底
+            ctx.fillStyle = '#faf6ee';
+            ctx.fillRect(0, 0, 800, 960);
+            // 相片画幅
+            const g = ctx.createLinearGradient(44, 44, 756, 740);
+            g.addColorStop(0, pc.c1); g.addColorStop(1, pc.c2);
+            ctx.fillStyle = g;
+            ctx.fillRect(44, 44, 712, 680);
+            // 极简拱门建筑线框装饰
+            ctx.strokeStyle = 'rgba(255, 240, 210, 0.42)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(400, 320, 130, Math.PI, 0);
+            ctx.lineTo(530, 560); ctx.lineTo(270, 560); ctx.closePath();
+            ctx.stroke();
+            // 顶部编号与时间
+            ctx.fillStyle = 'rgba(255, 244, 224, 0.85)';
+            ctx.font = '600 22px monospace';
+            ctx.fillText(pc.tag, 76, 98);
+            ctx.textAlign = 'right';
+            ctx.fillText(`${dateStr} ${timeStr}`, 724, 98);
+            ctx.textAlign = 'left';
+            // 画幅内大标题与寄语
+            ctx.fillStyle = '#fff8ea';
+            ctx.font = '700 48px Georgia, serif';
+            ctx.fillText(pc.title, 76, 610);
+            ctx.font = '400 24px sans-serif';
+            ctx.fillStyle = 'rgba(255, 244, 224, 0.88)';
+            ctx.fillText(pc.quote.slice(0, 22), 76, 658);
+            if (pc.quote.length > 22) ctx.fillText(pc.quote.slice(22), 76, 692);
+            // 底部拍立得白边手写签名 + 邮戳
+            ctx.fillStyle = '#26201a';
+            ctx.font = '700 32px Georgia, serif';
+            ctx.fillText(`ChenQiyue 的书房 · 第 ${getVisitorNo()} 位访客`, 48, 816);
+            ctx.fillStyle = '#8c4a27';
+            ctx.font = '600 20px monospace';
+            ctx.fillText(`POSTMARK · DONGGUAN 23.02°N · chenqiyue.ccwu.cc`, 48, 864);
+            const a = document.createElement('a');
+            a.download = `ChenQiyue-Study-Postcard-0${pc.idx}.png`;
+            a.href = c.toDataURL('image/png');
+            a.click();
+            showToast('纪念明信片已保存为高清 PNG');
+          }
+
           {
             const studio = document.createElement('div');
             studio.className = 'polaroid-studio';
@@ -891,15 +999,15 @@
                   <button type="button" class="polaroid-shutter-hit" id="polaroid-shutter-hit" data-ctx="SHUTTER 咔嚓" aria-label="按下拍立得红色快门"></button>
                 </div>
                 <div class="polaroid-controls">
-                  <button type="button" class="p-btn primary" id="p-shoot-btn">按下快门出片</button>
+                  <button type="button" class="p-btn primary" id="p-shoot-btn">拍一张纪念明信片</button>
                   <button type="button" class="p-btn ghost" id="p-burst-btn">全部连拍</button>
                 </div>
-                <div class="p-film-meta">FILM <b id="p-film-cnt">00</b> / ${String(projects.length).padStart(2, '0')} · 晃动相纸可加速显影</div>
+                <div class="p-film-meta">POSTCARD <b id="p-film-cnt">00</b> / 0${POSTCARDS.length} · 晃动加速显影 · 翻面可保存 PNG</div>
               </div>
               <div class="polaroid-desk" id="polaroid-desk">
                 <div class="polaroid-desk-empty">
-                  <span>按下左侧红色快门，或继续往下滚动滚轮</span>
-                  <span>相纸吐出后可自由拖拽 · 晃动加速显影 · 点击翻面看笔记</span>
+                  <span>按下左侧红色快门，印出你的专属书房明信片</span>
+                  <span>支持自由拖拽 · 晃动加速显影 · 翻面可下载高清纪念图</span>
                 </div>
               </div>
             `;
@@ -913,18 +1021,13 @@
             const burstBtn = studio.querySelector('#p-burst-btn');
             const hitBtn = studio.querySelector('#polaroid-shutter-hit');
 
-            // 预加载 24 帧透明 WebP 序列帧
             const FRAME_COUNT = 24;
             const frameSrcs = Array.from({ length: FRAME_COUNT }, (_, i) => `assets/polaroid/p_${String(i).padStart(2, '0')}.webp`);
             frameSrcs.forEach((u) => { const im = new Image(); im.src = u; });
 
-            const PALETTES = [
-              ['#2d241c', '#18130e'], ['#20302b', '#121b18'], ['#38231c', '#1e120e'], ['#252a36', '#14171f'],
-              ['#33281d', '#1c150f'], ['#2b2330', '#17121a'], ['#223026', '#131b15'], ['#36261d', '#1d140f']
-            ];
-            let shotIdx = 0, topZ = 10, bonusShot = false;
+            let shotIdx = 0, topZ = 10;
 
-            function ejectPhoto(proj, isBonus) {
+            function ejectPhoto(pc) {
               desk.classList.add('has-shots');
               flashEl.classList.remove('pop'); void flashEl.offsetWidth; flashEl.classList.add('pop');
               SFX.shutterMotor(true);
@@ -932,30 +1035,31 @@
               const card = document.createElement('div');
               card.className = 'p-shot';
               card.style.zIndex = String(++topZ);
-              const pal = PALETTES[(proj.idx - 1) % PALETTES.length];
-              // 初始位置在左侧靠近相机出片口，随后飞落到桌面自然位置
-              card.style.left = '-140px';
-              card.style.top = '180px';
+              card.style.left = '-140px'; card.style.top = '175px';
               card.style.transform = 'scale(0.65) rotate(-14deg)';
               card.innerHTML = `
                 <div class="p-shot-inner">
                   <div class="p-face p-front">
-                    <div class="p-img-win" style="--p-c1:${pal[0]};--p-c2:${pal[1]};--dev:0">
-                      <div class="pw-top"><span>#${String(proj.idx).padStart(2, '0')}</span><span>${proj.tag}</span></div>
-                      <h4>${proj.name}</h4>
-                      <div class="pw-desc">${proj.desc}</div>
+                    <div class="p-img-win" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--dev:0">
+                      ${pc.art}
+                      <div class="pw-top"><span>${pc.tag}</span><span>${dateStr}</span></div>
+                      <div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div>
                       <div class="p-dev-badge">显影中 · 晃动加速</div>
                     </div>
                     <div class="p-chin">
-                      <b>${proj.name}</b>
+                      <b>${pc.title}</b>
                       <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
                     </div>
                   </div>
                   <div class="p-face p-back">
-                    <div class="pb-head"><span>PROJECT #${String(proj.idx).padStart(2, '0')}</span><span>${proj.tag}</span></div>
-                    <p>${proj.desc}</p>
+                    <div class="pc-top">
+                      <div class="pc-postmark">POSTCARD · DONGGUAN<br>${dateStr} ${timeStr}</div>
+                      <div class="pc-stamp">STUDY<br>2026</div>
+                    </div>
+                    <div class="pc-msg">「${pc.quote}」</div>
+                    <div class="pc-meta">TO: 第 ${getVisitorNo()} 位来访的朋友<br>FROM: ChenQiyue 的书房</div>
                     <div class="pb-foot">
-                      <a href="${proj.link}" target="_blank" rel="noopener">GitHub 打开 ↗</a>
+                      <button type="button" class="p-save-btn" data-save="1">保存 PNG ↓</button>
                       <button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button>
                     </div>
                   </div>
@@ -963,25 +1067,23 @@
               `;
               desk.appendChild(card);
 
-              // 计算自然散落桌面坐标（4列×2行微随机，不超出桌面）
-              const idx = proj.idx - 1;
-              const col = idx % 4, row = Math.floor(idx / 4);
-              const deskW = Math.max(460, desk.clientWidth - 224);
-              const targetX = isBonus ? deskW * 0.42 : Math.round((col / 3) * deskW + (Math.random() - 0.5) * 26);
-              const targetY = isBonus ? 120 : Math.round(24 + row * 218 + (Math.random() - 0.5) * 22);
-              const rot = ((idx % 2 === 0 ? -1 : 1) * (1.8 + Math.random() * 4.2)).toFixed(1);
+              const idx = pc.idx - 1;
+              const col = idx % 3, row = Math.floor(idx / 3);
+              const deskW = Math.max(440, desk.clientWidth - 224);
+              const targetX = Math.round((col / 2) * (deskW - 20) + 10 + (Math.random() - 0.5) * 24);
+              const targetY = Math.round(18 + row * 224 + (Math.random() - 0.5) * 18);
+              const rot = ((idx % 2 === 0 ? -1 : 1) * (1.5 + Math.random() * 4.2)).toFixed(1);
 
               requestAnimationFrame(() => {
-                card.style.left = Math.max(10, Math.min(deskW, targetX)) + 'px';
-                card.style.top = Math.max(10, targetY) + 'px';
+                card.style.left = Math.max(8, Math.min(deskW, targetX)) + 'px';
+                card.style.top = Math.max(8, targetY) + 'px';
                 card.style.transform = `scale(1) rotate(${rot}deg)`;
               });
 
-              // 自动显影 + 鼠标晃动（Shake-to-Develop）加速显影！
               const winEl = card.querySelector('.p-img-win');
               let dev = 0, lastMx = 0, lastMy = 0;
               const devTimer = setInterval(() => {
-                dev = Math.min(1, dev + 0.045);
+                dev = Math.min(1, dev + 0.048);
                 winEl.style.setProperty('--dev', dev.toFixed(3));
                 if (dev >= 1) clearInterval(devTimer);
               }, 110);
@@ -998,7 +1100,6 @@
                 lastMx = e.clientX; lastMy = e.clientY;
               });
 
-              // 3D 翻面按钮
               card.querySelectorAll('[data-flip]').forEach((fb) => {
                 fb.addEventListener('click', (e) => {
                   e.stopPropagation();
@@ -1007,17 +1108,16 @@
                   SFX.paperSlap();
                 });
               });
+              card.querySelector('[data-save]')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                downloadPostcardPNG(pc);
+              });
 
-              // 桌面自由拖拽相纸
               let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
               card.addEventListener('pointerdown', (e) => {
                 if (e.target.closest('button, a')) return;
-                dragging = true;
-                card.style.zIndex = String(++topZ);
-                card.classList.add('dragging');
-                sx = e.clientX; sy = e.clientY;
-                sl = parseFloat(card.style.left) || 0;
-                st = parseFloat(card.style.top) || 0;
+                dragging = true; card.style.zIndex = String(++topZ); card.classList.add('dragging');
+                sx = e.clientX; sy = e.clientY; sl = parseFloat(card.style.left) || 0; st = parseFloat(card.style.top) || 0;
                 card.setPointerCapture(e.pointerId);
               });
               card.addEventListener('pointermove', (e) => {
@@ -1026,34 +1126,20 @@
                 card.style.top = (st + e.clientY - sy) + 'px';
               });
               const endDrag = () => { if (!dragging) return; dragging = false; card.classList.remove('dragging'); };
-              card.addEventListener('pointerup', endDrag);
-              card.addEventListener('pointercancel', endDrag);
+              card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);
             }
 
             function shootNext(isUserClick) {
-              if (shotIdx < projects.length) {
-                ejectPhoto(projects[shotIdx], false);
+              if (shotIdx < POSTCARDS.length) {
+                ejectPhoto(POSTCARDS[shotIdx]);
                 shotIdx++;
                 cntEl.textContent = String(shotIdx).padStart(2, '0');
-                if (shotIdx >= projects.length) shootBtn.textContent = '再按快门（彩蛋）';
-              } else if (!bonusShot && isUserClick) {
-                bonusShot = true;
-                ejectPhoto({
-                  idx: projects.length + 1,
-                  name: '胶卷拍完啦',
-                  tag: 'FILM 08/08',
-                  desc: '这盒胶卷已经全部拍完，更多折腾中的源码与实验都在我的 GitHub 主页。',
-                  link: 'https://github.com/qiyuechen0929'
-                }, true);
-                shootBtn.textContent = '装一盒新胶卷';
-                showToast('胶卷拍完啦 — 已加印彩蛋相纸');
+                if (shotIdx >= POSTCARDS.length) shootBtn.textContent = '装一盒新明信片';
               } else if (isUserClick) {
-                // 重新装卷
                 desk.querySelectorAll('.p-shot').forEach((s) => s.remove());
                 desk.classList.remove('has-shots');
-                shotIdx = 0; bonusShot = false;
-                cntEl.textContent = '00';
-                shootBtn.textContent = '按下快门出片';
+                shotIdx = 0; cntEl.textContent = '00';
+                shootBtn.textContent = '拍一张纪念明信片';
                 SFX.click();
               }
             }
@@ -1061,23 +1147,16 @@
             shootBtn.addEventListener('click', () => shootNext(true));
             hitBtn.addEventListener('click', () => shootNext(true));
             burstBtn.addEventListener('click', () => {
-              const iv = setInterval(() => {
-                if (shotIdx >= projects.length) { clearInterval(iv); return; }
-                shootNext(false);
-              }, 260);
+              const iv = setInterval(() => { if (shotIdx >= POSTCARDS.length) { clearInterval(iv); return; } shootNext(false); }, 280);
             });
 
-            // 滚轮驱动：前 25% 丝滑旋转拍立得机身（24帧 Cycles WebP），后 75% 随滚轮自动逐张吐相纸！
             ST.create({
               trigger: '#polaroid-sec', scroller: '#site',
               start: 'top 80%', end: 'bottom bottom', scrub: true,
               onUpdate: (self) => {
                 const fIdx = Math.min(FRAME_COUNT - 1, Math.floor(Math.min(1, self.progress * 2.2) * (FRAME_COUNT - 1)));
-                if (seqImg.dataset.f !== String(fIdx)) {
-                  seqImg.dataset.f = String(fIdx);
-                  seqImg.src = frameSrcs[fIdx];
-                }
-                const wantShots = Math.min(projects.length, Math.floor(Math.max(0, (self.progress - 0.14) / 0.78) * projects.length));
+                if (seqImg.dataset.f !== String(fIdx)) { seqImg.dataset.f = String(fIdx); seqImg.src = frameSrcs[fIdx]; }
+                const wantShots = Math.min(POSTCARDS.length, Math.floor(Math.max(0, (self.progress - 0.14) / 0.78) * POSTCARDS.length));
                 while (shotIdx < wantShots) shootNext(false);
               }
             });
@@ -1119,17 +1198,27 @@
           });
         }
 
-        // 8) 转场 5：软木板便签「啪啪」依次飞贴上墙
+        // 8) 转场 5：真实 3D 精装访客手记簿封面随滚轮翻开 + 便签依次贴入
+        const gbCover = document.getElementById('gb-cover');
+        if (gbCover) {
+          gsap.fromTo(gbCover,
+            { rotateY: 0, opacity: 1 },
+            {
+              rotateY: -168, opacity: 0, ease: 'power2.inOut',
+              scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top 88%', end: 'top 26%', scrub: true }
+            }
+          );
+        }
         const noteBoard = document.getElementById('cork-board');
         if (noteBoard) {
           setTimeout(() => {
             const notes = gsap.utils.toArray('#cork-board .sticky-note');
             if (!notes.length) return;
             gsap.fromTo(notes,
-              { y: -38, scale: 1.16, opacity: 0 },
+              { x: -46, y: -18, scale: 1.12, opacity: 0 },
               {
-                y: 0, scale: 1, opacity: 1, stagger: 0.08, ease: 'power2.out',
-                scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top 82%', end: 'top 22%', scrub: true }
+                x: 0, y: 0, scale: 1, opacity: 1, stagger: 0.08, ease: 'power2.out',
+                scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top 70%', end: 'top 18%', scrub: true }
               }
             );
           }, 350);
