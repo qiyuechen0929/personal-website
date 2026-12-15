@@ -1,17 +1,18 @@
 # 站点每日运行脉搏（Daily Site Pulse）
 
-> 最近巡检：`2026-12-15 16:57:03 +08:00` · GitHub 原创仓库 **27** 个 · 累计 Star **30**
+> 最近巡检：`2026-12-16 04:22:46 +08:00` · GitHub 原创仓库 **27** 个 · 累计 Star **31**
 
 | 站点 / 接口 | 状态 | 耗时 |
 |---|---|---|
-| [个人网站 · 书房](https://chenqiyue.ccwu.cc/) | ✅ 200 | 802 ms |
-| [便签墙 API](https://chenqiyue.ccwu.cc/api/notes?limit=1) | ✅ 200 | 772 ms |
-| [复古桌面博客](https://060929.xyz/) | ⚠️ TypeError | 411 ms |
+| [个人网站 · 书房](https://chenqiyue.ccwu.cc/) | ✅ 200 | 1157 ms |
+| [便签墙 API](https://chenqiyue.ccwu.cc/api/notes?limit=1) | ✅ 200 | 1150 ms |
+| [复古桌面博客](https://060929.xyz/) | ⚠️ TypeError | 403 ms |
 
 ## 最近记录（保留 90 天）
 
 | 日期 | 个人网站 | 便签墙 API | 博客 | 仓库 / Star |
 |---|---|---|---|---|
+| 2026-12-16 | ✅ 1157ms | ✅ 1150ms | ⚠️ ERR | 27 / ⭐31 |
 | 2026-12-15 | ✅ 802ms | ✅ 772ms | ⚠️ ERR | 27 / ⭐30 |
 | 2026-12-14 | ✅ 1127ms | ✅ 2323ms | ⚠️ ERR | 27 / ⭐30 |
 | 2026-12-13 | ✅ 1241ms | ✅ 862ms | ⚠️ ERR | 27 / ⭐30 |
