@@ -439,14 +439,6 @@
     const cIdx = contactSec.querySelector('.sec-head .idx'); if (cIdx) cIdx.textContent = '06';
     const bIdx = document.querySelector('#thinking .sec-head .idx'); if (bIdx) bIdx.textContent = '07';
 
-    // 在底部 #portal-cta 背后种回初始金色拱门（首尾闭环）
-    const pCta = document.getElementById('portal-cta');
-    if (pCta && !pCta.querySelector('.portal-arch-bg')) {
-      const pa = document.createElement('div');
-      pa.className = 'portal-arch-bg';
-      pCta.insertBefore(pa, pCta.firstChild);
-    }
-
     let pickedTone = 'p-cream';
     const tones = ['p-cream', 'p-kraft', 'p-sage', 'p-rose'];
     noteSec.querySelectorAll('.paper-swatch').forEach((sw) => {
@@ -897,16 +889,6 @@
             {
               rotateX: 0, y: 0, opacity: 1, stagger: 0.06, ease: 'power2.out',
               scrollTrigger: { trigger: '#contact', scroller: '#site', start: 'top 84%', end: 'top 34%', scrub: true }
-            }
-          );
-        }
-        const archBg = document.querySelector('.portal-arch-bg');
-        if (archBg) {
-          gsap.fromTo(archBg,
-            { scaleY: 0.35, opacity: 0, y: 40 },
-            {
-              scaleY: 1, opacity: 0.78, y: 0, ease: 'none',
-              scrollTrigger: { trigger: '#portal-cta', scroller: '#site', start: 'top 90%', end: 'top 40%', scrub: true }
             }
           );
         }

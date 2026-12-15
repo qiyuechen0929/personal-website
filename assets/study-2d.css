@@ -101,14 +101,30 @@ body.mode-space #ide-status {
     overflow: hidden;
     will-change: transform, opacity;
   }
-  body.cine-ready #hero .grid { align-items: center; }
-  body.cine-ready #hero .left,
-  body.cine-ready #hero .stage-right,
-  body.cine-ready #reel .reel-shell {
-    will-change: transform, opacity, clip-path, filter;
+  body.cine-ready #hero .cine-stage {
+    padding: 44px 0 24px;
+    justify-content: center;
   }
+  body.cine-ready #hero .cine-inner {
+    margin-top: -34px;
+  }
+  body.cine-ready #hero .grid { align-items: center; padding-top: 0 !important; }
   body.cine-ready #reel .cine-stage {
+    height: auto;
+    min-height: 100svh;
+    padding: 66px 0 36px;
+    overflow: visible;
     perspective: 1400px;
+  }
+  body.cine-ready #reel .sec-head { margin-bottom: 18px !important; padding-top: 12px !important; }
+  body.cine-ready #reel .reel-shell {
+    max-width: min(740px, 92%) !important;
+    max-height: 48svh !important;
+    margin: 0 auto !important;
+  }
+  body.cine-ready #reel .reel-foot {
+    max-width: 740px;
+    margin: 16px auto 0 !important;
   }
   body.cine-ready #about .about-grid {
     perspective: 1400px;
@@ -240,25 +256,6 @@ body.cine-ready #projCards.rail-mode .card.focus {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
 }
-
-/* ---------- 7. 终极归位金色拱门（#portal-cta 首尾闭环） ---------- */
-#portal-cta { position: relative; overflow: visible; }
-.portal-arch-bg {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  width: 240px;
-  height: 290px;
-  transform: translateX(-50%);
-  border-radius: 120px 120px 12px 12px;
-  border: 1.5px solid var(--accent);
-  background: linear-gradient(180deg, rgba(226, 162, 84, 0.16) 0%, rgba(226, 162, 84, 0.02) 100%);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.7;
-  will-change: transform, opacity;
-}
-#portal-cta > *:not(.portal-arch-bg) { position: relative; z-index: 1; }
 
 /* 社交卡多米诺 3D 翻正容器 */
 #contact .socials { perspective: 1100px; }
