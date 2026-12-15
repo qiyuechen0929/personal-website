@@ -73,7 +73,8 @@ body.mode-space #ide-status {
   body.cine-ready #hero      { z-index: 10; min-height: 155svh; display: block !important; padding: 0 !important; }
   body.cine-ready #reel      { z-index: 20; min-height: 145svh; padding: 0 !important; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
   body.cine-ready #about     { z-index: 30; padding: 84px 0 100px; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
-  body.cine-ready #work      { z-index: 40; min-height: 260svh; padding: 0 !important; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
+  body.cine-ready #work      { z-index: 40; min-height: 290svh; padding: 0 !important; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
+  body.cine-ready #polaroid-sec { z-index: 45; min-height: 230svh; padding: 0 !important; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
   body.cine-ready #life      { z-index: 50; min-height: 185svh; padding: 0 !important; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
   body.cine-ready #notes-sec { z-index: 60; padding: 96px 0 100px; box-shadow: 0 -24px 64px rgba(20,15,10,0.09); border-radius: 26px 26px 0 0; }
   body.cine-ready #contact   { z-index: 64; padding: 92px 0 80px; box-shadow: 0 -20px 56px rgba(20,15,10,0.08); border-radius: 26px 26px 0 0; }
@@ -83,6 +84,7 @@ body.mode-space #ide-status {
   [data-theme="dark"] body.cine-ready #reel,
   [data-theme="dark"] body.cine-ready #about,
   [data-theme="dark"] body.cine-ready #work,
+  [data-theme="dark"] body.cine-ready #polaroid-sec,
   [data-theme="dark"] body.cine-ready #life,
   [data-theme="dark"] body.cine-ready #notes-sec,
   [data-theme="dark"] body.cine-ready #contact {
@@ -175,7 +177,46 @@ body.mode-space #ide-status {
   will-change: transform, opacity;
 }
 
-/* ---------- 6. 第 3 幕：Blender 5.0 Cycles 复古拍立得 × 吐相纸显影作品桌 ---------- */
+/* ---------- 6A. 第 3 幕：开扇甩牌 → 3D 弧形作品展台 + 机械翻牌序号 ---------- */
+.rail-counter {
+  margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.1em;
+}
+.rail-counter b { color: var(--accent-ink); font-size: 15px; }
+.rail-viewport {
+  position: relative; width: 100%; padding: 24px 0 32px; perspective: 1450px;
+  overflow: visible; cursor: grab; user-select: none;
+}
+.rail-viewport.dragging { cursor: grabbing; }
+.rail-wm-wrap {
+  position: absolute; right: 2%; top: 50%; transform: translateY(-54%);
+  height: 1em; overflow: hidden; font-family: var(--font-serif);
+  font-size: clamp(140px, 21vw, 250px); font-weight: 700; line-height: 1;
+  color: var(--ink); opacity: 0.048; pointer-events: none; user-select: none;
+}
+.rail-wm-reel { display: flex; flex-direction: column; will-change: transform; transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1); }
+.rail-wm-reel span { display: block; height: 1em; line-height: 1; }
+body.cine-ready #projCards.rail-mode {
+  display: flex !important; flex-wrap: nowrap !important; gap: 28px !important;
+  grid-template-columns: none !important; width: max-content; will-change: transform;
+  transform-style: preserve-3d; padding-left: calc(50% - 175px); padding-right: calc(50% - 175px);
+}
+body.cine-ready #projCards.rail-mode .card {
+  flex: 0 0 350px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--mat-solid); border: 1px solid var(--ctl-line); border-radius: 16px;
+  padding: 24px 24px 20px; box-shadow: 0 18px 42px rgba(24, 18, 12, 0.09);
+  transform-origin: center center; will-change: transform, opacity, filter;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+[data-theme="dark"] #projCards.rail-mode .card { box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48); }
+body.cine-ready #projCards.rail-mode .card.focus {
+  border-color: var(--accent); box-shadow: 0 26px 56px rgba(184, 98, 27, 0.16);
+}
+.rail-hint {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+}
+
+/* ---------- 6B. 独立板块：Blender 5.0 Cycles 复古拍立得工作台 ---------- */
 .polaroid-studio {
   display: grid;
   grid-template-columns: 350px 1fr;

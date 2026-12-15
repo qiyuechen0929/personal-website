@@ -462,8 +462,10 @@
       </div>
     `;
     contactSec.parentNode.insertBefore(noteSec, contactSec);
-    const cIdx = contactSec.querySelector('.sec-head .idx'); if (cIdx) cIdx.textContent = '06';
-    const bIdx = document.querySelector('#thinking .sec-head .idx'); if (bIdx) bIdx.textContent = '07';
+    const lIdx = document.querySelector('#life .sec-head .idx'); if (lIdx) lIdx.textContent = '05';
+    const nIdx = noteSec.querySelector('.sec-head .idx'); if (nIdx) nIdx.textContent = '06';
+    const cIdx = contactSec.querySelector('.sec-head .idx'); if (cIdx) cIdx.textContent = '07';
+    const bIdx = document.querySelector('#thinking .sec-head .idx'); if (bIdx) bIdx.textContent = '08';
 
     let pickedTone = 'p-cream';
     const tones = ['p-cream', 'p-kraft', 'p-sage', 'p-rose'];
@@ -587,6 +589,7 @@
     { name: '推门进入 3D 书房', hint: 'enter', kw: '3d room enter 书房 推门', run: () => document.getElementById('open-space')?.click() },
     { name: '拉动灯绳（切换昼夜光波）', hint: 'lights', kw: 'theme dark light 灯 昼夜 主题', run: () => toggleThemeWithWave() },
     { name: '前往 · 3D 弧形作品长廊', hint: '#work', kw: 'projects work 作品 项目', run: () => scrollToSec('#work') },
+    { name: '前往 · 复古拍立得相片桌', hint: '#polaroid-sec', kw: 'polaroid camera 拍立得 相机 照片', run: () => scrollToSec('#polaroid-sec') },
     { name: '前往 · 架子上的书', hint: '#life', kw: 'books life 书架 阅读', run: () => scrollToSec('#life') },
     { name: '前往 · 桌角便签墙', hint: '#notes-sec', kw: 'notes guestbook 便签 留言', run: () => scrollToSec('#notes-sec') },
     { name: '摇一张今日书房签文', hint: 'fortune', kw: 'fortune 签文 运势', run: () => { scrollToSec('#about'); document.querySelector('[data-cmd="fortune"]')?.click(); } },
@@ -675,11 +678,24 @@
         gsap.registerPlugin(ST);
         document.body.classList.add('cine-ready');
 
+        // 创建独立板块：04 书桌拍立得（与 03 3D 弧形作品长廊共存！）
+        const workSecEl = document.getElementById('work');
+        let polaroidSecEl = document.getElementById('polaroid-sec');
+        if (workSecEl && !polaroidSecEl) {
+          polaroidSecEl = document.createElement('section');
+          polaroidSecEl.className = 'sec';
+          polaroidSecEl.id = 'polaroid-sec';
+          polaroidSecEl.setAttribute('data-nav', '拍立得');
+          polaroidSecEl.innerHTML = '<div class="sec-head rv in"><span class="idx">04</span><h2>桌上的拍立得</h2><p>POLAROID · 3D</p></div><div id="polaroid-mount"></div>';
+          workSecEl.after(polaroidSecEl);
+        }
+
         // 1) 为所有章节套上压叠画页容器
         const heroStage = wrapSection('#hero', true);
         const reelStage = wrapSection('#reel', true);
         wrapSection('#about', false);
         const workStage = wrapSection('#work', true);
+        const polaroidStage = wrapSection('#polaroid-sec', true);
         const lifeStage = wrapSection('#life', true);
         wrapSection('#notes-sec', false);
         wrapSection('#contact', false);
@@ -772,20 +788,99 @@
           );
         }
 
-        // 6) 转场 3：Blender 5.0 Cycles 复古拍立得 × 滚轮/快门吐相纸 + 甩一甩显影 + 桌面自由拖拽 + 3D 翻面
+        // 6A) 第 3 幕：保留 3D 弧形作品展牌长廊 + 机械翻牌序号 + 可拖拽甩动
         const projCards = document.getElementById('projCards');
-        if (projCards && workStage) {
-          const rawCards = [...projCards.querySelectorAll('.card')];
-          const projects = rawCards.map((c, i) => ({
-            idx: i + 1,
-            name: (c.querySelector('h3')?.textContent || '').trim(),
-            tag: (c.querySelector('.tag')?.textContent || 'Code').trim(),
-            desc: (c.querySelector('p')?.textContent || '').trim(),
-            link: c.getAttribute('href') || 'https://github.com/qiyuechen0929'
-          }));
+        const rawCards = projCards ? [...projCards.querySelectorAll('.card')] : [];
+        const projects = rawCards.map((c, i) => ({
+          idx: i + 1,
+          name: (c.querySelector('h3')?.textContent || '').trim(),
+          tag: (c.querySelector('.tag')?.textContent || 'Code').trim(),
+          desc: (c.querySelector('p')?.textContent || '').trim(),
+          link: c.getAttribute('href') || 'https://github.com/qiyuechen0929'
+        }));
 
-          if (projects.length) {
-            projCards.classList.add('polaroid-hidden');
+        if (projCards && workStage && rawCards.length > 1) {
+          projCards.classList.add('rail-mode');
+          const vp = document.createElement('div'); vp.className = 'rail-viewport';
+          const wmWrap = document.createElement('div'); wmWrap.className = 'rail-wm-wrap';
+          const wmReel = document.createElement('div'); wmReel.className = 'rail-wm-reel';
+          wmReel.innerHTML = rawCards.map((_, i) => `<span>${String(i + 1).padStart(2, '0')}</span>`).join('');
+          wmWrap.appendChild(wmReel);
+          projCards.parentNode.insertBefore(vp, projCards);
+          vp.append(wmWrap, projCards);
+
+          const workHead = workStage.querySelector('.sec-head');
+          let counterEl = null;
+          if (workHead) {
+            counterEl = document.createElement('span'); counterEl.className = 'rail-counter';
+            counterEl.innerHTML = `<b>01</b> / ${String(rawCards.length).padStart(2, '0')}`;
+            workHead.appendChild(counterEl);
+          }
+          const hint = document.createElement('div'); hint.className = 'rail-hint';
+          hint.innerHTML = '<span>滚轮推进或直接横向拖拽长廊</span><span>3D FAN-OUT & PERSPECTIVE RAIL</span>';
+          vp.after(hint);
+
+          const stepW = 378, maxShift = (rawCards.length - 1) * stepW;
+          let railProg = 0, dragOffset = 0, isDrag = false, dragStartX = 0, dragStartOff = 0;
+
+          function layoutRail(p) {
+            const fanT = Math.min(1, p / 0.14);
+            const cruiseP = Math.max(0, Math.min(1, (p - 0.14) / 0.74));
+            const foldT = Math.max(0, (p - 0.88) / 0.12);
+            const totalX = Math.max(0, Math.min(maxShift, cruiseP * maxShift + dragOffset));
+            const skew = Math.max(-5, Math.min(5, scrollVel * -0.11));
+            projCards.style.transform = `translate3d(${-totalX.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+
+            const activeIdx = Math.round(totalX / stepW);
+            wmReel.style.transform = `translateY(${-activeIdx}em)`;
+            if (counterEl) counterEl.innerHTML = `<b>${String(activeIdx + 1).padStart(2, '0')}</b> / ${String(rawCards.length).padStart(2, '0')}`;
+
+            rawCards.forEach((c, i) => {
+              const dist = (i * stepW - totalX) / stepW;
+              const abs = Math.abs(dist);
+              const stackPull = (1 - fanT) * (-i * 220);
+              const fanRot = (1 - fanT) * ((i - 1) * 5);
+              const rotY = Math.max(-28, Math.min(28, dist * -15 - foldT * 24));
+              const scX = Math.max(0.7, (1.03 - abs * 0.11) * (1 - foldT * 0.2));
+              const scY = Math.max(0.86, 1.03 - abs * 0.11);
+              const op = Math.max(0.42, 1 - abs * 0.3);
+              const bl = abs < 0.38 ? 0 : Math.min(2, (abs - 0.38) * 1.3);
+              c.style.transform = `translate3d(${stackPull.toFixed(1)}px, 0, 0) rotate(${fanRot.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
+              c.style.opacity = op.toFixed(2);
+              c.style.filter = bl > 0.05 ? `blur(${bl.toFixed(1)}px)` : 'none';
+              c.classList.toggle('focus', abs < 0.45 && fanT > 0.7);
+            });
+          }
+          layoutRail(0);
+
+          ST.create({
+            trigger: '#work', scroller: '#site',
+            start: 'top top', end: 'bottom bottom', scrub: true,
+            onUpdate: (self) => { railProg = self.progress; layoutRail(railProg); }
+          });
+          gsap.to(workStage, {
+            scale: 0.94, opacity: 0.55, ease: 'none',
+            scrollTrigger: { trigger: '#polaroid-sec', scroller: '#site', start: 'top bottom', end: 'top top', scrub: true }
+          });
+
+          vp.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('a')) return;
+            isDrag = true; dragStartX = e.clientX; dragStartOff = dragOffset;
+            vp.classList.add('dragging'); vp.setPointerCapture(e.pointerId);
+          });
+          vp.addEventListener('pointermove', (e) => {
+            if (!isDrag) return;
+            dragOffset = dragStartOff + (dragStartX - e.clientX) * 1.15;
+            layoutRail(railProg);
+          });
+          const endDrag = () => { isDrag = false; vp.classList.remove('dragging'); };
+          vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
+        }
+
+        // 6B) 第 4 幕：独立 Blender 5.0 Cycles 复古拍立得工作台（与作品长廊共存！）
+        const polaroidMount = document.getElementById('polaroid-mount');
+        if (polaroidMount && polaroidStage && projects.length) {
+          {
             const studio = document.createElement('div');
             studio.className = 'polaroid-studio';
             studio.innerHTML = `
@@ -808,7 +903,7 @@
                 </div>
               </div>
             `;
-            projCards.parentNode.insertBefore(studio, projCards);
+            polaroidMount.appendChild(studio);
 
             const seqImg = studio.querySelector('#polaroid-seq-img');
             const flashEl = studio.querySelector('#polaroid-flash');
@@ -974,7 +1069,7 @@
 
             // 滚轮驱动：前 25% 丝滑旋转拍立得机身（24帧 Cycles WebP），后 75% 随滚轮自动逐张吐相纸！
             ST.create({
-              trigger: '#work', scroller: '#site',
+              trigger: '#polaroid-sec', scroller: '#site',
               start: 'top 80%', end: 'bottom bottom', scrub: true,
               onUpdate: (self) => {
                 const fIdx = Math.min(FRAME_COUNT - 1, Math.floor(Math.min(1, self.progress * 2.2) * (FRAME_COUNT - 1)));
@@ -987,7 +1082,7 @@
               }
             });
 
-            gsap.to(workStage, {
+            gsap.to(polaroidStage, {
               scale: 0.94, opacity: 0.55, ease: 'none',
               scrollTrigger: { trigger: '#life', scroller: '#site', start: 'top bottom', end: 'top top', scrub: true }
             });
