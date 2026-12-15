@@ -5,7 +5,7 @@
 **一间会呼吸的屋子 —— 你可以在浏览器里推门进去。**
 
 [![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.ccwu.cc/)
-[![版本](https://img.shields.io/badge/release-v2.0.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v2.0.0)
+[![版本](https://img.shields.io/badge/release-v3.0.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.0.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)
 [![30s 短片](https://img.shields.io/badge/film-30s%20%C2%B7%20120%20BPM-b8621b?style=flat-square)](#三十秒先看个片子)
@@ -16,6 +16,18 @@
 没有框架、没有构建步骤、没有一张图片素材，主体是**一个 HTML 文件**。
 
 > 🌐 **在线体验：<https://chenqiyue.ccwu.cc/>** —— 手机也能进，拖动环顾，点发光的物件。
+
+---
+
+## V3.0.0 更新亮点（2D 电影级交互工作台 × Blender 5.0 光追拍立得）
+
+相比 [v2.0.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v2.0.0)，**v3.0.0** 将 2D 落地页重塑为一座**「一扇门，变形出整间书房」**的实体软件工程工作台，保留全部 3D 书房体验并新增六大物理级交互：
+
+- **压叠画册舞台 & 本地化 Lenis + GSAP 转场**：全站内置自托管 `Lenis + GSAP ScrollTrigger`（零国外 CDN 依赖，120Hz 单时钟丝滑驱动），告别普通长网页空白断层；包含**拱门拉宽接短片开画幅**、**宽银幕 3D 翻面衔接桌面**、**滚轮逐字刷墨金句**、**3D 弧形可拖拽作品长廊 + 机械翻牌序号 `01→08`**、**书架 3D 弹出抽书**与**贯穿全站的建筑黄铜导线**。
+- **Blender 5.0 Cycles 光追复古拍立得（`04 桌上的拍立得`）**：使用 Blender 5.0 Cycles 离线物理光线追踪渲染 24 帧透明背景（含真实 Shadow Catcher 桌面阴影）WebP 序列帧；支持**滚轮旋转机身 / 点击红色实体快门闪光 + 马达吐纸**、**晃动相纸加速显影（Shake-to-Develop）**、**桌面自由拖拽**与**3D 翻面复古明信片背面（邮戳 + 访客号 + 一键保存 800×960 高清 PNG）**，内置 6 款书房主题纪念明信片。
+- **真实 3D 精装访客手记簿（`06 桌角访客手记簿`）**：带亚麻布硬壳封面随滚轮 3D 翻开、书脊阴影、丝绸书签带与左页 4 色实体便签本；直连 `/api/notes`（对齐服务端 `48/12` 字数限制并实时计数），支持 **4 条/页 3D 翻页分页**与朱砂红「同感」印章。
+- **物理黄铜拉绳 × 全屏光波切昼夜 × 桌边软工玩具**：右上角单摆物理拉绳拖拽切换昼夜（View Transitions 圆形光波扩散，连拽 5 次触发书桌失重坍塌彩蛋）；关于区新增**迷你桌面控制台（`DESK CONSOLE`）+ 3 颗真实 3D PBT 机械键帽（`ESC / RUN / ☕`，合成茶轴触底声）**；支持 `Ctrl + K` 无滚动条极客指令栏、底部极简 IDE 状态条（超速滚轮彩蛋）、窗外微雨白噪音与全站全新**「灯泡里的微缩书房」多尺寸 Favicon**。
+- **账号与工程加固**：同步更新 X（Twitter）账号为 `@ChenQiyue0929`；修复右侧导航点 `#rooms` 与 `Lenis` 联动、移动端拍立得兼容、首屏顶部留白与短片截断问题；同步脚本全面升级 `GITHUB_TOKEN` 鉴权与三重错峰定时。
 
 ---
 
@@ -32,6 +44,7 @@
 
 ## 目录
 
+- [V3.0.0 更新亮点](#v300-更新亮点2d-电影级交互工作台--blender-50-光追拍立得)
 - [V2.0.0 更新亮点](#v200-更新亮点)
 - [三十秒，先看个片子](#三十秒先看个片子)
 - [这是什么](#这是什么)
@@ -105,6 +118,16 @@
 ---
 
 ## 截图
+
+**V3.0.0 全新 2D 实体工作台、Blender 5.0 拍立得明信片与 3D 精装访客手记簿**：
+
+| 门厅（物理黄铜拉绳 + 丝绸书签轨 + IDE 状态条） | 关于区（滚轮刷墨金句 + 控制台 + 3D PBT 键帽） |
+|---|---|
+| ![V3 门厅](docs/screenshots/22-v3-hero.jpg) | ![V3 控制台与键帽](docs/screenshots/23-v3-about-console.jpg) |
+| **Blender 5.0 Cycles 拍立得（吐相纸 + 明信片翻面保存）** | **3D 精装访客手记簿（封面翻开 + 多页翻页）** |
+| ![V3 拍立得明信片](docs/screenshots/24-v3-polaroid.jpg) | ![V3 访客手记簿](docs/screenshots/25-v3-guestbook.jpg) |
+
+**V2.0.0 经典门厅与 3D 书房**：
 
 | 门厅（2D · 白天默认） | 3D 房间（白天 · 体积光 + 机位栏） |
 |---|---|
