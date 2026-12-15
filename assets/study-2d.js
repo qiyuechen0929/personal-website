@@ -1,9 +1,7 @@
 /* ==========================================================================
-   ChenQiyue 的书房 · 2D 电影级粘滞转场 × 实体软工工作台（V3）
-   · 本地化 Lenis + GSAP ScrollTrigger（零国外 CDN，120Hz 单时钟丝滑驱动）
-   · 穿门放大 + 影院变调 / 滚轮逐字刷墨 + 蓝图折页 / 3D 弧形可拖拽作品长廊
-   · 实体 3D PBT 机械键帽（ESC / RUN / ☕）+ 可撕拉丝反光开发者贴纸
-   · 物理黄铜单摆拉绳 × View Transitions 光波切昼夜 × 软木板便签墙 × Ctrl+K
+   ChenQiyue 的书房 · V4《一扇门，变形出整间书房》
+   · 压叠画册舞台（零空白断层）× 6 大连续变形转场（全本地 Lenis + GSAP）
+   · 零贴纸 · 零暗幕遮视频 · 3D PBT 机械键帽 · 机械翻牌序号 · 物理拉绳
    ========================================================================== */
 (function initStudy2D() {
   const siteEl = document.getElementById('site');
@@ -34,70 +32,45 @@
     showToast(n >= 5 ? '已解锁「书房常客」火漆印章 — 感谢你把屋子翻了个遍' : ('发现桌边机关：' + label), n + ' / 5');
   }
 
-  /* -------------------- 1. 纯 Web Audio 合成微音效（含真实机械轴体声） -------------------- */
+  /* -------------------- 1. 纯 Web Audio 合成微音效 -------------------- */
   const SFX = {
     on: localStorage.getItem('study_sfx') === '1',
-    ctx: null,
-    rainNode: null,
-    rainOn: false,
+    ctx: null, rainNode: null, rainOn: false,
     ensure() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
-      }
+      if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       return this.ctx;
     },
     click() {
       if (!this.on) return;
       const c = this.ensure(); if (!c) return;
-      const t = c.currentTime;
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(1150, t);
-      o.frequency.exponentialRampToValueAtTime(240, t + 0.045);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(0.12, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-      o.connect(g).connect(c.destination);
-      o.start(t); o.stop(t + 0.06);
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(1150, t); o.frequency.exponentialRampToValueAtTime(240, t + 0.045);
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.12, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.06);
     },
-    // 真实茶轴/麻将音 PBT 机械键帽按压声（即使静音，主动按键也可轻响）
     keyThock(force) {
       if (!this.on && !force) return;
       const c = this.ensure(); if (!c) return;
-      const t = c.currentTime;
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(290, t);
-      o.frequency.exponentialRampToValueAtTime(92, t + 0.032);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(0.14, t + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
-      o.connect(g).connect(c.destination);
-      o.start(t); o.stop(t + 0.045);
-      // 极短高频触底脆响
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(290, t); o.frequency.exponentialRampToValueAtTime(92, t + 0.032);
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.14, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.042);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.045);
       const buf = c.createBuffer(1, Math.floor(c.sampleRate * 0.014), c.sampleRate);
       const d = buf.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.2));
       const src = c.createBufferSource(); src.buffer = buf;
       const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 2400;
       const g2 = c.createGain(); g2.gain.value = 0.06;
-      src.connect(flt).connect(g2).connect(c.destination);
-      src.start(t);
+      src.connect(flt).connect(g2).connect(c.destination); src.start(t);
     },
     woodTap() {
       if (!this.on) return;
       const c = this.ensure(); if (!c) return;
-      const t = c.currentTime;
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(420, t);
-      o.frequency.exponentialRampToValueAtTime(160, t + 0.035);
-      g.gain.setValueAtTime(0.06, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
-      o.connect(g).connect(c.destination);
-      o.start(t); o.stop(t + 0.045);
+      const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.035);
+      g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.045);
     },
     paperSlap() {
       if (!this.on) return;
@@ -108,94 +81,63 @@
       const src = c.createBufferSource(); src.buffer = buf;
       const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1400;
       const g = c.createGain(); g.gain.value = 0.09;
-      src.connect(flt).connect(g).connect(c.destination);
-      src.start();
+      src.connect(flt).connect(g).connect(c.destination); src.start();
     },
     toggleRain() {
       const c = this.ensure(); if (!c) return false;
-      if (this.rainOn && this.rainNode) {
-        try { this.rainNode.stop(); } catch {}
-        this.rainNode = null; this.rainOn = false;
-        return false;
-      }
-      const len = c.sampleRate * 3;
-      const buf = c.createBuffer(1, len, c.sampleRate);
-      const ch = buf.getChannelData(0);
+      if (this.rainOn && this.rainNode) { try { this.rainNode.stop(); } catch {} this.rainNode = null; this.rainOn = false; return false; }
+      const len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
       let b0 = 0, b1 = 0, b2 = 0;
       for (let i = 0; i < len; i++) {
         const w = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + w * 0.029;
-        b1 = 0.985 * b1 + w * 0.032;
-        b2 = 0.950 * b2 + w * 0.048;
+        b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048;
         ch[i] = (b0 + b1 + b2 + w * 0.018) * 0.45;
       }
       const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
       const flt = c.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 950;
       const g = c.createGain(); g.gain.value = 0.09;
-      src.connect(flt).connect(g).connect(c.destination);
-      src.start();
-      this.rainNode = src; this.rainOn = true;
-      return true;
+      src.connect(flt).connect(g).connect(c.destination); src.start();
+      this.rainNode = src; this.rainOn = true; return true;
     }
   };
 
-  /* -------------------- 2. 顶栏实时问候 + ⌘K / 音效按钮 + 底部 IDE 状态条 -------------------- */
+  /* -------------------- 2. 顶栏问候 + ⌘K / 音效 + 底部 IDE 状态条 -------------------- */
   function updateTimeGreeting() {
     const sm = document.querySelector('#site-top .sb small');
     if (!sm) return;
-    const now = new Date();
-    const h = now.getHours();
+    const now = new Date(), h = now.getHours();
     const hh = String(h).padStart(2, '0'), mm = String(now.getMinutes()).padStart(2, '0');
-    let line = '一间会呼吸的屋子';
-    if (h >= 5 && h < 11) line = `${hh}:${mm} · 早安，窗台刚透进光`;
-    else if (h >= 11 && h < 17) line = `${hh}:${mm} · 午后书桌，欢迎坐坐`;
-    else if (h >= 17 && h < 21) line = `${hh}:${mm} · 傍晚，台灯刚亮起`;
-    else line = `${hh}:${mm} · 深夜书房，为你留着灯`;
-    sm.textContent = line;
+    sm.textContent = h >= 5 && h < 11 ? `${hh}:${mm} · 早安，窗台刚透进光`
+      : h >= 11 && h < 17 ? `${hh}:${mm} · 午后书桌，欢迎坐坐`
+      : h >= 17 && h < 21 ? `${hh}:${mm} · 傍晚，台灯刚亮起`
+      : `${hh}:${mm} · 深夜书房，为你留着灯`;
   }
-  updateTimeGreeting();
-  setInterval(updateTimeGreeting, 30000);
+  updateTimeGreeting(); setInterval(updateTimeGreeting, 30000);
 
   const siteTools = document.getElementById('site-tools');
   if (siteTools) {
     const cmdBtn = document.createElement('button');
-    cmdBtn.className = 'tbtn glass'; cmdBtn.id = 'st-cmd';
-    cmdBtn.title = '快捷指令面板（Ctrl + K）';
-    cmdBtn.innerHTML = '<span>⌘K</span>';
-    cmdBtn.addEventListener('click', () => openCmdPalette());
+    cmdBtn.className = 'tbtn glass'; cmdBtn.id = 'st-cmd'; cmdBtn.title = '快捷指令面板（Ctrl + K）';
+    cmdBtn.innerHTML = '<span>⌘K</span>'; cmdBtn.addEventListener('click', () => openCmdPalette());
     siteTools.insertBefore(cmdBtn, siteTools.firstChild);
 
     const sfxBtn = document.createElement('button');
-    sfxBtn.className = 'tbtn glass' + (SFX.on ? ' on' : '');
-    sfxBtn.id = 'st-sfx'; sfxBtn.title = '桌边微音效（拉绳 / 键帽 / 翻书 / 便签）';
-    sfxBtn.setAttribute('aria-label', '桌边微音效');
+    sfxBtn.className = 'tbtn glass' + (SFX.on ? ' on' : ''); sfxBtn.id = 'st-sfx';
+    sfxBtn.title = '桌边微音效'; sfxBtn.setAttribute('aria-label', '桌边微音效');
     sfxBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/></svg>';
     sfxBtn.addEventListener('click', () => {
-      SFX.on = !SFX.on;
-      localStorage.setItem('study_sfx', SFX.on ? '1' : '0');
-      sfxBtn.classList.toggle('on', SFX.on);
-      if (SFX.on) SFX.click();
+      SFX.on = !SFX.on; localStorage.setItem('study_sfx', SFX.on ? '1' : '0');
+      sfxBtn.classList.toggle('on', SFX.on); if (SFX.on) SFX.click();
       showToast(SFX.on ? '桌边微音效已开启' : '桌边微音效已静音');
     });
     siteTools.insertBefore(sfxBtn, document.getElementById('st-theme'));
   }
 
-  // 底部极简软件工程 IDE 状态条
   const ideBar = document.createElement('div');
   ideBar.id = 'ide-status';
-  ideBar.innerHTML = `
-    <div class="is-g">
-      <span><i class="is-dot"></i>main*</span>
-      <span>0 errors</span>
-      <span>SE · 2026</span>
-    </div>
-    <div class="is-g">
-      <span id="is-sec">00 · 门厅</span>
-      <span>23.02°N · 东莞</span>
-      <span id="is-pct">0%</span>
-    </div>
-  `;
+  ideBar.innerHTML = `<div class="is-g"><span><i class="is-dot"></i>main*</span><span id="is-err">0 errors</span><span>SE · 2026</span></div><div class="is-g"><span id="is-sec">00 · 门厅</span><span>23.02°N · 东莞</span><span id="is-pct">0%</span></div>`;
   document.body.appendChild(ideBar);
+  const isErr = document.getElementById('is-err');
 
   /* -------------------- 3. View Transitions 圆形光波切昼夜 -------------------- */
   let internalThemeClick = false;
@@ -213,9 +155,7 @@
           { duration: 640, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
         );
       }).catch(() => {});
-    } else {
-      themeBtn.click();
-    }
+    } else themeBtn.click();
   }
   const rawThemeBtn = document.getElementById('st-theme');
   if (rawThemeBtn) {
@@ -223,8 +163,7 @@
       if (internalThemeClick) return;
       e.stopImmediatePropagation();
       const r = rawThemeBtn.getBoundingClientRect();
-      internalThemeClick = true;
-      toggleThemeWithWave(r.left + r.width / 2, r.top + r.height / 2);
+      internalThemeClick = true; toggleThemeWithWave(r.left + r.width / 2, r.top + r.height / 2);
       setTimeout(() => { internalThemeClick = false; }, 50);
     }, true);
   }
@@ -244,11 +183,7 @@
     });
   })();
 
-  /* -------------------- 5. 影院变调层 + 建筑黄铜金线 SVG -------------------- */
-  const cinemaVeil = document.createElement('div');
-  cinemaVeil.id = 'cinema-veil';
-  document.body.appendChild(cinemaVeil);
-
+  /* -------------------- 5. 建筑黄铜金线 SVG -------------------- */
   const threadSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   threadSvg.id = 'brass-thread';
   threadSvg.setAttribute('viewBox', '0 0 100 1000');
@@ -257,180 +192,69 @@
   document.body.appendChild(threadSvg);
   const btPath = threadSvg.querySelector('#bt-path');
   let btLen = 1100;
-  try {
-    btLen = btPath.getTotalLength();
-    btPath.style.strokeDasharray = btLen;
-    btPath.style.strokeDashoffset = btLen;
-  } catch {}
+  try { btLen = btPath.getTotalLength(); btPath.style.strokeDasharray = btLen; btPath.style.strokeDashoffset = btLen; } catch {}
 
   /* -------------------- 6. 物理单摆黄铜拉绳 -------------------- */
   let cordPullCount = 0, cordLastPull = 0;
   (function initPullCord() {
     const wrap = document.createElement('div');
-    wrap.id = 'pull-cord-wrap';
-    wrap.innerHTML = '<canvas id="pull-cord" width="192" height="440"></canvas>';
+    wrap.id = 'pull-cord-wrap'; wrap.innerHTML = '<canvas id="pull-cord" width="192" height="440"></canvas>';
     document.body.appendChild(wrap);
-    const bubble = document.createElement('div');
-    bubble.id = 'cord-bubble';
-    document.body.appendChild(bubble);
+    const bubble = document.createElement('div'); bubble.id = 'cord-bubble'; document.body.appendChild(bubble);
     let bubbleTimer = null;
-    function sayCord(msg) {
-      bubble.textContent = msg; bubble.classList.add('on');
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => bubble.classList.remove('on'), 2600);
-    }
-
-    const cvs = wrap.querySelector('#pull-cord');
-    const ctx = cvs.getContext('2d');
+    function sayCord(msg) { bubble.textContent = msg; bubble.classList.add('on'); clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => bubble.classList.remove('on'), 2600); }
+    const cvs = wrap.querySelector('#pull-cord'), ctx = cvs.getContext('2d');
     const W = 96, H = 220, anchor = { x: W / 2, y: 0 }, restLen = 104;
     const bob = { x: W / 2 + 12, y: restLen, vx: -1.8, vy: 0 };
     let dragging = false, armed = false;
     cvs.setAttribute('data-ctx', 'PULL ↓');
-
-    function getLocal(e) {
-      const r = cvs.getBoundingClientRect();
-      return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) };
-    }
-    cvs.addEventListener('pointerdown', (e) => {
-      const p = getLocal(e);
-      if (Math.hypot(p.x - bob.x, p.y - bob.y) > 34) return;
-      dragging = true; armed = false;
-      cvs.classList.add('grabbing'); cvs.setPointerCapture(e.pointerId);
-    });
-    cvs.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const p = getLocal(e);
-      bob.x = Math.max(14, Math.min(W - 14, p.x));
-      bob.y = Math.max(46, Math.min(H - 22, p.y));
-      bob.vx = 0; bob.vy = 0;
-      if (Math.hypot(bob.x - anchor.x, bob.y - anchor.y) > restLen + 36) armed = true;
-    });
+    const getLocal = (e) => { const r = cvs.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / r.width), y: (e.clientY - r.top) * (H / r.height) }; };
+    cvs.addEventListener('pointerdown', (e) => { const p = getLocal(e); if (Math.hypot(p.x - bob.x, p.y - bob.y) > 34) return; dragging = true; armed = false; cvs.classList.add('grabbing'); cvs.setPointerCapture(e.pointerId); });
+    cvs.addEventListener('pointermove', (e) => { if (!dragging) return; const p = getLocal(e); bob.x = Math.max(14, Math.min(W - 14, p.x)); bob.y = Math.max(46, Math.min(H - 22, p.y)); bob.vx = 0; bob.vy = 0; if (Math.hypot(bob.x - anchor.x, bob.y - anchor.y) > restLen + 36) armed = true; });
     function release() {
-      if (!dragging) return;
-      dragging = false; cvs.classList.remove('grabbing');
+      if (!dragging) return; dragging = false; cvs.classList.remove('grabbing');
       if (armed) {
         armed = false; SFX.click();
-        const r = cvs.getBoundingClientRect();
-        internalThemeClick = true;
+        const r = cvs.getBoundingClientRect(); internalThemeClick = true;
         toggleThemeWithWave(r.left + (bob.x / W) * r.width, r.top + (bob.y / H) * r.height);
-        setTimeout(() => { internalThemeClick = false; }, 60);
-        unlock('cord', '物理黄铜拉绳');
-        const now = Date.now();
-        cordPullCount = (now - cordLastPull < 6000) ? cordPullCount + 1 : 1;
-        cordLastPull = now;
+        setTimeout(() => { internalThemeClick = false; }, 60); unlock('cord', '物理黄铜拉绳');
+        const now = Date.now(); cordPullCount = (now - cordLastPull < 6000) ? cordPullCount + 1 : 1; cordLastPull = now;
         if (cordPullCount === 3) sayCord('手感还不错吧？');
-        else if (cordPullCount >= 5) {
-          cordPullCount = 0;
-          sayCord('别拽啦，灯绳快被你拉断了！');
-          setTimeout(() => triggerGravityCollapse(), 420);
-        }
+        else if (cordPullCount >= 5) { cordPullCount = 0; sayCord('别拽啦，灯绳快被你拉断了！'); setTimeout(() => triggerGravityCollapse(), 420); }
       }
       bob.vy -= 5.5;
     }
-    cvs.addEventListener('pointerup', release);
-    cvs.addEventListener('pointercancel', release);
-
+    cvs.addEventListener('pointerup', release); cvs.addEventListener('pointercancel', release);
     (function draw() {
       if (!dragging) {
-        const dx = bob.x - anchor.x, dy = bob.y - anchor.y, dist = Math.hypot(dx, dy) || 1;
-        const stretch = dist - restLen, k = 0.085;
-        bob.vx += (-dx / dist) * stretch * k;
-        bob.vy += (-dy / dist) * stretch * k + 0.58;
-        bob.vx *= 0.93; bob.vy *= 0.90;
-        bob.x += bob.vx; bob.y += bob.vy;
+        const dx = bob.x - anchor.x, dy = bob.y - anchor.y, dist = Math.hypot(dx, dy) || 1, stretch = dist - restLen, k = 0.085;
+        bob.vx += (-dx / dist) * stretch * k; bob.vy += (-dy / dist) * stretch * k + 0.58;
+        bob.vx *= 0.93; bob.vy *= 0.90; bob.x += bob.vx; bob.y += bob.vy;
       }
       ctx.save(); ctx.scale(2, 2); ctx.clearRect(0, 0, W, H);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const midX = (anchor.x + bob.x) / 2 + bob.vx * 1.4;
-      const midY = (anchor.y + bob.y) / 2 + (dragging ? 2 : 6);
-      ctx.beginPath(); ctx.moveTo(anchor.x, anchor.y);
-      ctx.quadraticCurveTo(midX, midY, bob.x, bob.y - 10);
-      ctx.strokeStyle = isDark ? 'rgba(226,184,120,0.72)' : 'rgba(92,70,46,0.58)';
-      ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.beginPath(); ctx.arc(anchor.x, 4, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? '#d9a45b' : '#8b6236'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(anchor.x, anchor.y); ctx.quadraticCurveTo((anchor.x + bob.x) / 2 + bob.vx * 1.4, (anchor.y + bob.y) / 2 + (dragging ? 2 : 6), bob.x, bob.y - 10);
+      ctx.strokeStyle = isDark ? 'rgba(226,184,120,0.72)' : 'rgba(92,70,46,0.58)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(anchor.x, 4, 3.2, 0, Math.PI * 2); ctx.fillStyle = isDark ? '#d9a45b' : '#8b6236'; ctx.fill();
       const grd = ctx.createLinearGradient(bob.x - 7, bob.y - 11, bob.x + 7, bob.y + 11);
       if (armed) { grd.addColorStop(0, '#fff2cf'); grd.addColorStop(1, '#d98a36'); }
       else { grd.addColorStop(0, isDark ? '#f0c888' : '#c89352'); grd.addColorStop(1, isDark ? '#9e6828' : '#7b5022'); }
-      ctx.beginPath(); ctx.roundRect(bob.x - 6, bob.y - 11, 12, 20, 6);
-      ctx.fillStyle = grd; ctx.fill();
-      ctx.strokeStyle = isDark ? 'rgba(255,245,220,0.45)' : 'rgba(40,28,16,0.28)';
-      ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); ctx.arc(bob.x, bob.y + 12, 4.2, 0, Math.PI * 2);
-      ctx.strokeStyle = isDark ? '#e6ba74' : '#8c5d2c'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.restore();
-      requestAnimationFrame(draw);
+      ctx.beginPath(); ctx.roundRect(bob.x - 6, bob.y - 11, 12, 20, 6); ctx.fillStyle = grd; ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255,245,220,0.45)' : 'rgba(40,28,16,0.28)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(bob.x, bob.y + 12, 4.2, 0, Math.PI * 2); ctx.strokeStyle = isDark ? '#e6ba74' : '#8c5d2c'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.restore(); requestAnimationFrame(draw);
     })();
   })();
 
-  /* -------------------- 7. 实体可撕拉丝反光开发者贴纸（Die-Cut Vinyl Stickers） -------------------- */
+  /* -------------------- 7. 深夜台灯手电筒 + 语境胶囊光标 -------------------- */
   if (!TOUCH && !REDUCED) {
-    const STICKERS = [
-      { parent: '#hero',   text: 'SE · 2026',          cls: 'vs-ink vs-pill',   top: '18%', right: '6%',  rot: '6deg' },
-      { parent: '#hero',   text: 'git push --force',   cls: 'vs-terra',         bottom: '16%', left: '4%', rot: '-5deg' },
-      { parent: '#about',  text: 'WORKS ON MY MACHINE',cls: 'vs-brass',         top: '76px', right: '2%', rot: '4deg' },
-      { parent: '#about',  text: 'sudo make coffee',   cls: 'vs-paper',         bottom: '24px', left: '1%', rot: '-4deg' },
-      { parent: '#life',   text: '404: SLEEP NOT FOUND',cls: 'vs-sage',         top: '84px', right: '3%', rot: '-3deg' }
-    ];
-    STICKERS.forEach((st) => {
-      const host = document.querySelector(st.parent);
-      if (!host) return;
-      const el = document.createElement('div');
-      el.className = 'vinyl-sticker ' + st.cls;
-      el.textContent = st.text;
-      el.style.setProperty('--srot', st.rot);
-      if (st.top) el.style.top = st.top;
-      if (st.bottom) el.style.bottom = st.bottom;
-      if (st.left) el.style.left = st.left;
-      if (st.right) el.style.right = st.right;
-      el.setAttribute('data-ctx', 'DRAG 贴纸');
-      host.appendChild(el);
-
-      let dx = 0, dy = 0, ox = 0, oy = 0, dragging = false;
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--sx', ((e.clientX - r.left) / r.width).toFixed(2));
-        if (!dragging) return;
-        dx = ox + (e.clientX - el._sx);
-        dy = oy + (e.clientY - el._sy);
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.07)`;
-      });
-      el.addEventListener('pointerdown', (e) => {
-        e.stopPropagation();
-        dragging = true;
-        el._sx = e.clientX; el._sy = e.clientY;
-        el.classList.add('dragging');
-        el.setPointerCapture(e.pointerId);
-        SFX.paperSlap();
-      });
-      const drop = () => {
-        if (!dragging) return;
-        dragging = false;
-        ox = dx; oy = dy;
-        el.classList.remove('dragging');
-        el.style.transform = `translate3d(${ox}px, ${oy}px, 0) rotate(${st.rot})`;
-        SFX.paperSlap();
-        unlock('sticker', '可撕开发者贴纸');
-      };
-      el.addEventListener('pointerup', drop);
-      el.addEventListener('pointercancel', drop);
-    });
-  }
-
-  /* -------------------- 8. 深夜台灯手电筒 + 语境胶囊光标 -------------------- */
-  if (!TOUCH && !REDUCED) {
-    const torch = document.createElement('div');
-    torch.id = 'dark-torch'; document.body.appendChild(torch);
-    const cc = document.createElement('div');
-    cc.id = 'ctx-cursor'; cc.innerHTML = '<span class="cc-pill"></span>';
-    document.body.appendChild(cc);
+    const torch = document.createElement('div'); torch.id = 'dark-torch'; document.body.appendChild(torch);
+    const cc = document.createElement('div'); cc.id = 'ctx-cursor'; cc.innerHTML = '<span class="cc-pill"></span>'; document.body.appendChild(cc);
     const pill = cc.querySelector('.cc-pill');
     let mx = -100, my = -100, cx = -100, cy = -100;
-
     window.addEventListener('pointermove', (e) => {
       mx = e.clientX; my = e.clientY;
-      torch.style.setProperty('--tx', mx + 'px');
-      torch.style.setProperty('--ty', my + 'px');
+      torch.style.setProperty('--tx', mx + 'px'); torch.style.setProperty('--ty', my + 'px');
       cc.classList.add('vis');
       const t = e.target && e.target.closest && e.target.closest('[data-ctx], #projCards .card, #doorway, #open-space, #open-space-2, #life .books .book, .pbt-key');
       let label = '';
@@ -441,48 +265,35 @@
         else if (t.matches('#life .books .book')) label = '抽出一看';
         else if (t.matches('.pbt-key')) label = 'PRESS';
       }
-      if (label) { pill.textContent = label; cc.classList.add('labeled'); }
-      else cc.classList.remove('labeled');
+      if (label) { pill.textContent = label; cc.classList.add('labeled'); } else cc.classList.remove('labeled');
     }, { passive: true });
-
-    (function loopCursor() {
-      cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
-      cc.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loopCursor);
-    })();
+    (function loopCursor() { cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22; cc.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loopCursor); })();
   }
 
-  /* -------------------- 9. 丝绸书签进度轨 + 建筑金线同步 -------------------- */
+  /* -------------------- 8. 丝绸书签进度轨 -------------------- */
   const ribbon = document.createElement('div');
   ribbon.id = 'silk-ribbon';
   ribbon.innerHTML = '<div class="sr-track"><div class="sr-fill"></div></div><div class="sr-meta">00 · 门厅</div>';
   document.body.appendChild(ribbon);
-  const srFill = ribbon.querySelector('.sr-fill');
-  const srMeta = ribbon.querySelector('.sr-meta');
-  const isSec = document.getElementById('is-sec');
-  const isPct = document.getElementById('is-pct');
+  const srFill = ribbon.querySelector('.sr-fill'), srMeta = ribbon.querySelector('.sr-meta');
+  const isSec = document.getElementById('is-sec'), isPct = document.getElementById('is-pct');
 
   function updateProgressUI() {
     const max = Math.max(1, siteEl.scrollHeight - siteEl.clientHeight);
     const ratio = Math.min(1, Math.max(0, siteEl.scrollTop / max));
-    const pct = ratio * 100;
-    srFill.style.height = pct.toFixed(1) + '%';
+    srFill.style.height = (ratio * 100).toFixed(1) + '%';
     if (btPath) btPath.style.strokeDashoffset = (btLen * (1 - ratio)).toFixed(1);
-    if (isPct) isPct.textContent = Math.round(pct) + '%';
-
+    if (isPct) isPct.textContent = Math.round(ratio * 100) + '%';
     const secs = [...document.querySelectorAll('#site section[data-nav]')];
     let cur = '00 · 门厅';
     const mid = siteEl.scrollTop + siteEl.clientHeight * 0.36;
-    secs.forEach((s, i) => {
-      if (s.offsetTop <= mid) cur = String(i).padStart(2, '0') + ' · ' + s.getAttribute('data-nav');
-    });
-    srMeta.textContent = cur;
-    if (isSec) isSec.textContent = cur;
+    secs.forEach((s, i) => { if (s.offsetTop <= mid) cur = String(i).padStart(2, '0') + ' · ' + s.getAttribute('data-nav'); });
+    srMeta.textContent = cur; if (isSec) isSec.textContent = cur;
   }
   siteEl.addEventListener('scroll', updateProgressUI, { passive: true });
   updateProgressUI();
 
-  /* -------------------- 10. 关于区：滚轮逐字刷墨金句 + 桌边控制台 + 3D PBT 机械键帽 -------------------- */
+  /* -------------------- 9. 关于区：滚轮刷墨 + 桌面控制台 + 3D PBT 键帽 -------------------- */
   const aboutSec = document.getElementById('about');
   let inkChars = [];
   if (aboutSec) {
@@ -490,10 +301,8 @@
     if (grid) {
       const stage = document.createElement('div');
       stage.className = 'ink-quote-stage';
-      const line1 = '有些项目解决问题，有些项目制造问题。';
-      const line2 = '我主要负责把它们做出来。';
       const wrapChars = (str, cls) => [...str].map((ch) => `<span class="ik ${cls || ''}">${ch}</span>`).join('');
-      stage.innerHTML = `<div class="ink-quote-kicker">MANIFESTO · SCROLL TO INK</div><div class="ink-quote-text">${wrapChars(line1)}<br>${wrapChars(line2, 'em')}</div>`;
+      stage.innerHTML = `<div class="ink-quote-kicker">MANIFESTO · SCROLL TO INK</div><div class="ink-quote-text">${wrapChars('有些项目解决问题，有些项目制造问题。')}<br>${wrapChars('我主要负责把它们做出来。', 'em')}</div>`;
       grid.parentNode.insertBefore(stage, grid);
       inkChars = [...stage.querySelectorAll('.ik')];
       if (REDUCED || TOUCH) inkChars.forEach((c) => c.classList.add('lit'));
@@ -532,31 +341,30 @@
       </div>
     `;
     factsEl.appendChild(con);
-    const out = con.querySelector('#dc-out');
-    const inp = con.querySelector('#dc-in');
-
+    const out = con.querySelector('#dc-out'), inp = con.querySelector('#dc-in');
     function printLine(text, isCmd) {
       const d = document.createElement('div');
-      d.className = 'dc-line' + (isCmd ? ' dc-cmd' : '');
-      d.textContent = text;
-      out.appendChild(d);
-      out.scrollTop = out.scrollHeight;
+      d.className = 'dc-line' + (isCmd ? ' dc-cmd' : ''); d.textContent = text;
+      out.appendChild(d); out.scrollTop = out.scrollHeight;
+      return d;
     }
-
     function runConsole(raw) {
       const cmd = (raw || '').trim().toLowerCase();
       if (!cmd) return;
       printLine('> ' + cmd, true);
       if (cmd === 'help') printLine('可用暗号：whoami / fortune / coffee / build / rain / lights / gravity / enter / clear');
       else if (cmd === 'whoami') printLine('ChenQiyue · 软件工程学生 · 坐标东莞 · 喜欢折腾 AI / 开源 / Web / 3D。');
-      else if (cmd === 'fortune') {
-        printLine(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]);
-        SFX.paperSlap(); unlock('fortune', '书桌今日签筒');
-      } else if (cmd === 'coffee') {
-        printLine('    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----`  一杯热手冲已端上桌。');
-      } else if (cmd === 'build' || cmd === 'run') {
-        printLine('[build] compiling study-2d.mjs...');
-        setTimeout(() => printLine('[build] ✓ 0 errors, 0 warnings · 120fps ready.'), 240);
+      else if (cmd === 'fortune') { printLine(FORTUNES[Math.floor(Math.random() * FORTUNES.length)]); SFX.paperSlap(); unlock('fortune', '书桌今日签筒'); }
+      else if (cmd === 'coffee') printLine('    ( (\n     ) )\n  ........\n  |      |]\n  \\      /\n   `----`  一杯热手冲已端上桌。');
+      else if (cmd === 'build' || cmd === 'run') {
+        const line = printLine('Building ChenQiyue... [          ] 0%');
+        let p = 0;
+        const iv = setInterval(() => {
+          p += 20;
+          const filled = '█'.repeat(p / 10) + ' '.repeat(10 - p / 10);
+          line.textContent = p < 100 ? `Building ChenQiyue... [${filled}] ${p}%` : `Building ChenQiyue... [██████████] 100% · 好奇心溢出`;
+          if (p >= 100) clearInterval(iv);
+        }, 70);
       } else if (cmd === 'rain') {
         const on = SFX.toggleRain();
         con.querySelector('[data-cmd="rain"]').classList.toggle('active', on);
@@ -567,7 +375,6 @@
       else if (cmd === 'clear') out.innerHTML = '';
       else printLine(`未识别的暗号「${cmd}」，输入 help 看看能玩什么。`);
     }
-
     con.querySelectorAll('.dc-chip').forEach((b) => b.addEventListener('click', () => runConsole(b.dataset.cmd)));
     con.querySelector('#dc-form').addEventListener('submit', (e) => { e.preventDefault(); runConsole(inp.value); inp.value = ''; });
     con.querySelectorAll('.pbt-key').forEach((k) => {
@@ -581,7 +388,7 @@
     });
   }
 
-  /* -------------------- 11. 书架真·抽书交互 + 批注抽屉 -------------------- */
+  /* -------------------- 10. 书架真·抽书 + 批注 -------------------- */
   const BOOK_NOTES = [
     '「把每次踩坑和灵光一闪都记下来，几年后回头翻，比任何简历都真实。」— 书房主人的持续手记',
     '「好的代码不是写给机器跑的，是写给半年后忘了上下文的自己看的。」— 常翻常新的工程案头书',
@@ -599,12 +406,11 @@
       const note = document.createElement('div');
       note.className = 'book-note';
       note.innerHTML = `${BOOK_NOTES[idx] || '屋子里的每一本书，都留着一点折角和批注。'}<small>书脊批注 · 再次点击收起</small>`;
-      bk.after(note);
-      SFX.paperSlap(); unlock('book', '书架抽书批注');
+      bk.after(note); SFX.paperSlap(); unlock('book', '书架抽书批注');
     });
   });
 
-  /* -------------------- 12. 软木板手写便签墙（直连 /api/notes） -------------------- */
+  /* -------------------- 11. 软木板手写便签墙（直连 /api/notes） -------------------- */
   const contactSec = document.getElementById('contact');
   if (contactSec) {
     const noteSec = document.createElement('section');
@@ -633,6 +439,14 @@
     const cIdx = contactSec.querySelector('.sec-head .idx'); if (cIdx) cIdx.textContent = '06';
     const bIdx = document.querySelector('#thinking .sec-head .idx'); if (bIdx) bIdx.textContent = '07';
 
+    // 在底部 #portal-cta 背后种回初始金色拱门（首尾闭环）
+    const pCta = document.getElementById('portal-cta');
+    if (pCta && !pCta.querySelector('.portal-arch-bg')) {
+      const pa = document.createElement('div');
+      pa.className = 'portal-arch-bg';
+      pCta.insertBefore(pa, pCta.firstChild);
+    }
+
     let pickedTone = 'p-cream';
     const tones = ['p-cream', 'p-kraft', 'p-sage', 'p-rose'];
     noteSec.querySelectorAll('.paper-swatch').forEach((sw) => {
@@ -654,8 +468,7 @@
       const dt = document.createElement('span');
       const ts = item.ts || item.createdAt || item.time || '';
       dt.textContent = ts ? String(ts).slice(0, 10) : '刚刚';
-      ft.append(who, dt); div.append(p, ft);
-      return div;
+      ft.append(who, dt); div.append(p, ft); return div;
     }
 
     (async () => {
@@ -669,7 +482,7 @@
         else list.slice(0, 9).forEach((n, i) => board.appendChild(makeCard(n, i, false)));
       } catch {
         board.innerHTML = '';
-        board.appendChild(makeCard({ text: '本地预览模式：上线后这里会实时同步书房便签墙。', author: 'ChenQiyue', ts: '2026' }, 0, false));
+        board.appendChild(makeCard({ text: '门没锁，欢迎留下第一张纸条。', author: 'ChenQiyue', ts: '2026' }, 0, false));
       }
     })();
 
@@ -686,7 +499,7 @@
     });
   }
 
-  /* -------------------- 13. 物理重力坍塌彩蛋 -------------------- */
+  /* -------------------- 12. 物理重力坍塌彩蛋 -------------------- */
   let gravityActive = false, gravityItems = [];
   const restoreBtn = document.createElement('button');
   restoreBtn.id = 'gravity-restore'; restoreBtn.textContent = '收拾书桌（恢复原样）';
@@ -738,7 +551,7 @@
     })();
   }
 
-  /* -------------------- 14. Ctrl + K 极客指令面板 -------------------- */
+  /* -------------------- 13. Ctrl + K 指令面板 -------------------- */
   const backdrop = document.createElement('div');
   backdrop.id = 'cmd-backdrop';
   backdrop.innerHTML = `<div id="cmd-palette" role="dialog" aria-label="快捷指令"><div class="cmd-head"><input type="text" id="cmd-input" placeholder="输入命令或搜索板块（作品、书架、便签、失重、进书房）..." autocomplete="off"><kbd>ESC</kbd></div><div class="cmd-list" id="cmd-list"></div><div class="cmd-foot"><span>↑↓ 选择 · Enter 执行</span><span>ChenQiyue Study Palette</span></div></div>`;
@@ -793,12 +606,10 @@
     else if (e.key === 'Escape' && backdrop.classList.contains('open')) closeCmdPalette();
   });
 
-  /* -------------------- 15. 拱门吸入光圈转场 + 活体标签页 -------------------- */
-  const archWarp = document.createElement('div');
-  archWarp.id = 'arch-warp'; document.body.appendChild(archWarp);
+  /* -------------------- 14. 拱门吸入光圈 + 活体标签页 -------------------- */
+  const archWarp = document.createElement('div'); archWarp.id = 'arch-warp'; document.body.appendChild(archWarp);
   ['#open-space', '#open-space-2', '#doorway'].forEach((sel) => {
-    const el = document.querySelector(sel);
-    if (!el) return;
+    const el = document.querySelector(sel); if (!el) return;
     el.addEventListener('click', () => {
       if (REDUCED) return;
       const r = el.getBoundingClientRect();
@@ -811,7 +622,7 @@
   const origTitle = document.title;
   document.addEventListener('visibilitychange', () => { document.title = document.hidden ? '书房的灯还亮着呢…' : origTitle; });
 
-  /* -------------------- 16. 本地化 Lenis + GSAP ScrollTrigger：真正超越 Hiddify 的电影级粘滞切镜 -------------------- */
+  /* -------------------- 15. 本地化 Lenis + GSAP：6 大连续变形压叠转场 -------------------- */
   function loadScript(src) {
     return new Promise((res, rej) => {
       const s = document.createElement('script'); s.src = src; s.async = false;
@@ -819,16 +630,21 @@
     });
   }
 
-  function wrapStickyStage(sel) {
+  function wrapSection(sel, sticky) {
     const sec = document.querySelector(sel);
-    if (!sec || sec.querySelector(':scope > .cine-stage')) return sec;
-    const stage = document.createElement('div');
-    stage.className = 'cine-stage';
-    const stickers = [...sec.querySelectorAll(':scope > .vinyl-sticker')];
-    while (sec.firstChild) stage.appendChild(sec.firstChild);
-    sec.appendChild(stage);
-    stickers.forEach((s) => stage.appendChild(s));
-    return sec;
+    if (!sec) return null;
+    const inner = document.createElement('div');
+    inner.className = 'cine-inner';
+    while (sec.firstChild) inner.appendChild(sec.firstChild);
+    if (sticky) {
+      const stage = document.createElement('div');
+      stage.className = 'cine-stage';
+      stage.appendChild(inner);
+      sec.appendChild(stage);
+      return stage;
+    }
+    sec.appendChild(inner);
+    return inner;
   }
 
   if (!REDUCED && !TOUCH) {
@@ -841,82 +657,87 @@
         gsap.registerPlugin(ST);
         document.body.classList.add('cine-ready');
 
-        // 1) 为四大影院章节套上 Sticky 舞台
-        wrapStickyStage('#hero');
-        wrapStickyStage('#reel');
-        wrapStickyStage('#work');
-        wrapStickyStage('#life');
+        // 1) 为所有章节套上压叠画页容器
+        const heroStage = wrapSection('#hero', true);
+        const reelStage = wrapSection('#reel', true);
+        wrapSection('#about', false);
+        const workStage = wrapSection('#work', true);
+        const lifeStage = wrapSection('#life', true);
+        wrapSection('#notes-sec', false);
+        wrapSection('#contact', false);
+        wrapSection('#thinking', false);
 
-        // 2) 初始化本地 Lenis 单时钟阻尼滚轮
+        // 2) 初始化本地 Lenis 单时钟阻尼滚轮 + 超速吐槽彩蛋
         const contentEl = siteEl.querySelector('main.wrap');
         const lenis = new window.Lenis({
-          wrapper: siteEl,
-          content: contentEl,
-          lerp: 0.082,
-          wheelMultiplier: 0.92,
-          smoothWheel: true
+          wrapper: siteEl, content: contentEl,
+          lerp: 0.08, wheelMultiplier: 0.92, smoothWheel: true
         });
         window.__lenis = lenis;
-        let scrollVel = 0;
+        let scrollVel = 0, warnTimer = null;
         lenis.on('scroll', (e) => {
           scrollVel = e.velocity || 0;
           ST.update();
           updateProgressUI();
+          if (isErr && Math.abs(scrollVel) > 26) {
+            isErr.textContent = '1 warn: 滚太快了，慢点看嘛';
+            isErr.classList.add('warn');
+            clearTimeout(warnTimer);
+            warnTimer = setTimeout(() => {
+              isErr.textContent = '0 errors';
+              isErr.classList.remove('warn');
+            }, 900);
+          }
         });
-        gsap.ticker.add((time) => {
-          if (!document.body.classList.contains('mode-space')) lenis.raf(time * 1000);
-        });
+        gsap.ticker.add((time) => { if (!document.body.classList.contains('mode-space')) lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
 
-        // 3) 第 1 幕：门厅穿门放大 + 左侧文字景深虚化退场 + 影院变暗
-        const heroLeft = document.querySelector('#hero .left');
-        const heroRight = document.querySelector('#hero .stage-right');
-        const heroCue = document.querySelector('#hero .scroll-cue');
-        if (heroLeft && heroRight) {
-          const tlHero = gsap.timeline({
-            scrollTrigger: {
-              trigger: '#hero', scroller: '#site',
-              start: 'top top', end: 'bottom top', scrub: true
-            }
+        // 3) 全局：每个章节顶部细线画笔拉出
+        document.querySelectorAll('#site .sec-head').forEach((hd) => {
+          gsap.fromTo(hd, { '--line-p': 0 }, {
+            '--line-p': 1, ease: 'none',
+            scrollTrigger: { trigger: hd, scroller: '#site', start: 'top 90%', end: 'top 55%', scrub: true }
           });
-          tlHero
-            .to(heroLeft,  { x: -64, opacity: 0, filter: 'blur(6px)', ease: 'none' }, 0)
-            .to(heroCue,   { opacity: 0, y: 18, ease: 'none' }, 0)
-            .to(heroRight, { scale: 2.35, x: -120, opacity: 0, ease: 'power1.in' }, 0.05)
-            .to(cinemaVeil,{ opacity: 0.9, ease: 'none' }, 0.25);
+        });
+
+        // 4) 转场 1：门厅 → 短片（金色拱门横向拉宽变形 + 压退 + 短片明亮开画幅，零暗幕！）
+        const heroLeft = document.querySelector('#hero .left');
+        const heroArch = document.querySelector('#hero .stage-right');
+        const heroCue = document.querySelector('#hero .scroll-cue');
+        if (heroLeft && heroArch) {
+          const tl1 = gsap.timeline({
+            scrollTrigger: { trigger: '#hero', scroller: '#site', start: 'top top', end: 'bottom top', scrub: true }
+          });
+          tl1
+            .to(heroLeft,  { x: -70, opacity: 0, filter: 'blur(4px)', ease: 'none' }, 0)
+            .to(heroCue,   { opacity: 0, y: 16, ease: 'none' }, 0)
+            .to(heroArch,  { scaleX: 1.95, scaleY: 1.15, x: -160, opacity: 0.15, ease: 'power1.inOut' }, 0.06)
+            .to(heroStage, { scale: 0.94, ease: 'none' }, 0.45);
         }
 
-        // 4) 第 1→2 幕：影院放映室宽银幕撑开 → 离开时 3D 向后折页 + 灯光重新亮起
+        // 5) 转场 2：短片（明亮开画幅）→ 关于我（短片 3D 翻面 rotateY 变成右侧书桌控制台！）
         const reelShell = document.getElementById('reelShell');
-        if (reelShell) {
-          ST.create({
-            trigger: '#reel', scroller: '#site',
-            start: 'top 60%', end: 'bottom 45%',
-            onEnter: () => document.body.classList.add('in-cinema'),
-            onLeave: () => document.body.classList.remove('in-cinema'),
-            onEnterBack: () => document.body.classList.add('in-cinema'),
-            onLeaveBack: () => document.body.classList.remove('in-cinema')
-          });
+        if (reelShell && reelStage) {
           gsap.fromTo(reelShell,
-            { scale: 0.82, borderRadius: '30px' },
+            { clipPath: 'inset(10% 18% round 28px)', scale: 0.9 },
             {
-              scale: 1, borderRadius: '14px', ease: 'none',
-              scrollTrigger: { trigger: '#reel', scroller: '#site', start: 'top 90%', end: 'top 10%', scrub: true }
+              clipPath: 'inset(0% 0% round 14px)', scale: 1, ease: 'none',
+              scrollTrigger: { trigger: '#reel', scroller: '#site', start: 'top 92%', end: 'top 8%', scrub: true }
             }
           );
           const tlReelOut = gsap.timeline({
-            scrollTrigger: { trigger: '#reel', scroller: '#site', start: 'center top', end: 'bottom top', scrub: true }
+            scrollTrigger: { trigger: '#reel', scroller: '#site', start: '55% top', end: 'bottom top', scrub: true }
           });
           tlReelOut
-            .to(reelShell, { scale: 0.9, rotateX: 10, opacity: 0.25, ease: 'none' }, 0)
-            .to(cinemaVeil, { opacity: 0, ease: 'none' }, 0);
+            .to(reelShell, { rotateY: -75, x: 140, scale: 0.72, opacity: 0.15, ease: 'power1.in' }, 0)
+            .to(reelStage, { scale: 0.94, opacity: 0.55, ease: 'none' }, 0.25);
         }
 
-        // 5) 第 2 幕：滚轮逐字刷墨金句 + 建筑蓝图 3D 折页展开
+        // 关于我：滚轮刷墨 + 右侧书桌从 rotateY(75deg) 翻面落位（承接短片翻面！）
         if (inkChars.length) {
           ST.create({
             trigger: '.ink-quote-stage', scroller: '#site',
-            start: 'top 82%', end: 'bottom 35%', scrub: true,
+            start: 'top 85%', end: 'bottom 36%', scrub: true,
             onUpdate: (self) => {
               const litCount = Math.round(self.progress * inkChars.length);
               for (let i = 0; i < inkChars.length; i++) inkChars[i].classList.toggle('lit', i < litCount);
@@ -925,65 +746,73 @@
         }
         if (factsEl) {
           gsap.fromTo(factsEl,
-            { rotateY: -18, opacity: 0.35, y: 28 },
+            { rotateY: 72, opacity: 0.2, scale: 0.88 },
             {
-              rotateY: 0, opacity: 1, y: 0, ease: 'none',
-              scrollTrigger: { trigger: factsEl, scroller: '#site', start: 'top 88%', end: 'top 38%', scrub: true }
+              rotateY: 0, opacity: 1, scale: 1, ease: 'power2.out',
+              scrollTrigger: { trigger: factsEl, scroller: '#site', start: 'top 92%', end: 'top 34%', scrub: true }
             }
           );
         }
 
-        // 6) 第 3 幕：真实 3D 弧形作品展牌长廊 + 巨型水印序号 + 速度惯性倾斜 + 可直接拖拽
+        // 6) 转场 3：关于我 → 作品长廊（魔术师开扇甩牌 → 3D 弧形展台 + 机械翻牌序号 → 末端立起变书脊）
         const projCards = document.getElementById('projCards');
-        const workStage = document.querySelector('#work .cine-stage');
         if (projCards && workStage) {
           const cards = [...projCards.querySelectorAll('.card')];
           if (cards.length > 1) {
             projCards.classList.add('rail-mode');
-            const vp = document.createElement('div');
-            vp.className = 'rail-viewport';
-            const wm = document.createElement('div');
-            wm.className = 'rail-watermark'; wm.textContent = '01';
+            const vp = document.createElement('div'); vp.className = 'rail-viewport';
+            const wmWrap = document.createElement('div'); wmWrap.className = 'rail-wm-wrap';
+            const wmReel = document.createElement('div'); wmReel.className = 'rail-wm-reel';
+            wmReel.innerHTML = cards.map((_, i) => `<span>${String(i + 1).padStart(2, '0')}</span>`).join('');
+            wmWrap.appendChild(wmReel);
             projCards.parentNode.insertBefore(vp, projCards);
-            vp.append(wm, projCards);
+            vp.append(wmWrap, projCards);
 
             const workHead = workStage.querySelector('.sec-head');
             let counterEl = null;
             if (workHead) {
-              counterEl = document.createElement('span');
-              counterEl.className = 'rail-counter';
+              counterEl = document.createElement('span'); counterEl.className = 'rail-counter';
               counterEl.innerHTML = `<b>01</b> / ${String(cards.length).padStart(2, '0')}`;
               workHead.appendChild(counterEl);
             }
-            const hint = document.createElement('div');
-            hint.className = 'rail-hint';
-            hint.innerHTML = '<span>滚轮推进或直接横向拖拽长廊</span><span>3D PERSPECTIVE RAIL</span>';
+            const hint = document.createElement('div'); hint.className = 'rail-hint';
+            hint.innerHTML = '<span>滚轮推进或直接横向拖拽长廊</span><span>3D FAN-OUT & PERSPECTIVE RAIL</span>';
             vp.after(hint);
 
-            const stepW = 378; // 350 card + 28 gap
-            const maxShift = (cards.length - 1) * stepW;
+            const stepW = 378, maxShift = (cards.length - 1) * stepW;
             let railProg = 0, dragOffset = 0, isDrag = false, dragStartX = 0, dragStartOff = 0;
 
-            function layoutRail(progress) {
-              const totalX = Math.max(0, Math.min(maxShift, progress * maxShift + dragOffset));
-              const skew = Math.max(-5, Math.min(5, scrollVel * -0.12));
+            function layoutRail(p) {
+              // 0 ~ 0.14：开扇甩牌阶段；0.14 ~ 0.88：弧形巡航阶段；0.88 ~ 1.0：合拢立起准备接书架
+              const fanT = Math.min(1, p / 0.14);
+              const cruiseP = Math.max(0, Math.min(1, (p - 0.14) / 0.74));
+              const foldT = Math.max(0, (p - 0.88) / 0.12);
+
+              const totalX = Math.max(0, Math.min(maxShift, cruiseP * maxShift + dragOffset));
+              const skew = Math.max(-5, Math.min(5, scrollVel * -0.11));
               projCards.style.transform = `translate3d(${-totalX.toFixed(1)}px, 0, 0) skewX(${skew.toFixed(2)}deg)`;
+
               const activeIdx = Math.round(totalX / stepW);
-              const numStr = String(activeIdx + 1).padStart(2, '0');
-              wm.textContent = numStr;
-              if (counterEl) counterEl.innerHTML = `<b>${numStr}</b> / ${String(cards.length).padStart(2, '0')}`;
+              wmReel.style.transform = `translateY(${-activeIdx}em)`;
+              if (counterEl) counterEl.innerHTML = `<b>${String(activeIdx + 1).padStart(2, '0')}</b> / ${String(cards.length).padStart(2, '0')}`;
 
               cards.forEach((c, i) => {
-                const dist = (i * stepW - totalX) / stepW; // -2 .. 0 .. +2
+                const dist = (i * stepW - totalX) / stepW;
                 const abs = Math.abs(dist);
-                const rotY = Math.max(-24, Math.min(24, dist * -14));
-                const sc = Math.max(0.86, 1.03 - abs * 0.11);
+                // 开扇阶段：卡片从叠在一起展开
+                const stackPull = (1 - fanT) * (-i * 220);
+                const fanRot = (1 - fanT) * ((i - 1) * 5);
+                // 末端立起：卡片变窄微转准备接书架
+                const standX = foldT * 0.24;
+                const rotY = Math.max(-28, Math.min(28, dist * -15 - foldT * 26));
+                const scX = Math.max(0.68, (1.03 - abs * 0.11) * (1 - standX));
+                const scY = Math.max(0.86, 1.03 - abs * 0.11);
                 const op = Math.max(0.42, 1 - abs * 0.3);
-                const bl = abs < 0.35 ? 0 : Math.min(2.2, (abs - 0.35) * 1.4);
-                c.style.transform = `rotateY(${rotY.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+                const bl = abs < 0.38 ? 0 : Math.min(2, (abs - 0.38) * 1.3);
+                c.style.transform = `translate3d(${stackPull.toFixed(1)}px, 0, 0) rotate(${fanRot.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) scale(${scX.toFixed(3)}, ${scY.toFixed(3)})`;
                 c.style.opacity = op.toFixed(2);
                 c.style.filter = bl > 0.05 ? `blur(${bl.toFixed(1)}px)` : 'none';
-                c.classList.toggle('focus', abs < 0.45);
+                c.classList.toggle('focus', abs < 0.45 && fanT > 0.7);
               });
             }
             layoutRail(0);
@@ -993,8 +822,12 @@
               start: 'top top', end: 'bottom bottom', scrub: true,
               onUpdate: (self) => { railProg = self.progress; layoutRail(railProg); }
             });
+            // 作品页压退
+            gsap.to(workStage, {
+              scale: 0.94, opacity: 0.55, ease: 'none',
+              scrollTrigger: { trigger: '#life', scroller: '#site', start: 'top bottom', end: 'top top', scrub: true }
+            });
 
-            // 支持鼠标直接拖拽甩动长廊
             vp.addEventListener('pointerdown', (e) => {
               if (e.target.closest('a')) return;
               isDrag = true; dragStartX = e.clientX; dragStartOff = dragOffset;
@@ -1006,13 +839,19 @@
               layoutRail(railProg);
             });
             const endDrag = () => { isDrag = false; vp.classList.remove('dragging'); };
-            vp.addEventListener('pointerup', endDrag);
-            vp.addEventListener('pointercancel', endDrag);
+            vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
           }
         }
 
-        // 7) 第 4 幕：书架 4 本书随滚轮依次弹出聚焦
+        // 7) 转场 4：书架粘滞弹出 + 爱好标签波浪浮起 + 压退
         const books = [...document.querySelectorAll('#life .books .book')];
+        const chips = [...document.querySelectorAll('#life .chips .chip')];
+        if (chips.length) {
+          gsap.fromTo(chips, { y: 18, opacity: 0 }, {
+            y: 0, opacity: 1, stagger: 0.06, ease: 'power2.out',
+            scrollTrigger: { trigger: '#life', scroller: '#site', start: 'top 75%', end: 'top 25%', scrub: true }
+          });
+        }
         if (books.length) {
           ST.create({
             trigger: '#life', scroller: '#site',
@@ -1021,26 +860,68 @@
               const idx = Math.min(books.length - 1, Math.floor(self.progress * books.length));
               books.forEach((b, i) => {
                 if (b.classList.contains('pulled')) return;
-                b.style.transform = i === idx ? 'translateX(18px)' : 'translateX(0px)';
+                b.style.transform = i === idx ? 'translateX(22px) scale(1.02)' : 'translateX(0px) scale(1)';
                 b.style.borderColor = i === idx ? 'var(--accent)' : '';
               });
             }
           });
         }
+        if (lifeStage) {
+          gsap.to(lifeStage, {
+            scale: 0.94, opacity: 0.55, ease: 'none',
+            scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top bottom', end: 'top top', scrub: true }
+          });
+        }
 
-        // 8) 便签墙依次带倾角拍入
-        const notes = gsap.utils.toArray('#cork-board .sticky-note');
-        if (notes.length) {
-          gsap.fromTo(notes,
-            { y: 28, opacity: 0, scale: 1.08 },
+        // 8) 转场 5：软木板便签「啪啪」依次飞贴上墙
+        const noteBoard = document.getElementById('cork-board');
+        if (noteBoard) {
+          setTimeout(() => {
+            const notes = gsap.utils.toArray('#cork-board .sticky-note');
+            if (!notes.length) return;
+            gsap.fromTo(notes,
+              { y: -38, scale: 1.16, opacity: 0 },
+              {
+                y: 0, scale: 1, opacity: 1, stagger: 0.08, ease: 'power2.out',
+                scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top 82%', end: 'top 22%', scrub: true }
+              }
+            );
+          }, 350);
+        }
+
+        // 9) 转场 6：敲敲窗多米诺 3D 翻正 + 终极拱门升起 + 博客画卷展开
+        const socials = gsap.utils.toArray('#contact .social');
+        if (socials.length) {
+          gsap.fromTo(socials,
+            { rotateX: 38, y: 26, opacity: 0 },
             {
-              y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.08, ease: 'back.out(1.4)',
-              scrollTrigger: { trigger: '#notes-sec', scroller: '#site', start: 'top 76%', once: true }
+              rotateX: 0, y: 0, opacity: 1, stagger: 0.06, ease: 'power2.out',
+              scrollTrigger: { trigger: '#contact', scroller: '#site', start: 'top 84%', end: 'top 34%', scrub: true }
+            }
+          );
+        }
+        const archBg = document.querySelector('.portal-arch-bg');
+        if (archBg) {
+          gsap.fromTo(archBg,
+            { scaleY: 0.35, opacity: 0, y: 40 },
+            {
+              scaleY: 1, opacity: 0.78, y: 0, ease: 'none',
+              scrollTrigger: { trigger: '#portal-cta', scroller: '#site', start: 'top 90%', end: 'top 40%', scrub: true }
+            }
+          );
+        }
+        const blogCard = document.querySelector('#thinking .tweet');
+        if (blogCard) {
+          gsap.fromTo(blogCard,
+            { clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 24 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0, ease: 'none',
+              scrollTrigger: { trigger: '#thinking', scroller: '#site', start: 'top 88%', end: 'top 38%', scrub: true }
             }
           );
         }
 
         ST.refresh();
-      }).catch((e) => { console.warn('[study-2d] motion fallback:', e); });
+      }).catch((e) => { console.warn('[study-2d] fallback:', e); });
   }
 })();
