@@ -359,8 +359,10 @@ body.mode-space #gravity-restore {
   min-height: 68px;
   max-height: 170px;
   overflow-y: auto;
+  scrollbar-width: none;
   white-space: pre-wrap;
 }
+.dc-out::-webkit-scrollbar { display: none; }
 .dc-out .dc-line { margin-bottom: 4px; }
 .dc-out .dc-cmd { color: var(--accent-ink); }
 .dc-input-row {
@@ -571,10 +573,14 @@ body.mode-space #gravity-restore {
   color: var(--muted);
 }
 .cmd-list {
-  max-height: 320px;
+  max-height: 460px;
   overflow-y: auto;
+  scrollbar-width: none;
   padding: 8px;
 }
+.cmd-list::-webkit-scrollbar { display: none; }
+#site { scrollbar-width: none; }
+#site::-webkit-scrollbar { display: none; }
 .cmd-item {
   width: 100%;
   display: flex;
