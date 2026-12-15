@@ -564,7 +564,7 @@
       const text = txtEl.value.trim(), author = nameEl.value.trim() || '路过的访客';
       if (!text) return;
       btnEl.disabled = true; btnEl.textContent = '贴上去中...';
-      try { await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, author }) }); } catch {}
+      try { await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name: author }) }); } catch {}
       allNotes.unshift({ text, author, tone: pickedTone, ts: '刚刚' });
       curPage = 0;
       renderNotesPage(null, true);
