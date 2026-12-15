@@ -321,7 +321,7 @@ Three.js 版权归其作者所有（MIT）。短片使用的字体为 Noto Sans 
 ## 关于我
 
 - GitHub：[@qiyuechen0929](https://github.com/qiyuechen0929)
-- X：[@chenqiyueapgm](https://x.com/chenqiyueapgm)
+- X：[@ChenQiyue0929](https://x.com/ChenQiyue0929)
 - 博客：[060929.xyz](https://060929.xyz)
 
 如果这间屋子让你觉得有意思，欢迎进来逛逛，或者在右上角点个 ⭐。

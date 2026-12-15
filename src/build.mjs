@@ -37,7 +37,7 @@ const checks = [
   ["sini", /github\.com\/qiyuechen0929\/sini/g],
   ["vision-bridge", /vision-bridge/g], ["MagnetRush", /MagnetRush/g],
   ["blender-heritage-scenes", /blender-heritage-scenes/g], ["WinCleanPro", /WinCleanPro/g],
-  ["邮箱 qq", /2652909926@qq\.com/g], ["邮箱 gmail", /qiyuechen114@gmail\.com/g], ["x.com", /x\.com\/chenqiyueapgm/g],
+  ["邮箱 qq", /2652909926@qq\.com/g], ["邮箱 gmail", /qiyuechen114@gmail\.com/g], ["x.com", /x\.com\/ChenQiyue0929/g],
   ["visit-hero", /visit-hero/g], ["/api/hit", /\/api\/hit/g],
   ["a.card", /a\.card\{/g], ["quote", /\.quote\{/g],
   ["room-ext", /room-ext/g], ["北京时间", /北京时间/g], ["CITIES", /东京/g]

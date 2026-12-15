@@ -28,7 +28,7 @@ console.log("源文件（原始备份）: " + path.basename(BACKUP));
 const ID = {
   name: "ChenQiyue",
   github: "https://github.com/qiyuechen0929",
-  x: "https://x.com/chenqiyueapgm",
+  x: "https://x.com/ChenQiyue0929",
   telegram: "https://t.me/ChenQiyue0929",
   mails: [
     { label: "QQ 邮箱", addr: "2652909926@qq.com" },
@@ -48,7 +48,7 @@ t = t.replace(socRe, `  socials: [
     { name: "GitHub", url: "${ID.github}", note: "代码都在这" },
 ` + ID.mails.map((m) => `    { name: "${m.label}", url: "mailto:${m.addr}", note: "${m.addr}" },`).join("\n")
   + `
-    { name: "X / 推特", url: "${ID.x}", note: "@chenqiyueapgm" },
+    { name: "X / 推特", url: "${ID.x}", note: "@ChenQiyue0929" },
     { name: "Telegram", url: "${ID.telegram}", note: "@ChenQiyue0929" }
   ],`);
 console.log("ok  socials → GitHub / QQ邮箱 / Gmail / X");
