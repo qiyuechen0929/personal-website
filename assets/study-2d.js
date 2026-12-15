@@ -311,10 +311,12 @@
     if (btPath) btPath.style.strokeDashoffset = (btLen * (1 - ratio)).toFixed(1);
     if (isPct) isPct.textContent = Math.round(ratio * 100) + '%';
     const secs = [...document.querySelectorAll('#site section[data-nav]')];
-    let cur = '00 · 门厅';
+    let cur = '00 · 门厅', activeIdx = 0;
     const mid = siteEl.scrollTop + siteEl.clientHeight * 0.36;
-    secs.forEach((s, i) => { if (s.offsetTop <= mid) cur = String(i).padStart(2, '0') + ' · ' + s.getAttribute('data-nav'); });
+    secs.forEach((s, i) => { if (s.offsetTop <= mid) { cur = String(i).padStart(2, '0') + ' · ' + s.getAttribute('data-nav'); activeIdx = i; } });
     srMeta.textContent = cur; if (isSec) isSec.textContent = cur;
+    const roomBtns = document.querySelectorAll('#rooms button');
+    roomBtns.forEach((b, i) => b.classList.toggle('on', i === activeIdx));
   }
   siteEl.addEventListener('scroll', updateProgressUI, { passive: true });
   updateProgressUI();
@@ -457,9 +459,9 @@
           </div>
           <div class="gb-left">
             <form class="cork-composer" id="cork-form" style="--pad-bg:#f7ecc8">
-              <label for="cork-text">写一张纸条撕下贴进手记（同步 3D 书房桌面）</label>
-              <textarea id="cork-text" maxlength="160" placeholder="写点什么都行 —— 路过打招呼、吐槽、或者留一句你喜欢的句子..." required></textarea>
-              <div style="margin-top:10px"><input type="text" id="cork-name" maxlength="24" placeholder="署名（选填，默认 路过的访客）"></div>
+              <label for="cork-text" style="display:flex;justify-content:space-between"><span>写一张纸条撕下贴进手记（同步 3D 书桌）</span><span id="cork-cnt">0 / 48</span></label>
+              <textarea id="cork-text" maxlength="48" placeholder="写点什么都行（最多 48 字）—— 路过打招呼、吐槽、或者留一句话..." required></textarea>
+              <div style="margin-top:10px"><input type="text" id="cork-name" maxlength="12" placeholder="署名（选填，最多 12 字）"></div>
               <div class="cork-row">
                 <div class="paper-swatches" id="paper-swatches">
                   <button type="button" class="paper-swatch on" data-tone="p-cream" data-hex="#f7ecc8" style="background:#f7ecc8" title="奶油黄"></button>
@@ -558,10 +560,11 @@
       }
     })();
 
-    const form = noteSec.querySelector('#cork-form'), txtEl = noteSec.querySelector('#cork-text'), nameEl = noteSec.querySelector('#cork-name'), btnEl = noteSec.querySelector('#cork-btn');
+    const form = noteSec.querySelector('#cork-form'), txtEl = noteSec.querySelector('#cork-text'), nameEl = noteSec.querySelector('#cork-name'), btnEl = noteSec.querySelector('#cork-btn'), cntSpan = noteSec.querySelector('#cork-cnt');
+    if (txtEl && cntSpan) txtEl.addEventListener('input', () => { cntSpan.textContent = `${txtEl.value.length} / 48`; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const text = txtEl.value.trim(), author = nameEl.value.trim() || '路过的访客';
+      const text = txtEl.value.trim().slice(0, 48), author = nameEl.value.trim().slice(0, 12) || '路过的访客';
       if (!text) return;
       btnEl.disabled = true; btnEl.textContent = '贴上去中...';
       try { await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name: author }) }); } catch {}
@@ -569,7 +572,8 @@
       curPage = 0;
       renderNotesPage(null, true);
       SFX.paperSlap(); unlock('note', '软木板拍便签');
-      txtEl.value = ''; btnEl.disabled = false; btnEl.textContent = '撕下贴上去';
+      txtEl.value = ''; if (cntSpan) cntSpan.textContent = '0 / 48';
+      btnEl.disabled = false; btnEl.textContent = '撕下贴上去';
     });
   }
 
@@ -697,6 +701,54 @@
   const origTitle = document.title;
   document.addEventListener('visibilitychange', () => { document.title = document.hidden ? '书房的灯还亮着呢…' : origTitle; });
 
+  /* -------------------- 14.5 无条件挂载独立板块 04 桌上的拍立得 + 同步右侧导航点（桌面与手机通用） -------------------- */
+  const workSecGlobal = document.getElementById('work');
+  if (workSecGlobal && !document.getElementById('polaroid-sec')) {
+    const pSec = document.createElement('section');
+    pSec.className = 'sec';
+    pSec.id = 'polaroid-sec';
+    pSec.setAttribute('data-nav', '拍立得');
+    pSec.innerHTML = '<div class="sec-head rv in"><span class="idx">04</span><h2>桌上的拍立得</h2><p>POLAROID · 3D</p></div><div id="polaroid-mount"></div>';
+    workSecGlobal.after(pSec);
+  }
+  // 重建右侧 #rooms 导航点，确保包含「拍立得」和「便签」且走 Lenis 丝滑跳转
+  const roomsNav = document.getElementById('rooms');
+  if (roomsNav) {
+    const allSecs = [...document.querySelectorAll('#site section[data-nav]')];
+    roomsNav.innerHTML = '';
+    allSecs.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      if (i === 0) b.className = 'on';
+      b.setAttribute('aria-label', s.getAttribute('data-nav'));
+      b.innerHTML = `<span>${s.getAttribute('data-nav')}</span>`;
+      b.addEventListener('click', () => scrollToSec('#' + s.id));
+      roomsNav.appendChild(b);
+    });
+  }
+  updateProgressUI();
+
+  // 移动端/减弱动效兜底：依然渲染完整可玩的拍立得纪念明信片工作台
+  if (REDUCED || TOUCH) {
+    const pm = document.getElementById('polaroid-mount');
+    if (pm) {
+      pm.innerHTML = '<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">拍一张纪念明信片</button></div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>点击上方按钮印出你的书房明信片</span></div></div></div>';
+      const mDesk = pm.querySelector('#m-desk');
+      let mIdx = 0;
+      const mTitles = ['午后窗台光束', '深夜留灯书桌', '好奇心供电灯泡', '架子上的第 42 本书', '复古信号站 060929', '书房到访纪念凭证'];
+      pm.querySelector('#m-shoot')?.addEventListener('click', () => {
+        if (mIdx >= mTitles.length) { mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove()); mIdx = 0; }
+        mDesk.classList.add('has-shots');
+        SFX.shutterMotor(true);
+        const c = document.createElement('div');
+        c.className = 'p-shot';
+        c.innerHTML = `<div class="p-shot-inner"><div class="p-face p-front"><div class="p-img-win" style="--dev:1"><div class="pw-top"><span>NO.0${mIdx + 1}</span><span>STUDY</span></div><div class="pw-bot"><h4>${mTitles[mIdx]}</h4></div></div><div class="p-chin"><b>${mTitles[mIdx]}</b></div></div></div>`;
+        mDesk.appendChild(c);
+        mIdx++;
+      });
+    }
+  }
+
   /* -------------------- 15. 本地化 Lenis + GSAP：6 大连续变形压叠转场 -------------------- */
   function loadScript(src) {
     return new Promise((res, rej) => {
@@ -731,18 +783,6 @@
         const gsap = window.gsap, ST = window.ScrollTrigger;
         gsap.registerPlugin(ST);
         document.body.classList.add('cine-ready');
-
-        // 创建独立板块：04 书桌拍立得（与 03 3D 弧形作品长廊共存！）
-        const workSecEl = document.getElementById('work');
-        let polaroidSecEl = document.getElementById('polaroid-sec');
-        if (workSecEl && !polaroidSecEl) {
-          polaroidSecEl = document.createElement('section');
-          polaroidSecEl.className = 'sec';
-          polaroidSecEl.id = 'polaroid-sec';
-          polaroidSecEl.setAttribute('data-nav', '拍立得');
-          polaroidSecEl.innerHTML = '<div class="sec-head rv in"><span class="idx">04</span><h2>桌上的拍立得</h2><p>POLAROID · 3D</p></div><div id="polaroid-mount"></div>';
-          workSecEl.after(polaroidSecEl);
-        }
 
         // 1) 为所有章节套上压叠画页容器
         const heroStage = wrapSection('#hero', true);
