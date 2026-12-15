@@ -473,6 +473,11 @@
           </div>
           <div class="gb-right">
             <div class="cork-board" id="cork-board"></div>
+            <div class="gb-pager" id="gb-pager">
+              <button type="button" class="gb-page-btn" id="gb-prev">← 上一页</button>
+              <span id="gb-page-info">第 1 / 1 页</span>
+              <button type="button" class="gb-page-btn" id="gb-next">下一页 →</button>
+            </div>
           </div>
         </div>
       </div>
@@ -513,18 +518,43 @@
       ft.append(who, stamp); div.append(p, ft); return div;
     }
 
+    const prevBtn = noteSec.querySelector('#gb-prev');
+    const nextBtn = noteSec.querySelector('#gb-next');
+    const pageInfo = noteSec.querySelector('#gb-page-info');
+    const PAGE_SIZE = 4;
+    let allNotes = [];
+    let curPage = 0;
+
+    function renderNotesPage(dir, slapFirst) {
+      const totalPages = Math.max(1, Math.ceil(allNotes.length / PAGE_SIZE));
+      curPage = Math.max(0, Math.min(totalPages - 1, curPage));
+      const slice = allNotes.slice(curPage * PAGE_SIZE, (curPage + 1) * PAGE_SIZE);
+      board.classList.remove('turn-next', 'turn-prev');
+      if (dir) { void board.offsetWidth; board.classList.add(dir === 'next' ? 'turn-next' : 'turn-prev'); }
+      board.innerHTML = '';
+      if (!slice.length) {
+        board.appendChild(makeCard({ text: '门没锁，欢迎留下第一张纸条。', author: 'ChenQiyue', ts: '2026' }, 0, false));
+      } else {
+        slice.forEach((n, i) => board.appendChild(makeCard(n, curPage * PAGE_SIZE + i, slapFirst && i === 0)));
+      }
+      if (pageInfo) pageInfo.textContent = `第 ${curPage + 1} / ${totalPages} 页 · 共 ${allNotes.length} 条`;
+      if (prevBtn) prevBtn.disabled = curPage <= 0;
+      if (nextBtn) nextBtn.disabled = curPage >= totalPages - 1;
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (curPage > 0) { curPage--; SFX.paperSlap(); renderNotesPage('prev', false); } });
+    if (nextBtn) nextBtn.addEventListener('click', () => { const tp = Math.ceil(allNotes.length / PAGE_SIZE); if (curPage < tp - 1) { curPage++; SFX.paperSlap(); renderNotesPage('next', false); } });
+
     (async () => {
       try {
-        const res = await fetch('/api/notes?limit=9');
+        const res = await fetch('/api/notes?limit=60');
         if (!res.ok) throw new Error('status');
         const data = await res.json();
-        const list = (data.notes || []).filter((n) => n && n.text && !/\uFFFD/.test(n.text));
-        board.innerHTML = '';
-        if (!list.length) board.appendChild(makeCard({ text: '门没锁，欢迎留下第一张纸条。', author: 'ChenQiyue', ts: '2026' }, 0, false));
-        else list.slice(0, 9).forEach((n, i) => board.appendChild(makeCard(n, i, false)));
+        allNotes = (data.notes || []).filter((n) => n && n.text && !/\uFFFD/.test(n.text));
+        renderNotesPage(null, false);
       } catch {
-        board.innerHTML = '';
-        board.appendChild(makeCard({ text: '门没锁，欢迎留下第一张纸条。', author: 'ChenQiyue', ts: '2026' }, 0, false));
+        allNotes = [{ text: '门没锁，欢迎留下第一张纸条。', author: 'ChenQiyue', ts: '2026' }];
+        renderNotesPage(null, false);
       }
     })();
 
@@ -535,9 +565,11 @@
       if (!text) return;
       btnEl.disabled = true; btnEl.textContent = '贴上去中...';
       try { await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, author }) }); } catch {}
-      board.prepend(makeCard({ text, author, tone: pickedTone, ts: '刚刚' }, Math.floor(Math.random() * 10), true));
+      allNotes.unshift({ text, author, tone: pickedTone, ts: '刚刚' });
+      curPage = 0;
+      renderNotesPage(null, true);
       SFX.paperSlap(); unlock('note', '软木板拍便签');
-      txtEl.value = ''; btnEl.disabled = false; btnEl.textContent = '拍到墙上';
+      txtEl.value = ''; btnEl.disabled = false; btnEl.textContent = '撕下贴上去';
     });
   }
 
