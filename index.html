@@ -1482,32 +1482,32 @@ body.mode-space #cam-dock.on{opacity:1; transform:translate(-50%, 0); pointer-ev
     <!-- ============ 短片 ============ -->
     <section class="sec" id="reel" data-nav="短片">
       <div class="sec-head rv">
-        <span class="idx">01</span><h2>一扇门，开成一间屋子</h2><p>FILM · 30″</p>
+        <span class="idx">01</span><h2>一扇门，开成一间屋子</h2><p>FILM · 90″</p>
       </div>
 
       <div class="reel-shell rv d1" id="reelShell">
         <video id="reelVideo" class="reel-video" playsinline preload="none" webkit-playsinline
-               poster="vendor/reel/poster.jpg"
-               aria-label="个人短片《一扇门，开成一间屋子》，30 秒，含配乐"></video>
+               poster="vendor/reel/poster.jpg?v=4"
+               aria-label="个人短片《推门进去：陈启粤的书房》，90 秒，含配乐"></video>
 
         <button class="reel-play" id="reelPlay" type="button" aria-label="播放短片">
           <span class="rp-chip">
             <span class="rp-btn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
             </span>
-            <span class="rp-txt" id="reelBtnTxt">播放短片<small>30 秒 · 有声音</small></span>
+            <span class="rp-txt" id="reelBtnTxt">播放短片<small>90 秒 · 有声音</small></span>
           </span>
         </button>
       </div>
 
       <div class="reel-foot rv d2">
-        <p>整支片子没有用任何剪辑软件 —— 画面是一个 HTML 文件里逐帧算出来的，音轨是代码合成的。
-          一次呼吸三十秒，正好一百二十拍；首帧和末帧是同一条线，所以它能一直循环下去。
-          片子里数到的八个项目，就是后面「桌子上的东西」里那八个。</p>
+        <p>整支片子用 Remotion + Three.js + 自定义 GLSL Shader 与 128 BPM 代码合成配乐逐帧算出来：
+          从 Win98 撕膜破壁、3D 推门进屋、DevTools 拽歪电影黑边、书桌失重、拍立得抓拍到 4D 超立方体实时 ASCII / Sobel X 光，
+          带你 90 秒闯进这间凌晨三点的书房。</p>
         <div class="reel-meta">
-          <span class="chip">10 个场景</span>
-          <span class="chip">每个镜头 3 秒</span>
-          <span class="chip">纯代码生成</span>
+          <span class="chip">90 秒 · 60 fps</span>
+          <span class="chip">128 BPM 合成配乐</span>
+          <span class="chip">Three.js · GLSL</span>
         </div>
       </div>
     </section>
@@ -2679,15 +2679,14 @@ const PANELS={
     }
   },
   reel:{
-    title:"电视", sub:"短片《一扇门，开成一间屋子》· 30″", ico:ICONS.projects,
+    title:"电视", sub:"短片《推门进去：陈启粤的书房》· 90″", ico:ICONS.projects,
     html(){
-      const src=innerWidth<=820?"vendor/reel/reel-720.mp4":"vendor/reel/reel-1080.mp4";
+      const src=innerWidth<=820?"vendor/reel/reel-720.mp4?v=4":"vendor/reel/reel-1080.mp4?v=4";
       return `<div class="tv-wrap"><video id="tvVideo" class="tv-video" playsinline controls
-          preload="auto" poster="vendor/reel/poster.jpg" src="${src}"
-          aria-label="个人短片《一扇门，开成一间屋子》，30 秒，含配乐"></video></div>
-        <div class="tv-meta"><span class="chip">30 秒</span><span class="chip">60 fps</span><span class="chip">纯代码</span><span class="chip">120 BPM</span></div>
-        <p class="p-lead">整支片子没有剪辑软件参与 —— 一个 HTML 文件逐帧算出来，音轨是代码合成的。
-          十个场景，首帧和末帧是同一条线，所以能一直循环。</p>`;
+          preload="auto" poster="vendor/reel/poster.jpg?v=4" src="${src}"
+          aria-label="个人短片《推门进去：陈启粤的书房》，90 秒，含配乐"></video></div>
+        <div class="tv-meta"><span class="chip">90 秒</span><span class="chip">60 fps</span><span class="chip">Three.js · GLSL</span><span class="chip">128 BPM</span></div>
+        <p class="p-lead">Remotion + Three.js + 自定义 GLSL Shader 与 128 BPM 代码合成配乐逐帧渲染 —— Win98 撕膜、3D 推门、DevTools 拽歪黑边、书桌失重、拍立得抓拍与实时 ASCII / 4D X 光。</p>`;
     }
   }
 };
@@ -2725,7 +2724,7 @@ function tvPaint(mode){
   const img=new Image();
   img.onload=()=>{ tvPoster=img; tvPaint("idle"); };
   img.onerror=()=>tvPaint("idle");
-  img.src="vendor/reel/poster.jpg";
+  img.src="vendor/reel/poster.jpg?v=4";
 })();
 let reelMusicBack=false;
 function reelLight(){
@@ -5256,7 +5255,7 @@ window.__room={openPanel,toggleDay,toggleLamp,toggleMusic,interact,applyDayNight
   const txt = document.getElementById("reelBtnTxt");
   if (!shell || !v || !btn) return;
 
-  const SRC = { wide: "vendor/reel/reel-1080.mp4", narrow: "vendor/reel/reel-720.mp4" };
+  const SRC = { wide: "vendor/reel/reel-1080.mp4?v=4", narrow: "vendor/reel/reel-720.mp4?v=4" };
   let loaded = false;
 
   function pickSrc(){
@@ -5301,7 +5300,7 @@ window.__room={openPanel,toggleDay,toggleLamp,toggleMusic,interact,applyDayNight
   });
   v.addEventListener("ended", () => {
     shell.classList.remove("playing");
-    if (txt) txt.innerHTML = "再看一遍<small>30 秒 · 有声音</small>";
+    if (txt) txt.innerHTML = "再看一遍<small>90 秒 · 有声音</small>";
   });
 
   // 滚走了就停下，别在背后一直响
