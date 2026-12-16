@@ -2681,7 +2681,7 @@ const PANELS={
   reel:{
     title:"电视", sub:"短片《推门进去：陈启粤的书房》· 90″", ico:ICONS.projects,
     html(){
-      const src=innerWidth<=820?"vendor/reel/reel-720.mp4?v=4":"vendor/reel/reel-1080.mp4?v=4";
+      const src=innerWidth<=820?"vendor/reel/reel-720.mp4?v=5":"vendor/reel/reel-1080.mp4?v=5";
       return `<div class="tv-wrap"><video id="tvVideo" class="tv-video" playsinline controls
           preload="auto" poster="vendor/reel/poster.jpg?v=4" src="${src}"
           aria-label="个人短片《推门进去：陈启粤的书房》，90 秒，含配乐"></video></div>
@@ -5255,7 +5255,7 @@ window.__room={openPanel,toggleDay,toggleLamp,toggleMusic,interact,applyDayNight
   const txt = document.getElementById("reelBtnTxt");
   if (!shell || !v || !btn) return;
 
-  const SRC = { wide: "vendor/reel/reel-1080.mp4?v=4", narrow: "vendor/reel/reel-720.mp4?v=4" };
+  const SRC = { wide: "vendor/reel/reel-1080.mp4?v=5", narrow: "vendor/reel/reel-720.mp4?v=5" };
   let loaded = false;
 
   function pickSrc(){
@@ -5267,7 +5267,7 @@ window.__room={openPanel,toggleDay,toggleLamp,toggleMusic,interact,applyDayNight
     if (loaded) return;
     loaded = true;
     v.src = pickSrc();
-    v.preload = "metadata";
+    v.preload = "auto";
     v.load();
   }
   // 离屏幕还有一屏的时候再开始预取，不占别人流量
