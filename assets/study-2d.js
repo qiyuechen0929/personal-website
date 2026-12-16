@@ -161,9 +161,19 @@
 
   const ideBar = document.createElement('div');
   ideBar.id = 'ide-status';
-  ideBar.innerHTML = `<div class="is-g"><span><i class="is-dot"></i>main*</span><span id="is-err">0 errors</span><span>SE · 2026</span></div><div class="is-g"><span id="is-sec">00 · 门厅</span><span>23.02°N · 东莞</span><span id="is-pct">0%</span></div>`;
+  ideBar.innerHTML = `<div class="is-g"><span><i class="is-dot"></i>main*</span><span id="is-err">0 errors</span><a href="https://github.com/qiyuechen0929/personal-website/releases/tag/v3.0.0" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--ctl-line)">v3.0.0</a></div><div class="is-g"><span id="is-sec">00 · 门厅</span><span>23.02°N · 东莞</span><span id="is-pct">0%</span></div>`;
   document.body.appendChild(ideBar);
   const isErr = document.getElementById('is-err');
+
+  // 同步手机浏览器状态栏颜色（theme-color）与昼夜主题联动
+  const metaTheme = document.getElementById('meta-theme-color');
+  function syncMetaTheme() {
+    if (!metaTheme) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    metaTheme.setAttribute('content', isDark ? '#0e0d0b' : '#f5f1e8');
+  }
+  syncMetaTheme();
+  new MutationObserver(syncMetaTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* -------------------- 3. View Transitions 圆形光波切昼夜 -------------------- */
   let internalThemeClick = false;
@@ -1095,7 +1105,21 @@
 
             const FRAME_COUNT = 24;
             const frameSrcs = Array.from({ length: FRAME_COUNT }, (_, i) => `assets/polaroid/p_${String(i).padStart(2, '0')}.webp`);
-            frameSrcs.forEach((u) => { const im = new Image(); im.src = u; });
+            // 懒预加载：滚动靠近拍立得板块前再批量预取 24 帧 WebP，不占首屏带宽
+            let preloadedFrames = false;
+            const preloadPolaroidFrames = () => {
+              if (preloadedFrames) return;
+              preloadedFrames = true;
+              frameSrcs.forEach((u) => { const im = new Image(); im.src = u; });
+            };
+            if ('IntersectionObserver' in window) {
+              const pIo = new IntersectionObserver((es) => {
+                if (es.some((e) => e.isIntersecting)) { preloadPolaroidFrames(); pIo.disconnect(); }
+              }, { root: siteEl, rootMargin: '900px 0px' });
+              pIo.observe(studio);
+            } else {
+              preloadPolaroidFrames();
+            }
 
             let shotIdx = 0, topZ = 10;
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 这扇门后面暂时是空的 — ChenQiyue 的书房</title>
+<meta name="theme-color" content="#f5f1e8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<style>
+  :root {
+    --bg: #f5f1e8; --ink: #1b1815; --soft: #5c544b; --muted: #8a8177;
+    --accent: #b8621b; --line: rgba(27,24,21,0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e0d0b; --ink: #f2ede4; --soft: #bfb7aa; --muted: #8a8276; --accent: #e2a254; --line: rgba(242,237,228,0.12); }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100svh; display: grid; place-items: center; padding: 32px;
+    background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .card {
+    max-width: 460px; width: 100%; text-align: center;
+    padding: 46px 34px 40px; border: 1px solid var(--line); border-radius: 20px;
+  }
+  .arch {
+    width: 96px; height: 126px; margin: 0 auto 26px;
+    border-radius: 48px 48px 6px 6px;
+    border: 1.5px solid var(--accent);
+    background: linear-gradient(180deg, rgba(226,162,84,0.14), rgba(226,162,84,0.02));
+    display: grid; place-items: center;
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 24px; font-weight: 700; color: var(--accent);
+  }
+  h1 {
+    font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+    font-size: 26px; font-weight: 700; margin-bottom: 12px;
+  }
+  p { font-size: 14px; line-height: 1.75; color: var(--soft); margin-bottom: 28px; }
+  a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 24px; border-radius: 999px;
+    background: var(--ink); color: var(--bg);
+    text-decoration: none; font-size: 13.5px; font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  a:hover { transform: translateY(-2px); opacity: 0.9; }
+  .foot { margin-top: 24px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="arch">404</div>
+    <h1>这扇门后面暂时是空的</h1>
+    <p>你访问的角落还没有摆上家具，或者它被收进抽屉里了。<br>推门回到书房门厅，灯一直为你留着。</p>
+    <a href="/">回到书房门厅 →</a>
+    <div class="foot">chenqiyue.ccwu.cc · ARCHITECTURAL STUDY</div>
+  </main>
+</body>
+</html>
