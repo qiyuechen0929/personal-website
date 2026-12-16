@@ -166,7 +166,7 @@
 
   const ideBar = document.createElement('div');
   ideBar.id = 'ide-status';
-  ideBar.innerHTML = `<div class="is-g"><span><i class="is-dot"></i>main*</span><span id="is-err">0 errors</span><a href="https://github.com/qiyuechen0929/personal-website/releases/tag/v3.0.0" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--ctl-line)">v3.0.0</a></div><div class="is-g"><span id="is-sec">00 · 门厅</span><span>23.02°N · 东莞</span><span id="is-pct">0%</span></div>`;
+  ideBar.innerHTML = `<div class="is-g"><span><i class="is-dot"></i>main*</span><span id="is-err">0 errors</span><a href="https://github.com/qiyuechen0929/personal-website/releases/tag/v3.1.0" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--ctl-line)">v3.1.0</a><button type="button" id="is-resume" style="color:inherit;font:inherit;cursor:pointer;border-bottom:1px dotted var(--ctl-line)">Resume / PDF</button></div><div class="is-g"><span id="is-sec">00 · 门厅</span><span>23.02°N · 东莞</span><span id="is-pct">0%</span></div>`;
   document.body.appendChild(ideBar);
   const isErr = document.getElementById('is-err');
 
@@ -582,7 +582,15 @@
       const text = txtEl.value.trim().slice(0, 48), author = nameEl.value.trim().slice(0, 12) || '路过的访客';
       if (!text) return;
       btnEl.disabled = true; btnEl.textContent = '贴上去中...';
-      try { await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name: author }) }); } catch {}
+      try {
+        const r = await fetch('/api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, name: author }) });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          showToast(r.status === 429 ? '发太快啦，请稍等几十秒再贴下一张' : (j.error || '发送失败，请稍后重试'));
+          btnEl.disabled = false; btnEl.textContent = '撕下贴上去';
+          return;
+        }
+      } catch {}
       allNotes.unshift({ text, author, tone: pickedTone, ts: '刚刚' });
       curPage = 0;
       renderNotesPage(null, true);
@@ -662,6 +670,7 @@
     { name: '推门进入 3D 书房', hint: 'enter', kw: '3d room enter 书房 推门', run: () => document.getElementById('open-space')?.click() },
     { name: '拉动灯绳（切换昼夜光波）', hint: 'lights', kw: 'theme dark light 灯 昼夜 主题', run: () => toggleThemeWithWave() },
     { name: '切换中 / 英文界面（ZH / EN）', hint: 'lang', kw: 'lang english chinese 英文 中文 双语', run: () => document.getElementById('st-lang')?.click() },
+    { name: '查看极简简历 / 导出 PDF', hint: 'resume', kw: 'resume cv pdf 简历 导出', run: () => openResumeModal() },
     { name: '前往 · 3D 弧形作品长廊', hint: '#work', kw: 'projects work 作品 项目', run: () => scrollToSec('#work') },
     { name: '前往 · 复古拍立得相片桌', hint: '#polaroid-sec', kw: 'polaroid camera 拍立得 相机 照片', run: () => scrollToSec('#polaroid-sec') },
     { name: '前往 · 架子上的书', hint: '#life', kw: 'books life 书架 阅读', run: () => scrollToSec('#life') },
@@ -744,23 +753,44 @@
   }
   updateProgressUI();
 
-  // 移动端/减弱动效兜底：依然渲染完整可玩的拍立得纪念明信片工作台
+  // 移动端/减弱动效兜底：与桌面端共享全部 6 款精致明信片 + 3D 翻面 + 一键保存 PNG！
   if (REDUCED || TOUCH) {
     const pm = document.getElementById('polaroid-mount');
     if (pm) {
-      pm.innerHTML = '<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">拍一张纪念明信片</button></div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>点击上方按钮印出你的书房明信片</span></div></div></div>';
+      const nowD = new Date();
+      const dStr = `${nowD.getFullYear()}.${String(nowD.getMonth() + 1).padStart(2, '0')}.${String(nowD.getDate()).padStart(2, '0')}`;
+      const mCards = [
+        { idx: 1, title: '午后窗台光束', tag: 'STUDY · NO.01', c1: '#c68344', c2: '#5c3419', quote: '一扇门，开成一间屋子。推门进来，光正好落在橡木地板上。' },
+        { idx: 2, title: '深夜留灯书桌', tag: 'MIDNIGHT · NO.02', c1: '#2a221c', c2: '#120e0b', quote: '大部分看起来还不错的点子，都是凌晨两点半一拍脑袋开始敲的。' },
+        { idx: 3, title: '好奇心供电灯泡', tag: 'SPARK · NO.03', c1: '#3b2b1d', c2: '#19120c', quote: '看到新鲜想法，第一反应不是有没有用，而是这玩意儿能不能做出来。' },
+        { idx: 4, title: '架子上的第 42 本书', tag: 'SHELF · NO.04', c1: '#233830', c2: '#111c18', quote: '有些项目解决问题，有些项目制造问题。我主要负责把它们做出来。' },
+        { idx: 5, title: '复古信号站 060929', tag: 'SIGNAL · NO.05', c1: '#2d3142', c2: '#151822', quote: '一直在折腾，偶尔有结果。踩过的坑和凌晨胡言乱语，都留在博客里。' },
+        { idx: 6, title: '书房到访纪念凭证', tag: 'PASS · NO.06', c1: '#8c3c22', c2: '#3d190d', quote: '感谢你推门走进 ChenQiyue 的书房。这张明信片只印给此刻的你。' }
+      ];
+      pm.innerHTML = '<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">拍一张纪念明信片</button></div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>点击上方按钮印出你的书房明信片（支持翻面保存 PNG）</span></div></div></div>';
       const mDesk = pm.querySelector('#m-desk');
       let mIdx = 0;
-      const mTitles = ['午后窗台光束', '深夜留灯书桌', '好奇心供电灯泡', '架子上的第 42 本书', '复古信号站 060929', '书房到访纪念凭证'];
       pm.querySelector('#m-shoot')?.addEventListener('click', () => {
-        if (mIdx >= mTitles.length) { mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove()); mIdx = 0; }
+        if (mIdx >= mCards.length) { mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove()); mIdx = 0; }
+        const pc = mCards[mIdx++];
         mDesk.classList.add('has-shots');
         SFX.shutterMotor(true);
         const c = document.createElement('div');
         c.className = 'p-shot';
-        c.innerHTML = `<div class="p-shot-inner"><div class="p-face p-front"><div class="p-img-win" style="--dev:1"><div class="pw-top"><span>NO.0${mIdx + 1}</span><span>STUDY</span></div><div class="pw-bot"><h4>${mTitles[mIdx]}</h4></div></div><div class="p-chin"><b>${mTitles[mIdx]}</b></div></div></div>`;
+        c.innerHTML = `<div class="p-shot-inner"><div class="p-face p-front"><div class="p-img-win" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--dev:1"><div class="pw-top"><span>${pc.tag}</span><span>${dStr}</span></div><div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div></div><div class="p-chin"><b>${pc.title}</b><button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button></div></div><div class="p-face p-back"><div class="pc-top"><div class="pc-postmark">POSTCARD · DONGGUAN<br>${dStr}</div><div class="pc-stamp">STUDY<br>2026</div></div><div class="pc-msg">「${pc.quote}」</div><div class="pc-meta">FROM: ChenQiyue 的书房</div><div class="pb-foot"><button type="button" class="p-save-btn" data-msave="1">保存 PNG ↓</button><button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button></div></div></div>`;
+        c.querySelectorAll('[data-flip]').forEach((fb) => fb.addEventListener('click', () => c.classList.toggle('flipped')));
+        c.querySelector('[data-msave]')?.addEventListener('click', () => {
+          const cv = document.createElement('canvas'); cv.width = 800; cv.height = 960;
+          const x = cv.getContext('2d'); x.fillStyle = '#faf6ee'; x.fillRect(0, 0, 800, 960);
+          const g = x.createLinearGradient(44, 44, 756, 740); g.addColorStop(0, pc.c1); g.addColorStop(1, pc.c2);
+          x.fillStyle = g; x.fillRect(44, 44, 712, 680);
+          x.fillStyle = '#fff8ea'; x.font = '700 46px Georgia, serif'; x.fillText(pc.title, 72, 600);
+          x.font = '400 24px sans-serif'; x.fillText(pc.quote.slice(0, 22), 72, 650);
+          x.fillStyle = '#26201a'; x.font = '700 30px Georgia, serif'; x.fillText(`ChenQiyue 的书房 · ${dStr}`, 48, 820);
+          const a = document.createElement('a'); a.download = `ChenQiyue-Postcard-0${pc.idx}.png`; a.href = cv.toDataURL('image/png'); a.click();
+          showToast('纪念明信片已保存');
+        });
         mDesk.appendChild(c);
-        mIdx++;
       });
     }
   }
@@ -901,9 +931,21 @@
       ['#portal-cta p', 'The lamp is already on — the computer, frames, and books are all yours to explore.'],
       ['#open-space-2', 'Step Inside <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>', true],
       ['#thinking .sec-head h2', 'My Blog'],
+      ['#thinking .tweet h3', 'Always Tinkering, Occasionally Shipping'],
+      ['#thinking .tweet p', 'Engineering notes, late-night experiments, and occasional essays — all archived over on my retro desktop blog.'],
+      ['#thinking .tw-go', 'Visit Blog →'],
       ['#cork-btn', 'Tear & Stick'],
       ['#gb-prev', '← Prev'],
-      ['#gb-next', 'Next →']
+      ['#gb-next', 'Next →'],
+      ['#about .facts .fact:nth-child(1) k', 'NOW'],
+      ['#about .facts .fact:nth-child(1) v', 'Software Engineering Student'],
+      ['#about .facts .fact:nth-child(2) k', 'BASE'],
+      ['#about .facts .fact:nth-child(2) v', 'Dongguan, China'],
+      ['#about .facts .fact:nth-child(3) k', 'TINKERING'],
+      ['#about .facts .fact:nth-child(3) v', 'AI · Agents · Open Source · Web · 3D'],
+      ['#about .facts .fact:nth-child(4) k', 'MANTRA'],
+      ['#about .facts .fact:nth-child(4) v', 'Tinker often, ship with care'],
+      ['footer', '<span>Powered by Curiosity</span><span class="dot">·</span><span>© 2026 ChenQiyue</span><span class="dot">·</span><span>Handcrafted HTML / CSS / WebGL</span>', true]
     ];
     const ORIG = new Map();
     function applyLang(lang) {
@@ -941,6 +983,59 @@
     });
     if (localStorage.getItem('site_lang') === 'en') applyLang('en');
   })();
+
+  /* -------------------- 14.8 极简在线简历 / 一键导出 PDF -------------------- */
+  const resBg = document.createElement('div');
+  resBg.id = 'resume-backdrop';
+  resBg.innerHTML = `
+    <div id="resume-modal" role="dialog" aria-label="ChenQiyue 极简简历">
+      <div class="rm-bar">
+        <span>RESUME · PRINT-READY A4</span>
+        <div class="rm-actions">
+          <button type="button" class="rm-print-btn" id="rm-print">导出 PDF / 打印</button>
+          <button type="button" class="cd-close" id="rm-close" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div class="rm-sheet">
+        <div class="rm-head">
+          <div>
+            <h2>陈启粤 · ChenQiyue</h2>
+            <div class="rm-sub">软件工程本科在读 · AI 应用 / Web 交互 / 开源工具开发者</div>
+          </div>
+          <div class="rm-contact">
+            chenqiyue.ccwu.cc<br>
+            github.com/qiyuechen0929<br>
+            qiyuechen114@gmail.com · 广东东莞
+          </div>
+        </div>
+        <div class="rm-sec">
+          <h3>Profile · 个人简介</h3>
+          <p>动手驱动型软件工程学生，专注 AI Agent、端侧多模态工具、交互式 Web/3D 体验与自动化工作流。习惯用极简可靠的工程方案把想法快速做成可交付产品，持续在 GitHub 维护 25+ 原创开源仓库。</p>
+        </div>
+        <div class="rm-sec">
+          <h3>Selected Projects · 代表项目</h3>
+          <div class="rm-grid">
+            <div class="rm-proj"><b>似你 · Sini <span>Flutter · On-Device AI</span></b><p>端侧优先的 AI 数字人格聊天 App，支持本地聊天记录风格建模与离线语音克隆。</p></div>
+            <div class="rm-proj"><b>ChenQiyue 的书房 <span>Three.js · Blender · GSAP</span></b><p>2D 压叠电影转场 + Blender 5.0 光追拍立得 + 零素材纯代码 3D 互动书房，含实时后端 API。</p></div>
+            <div class="rm-proj"><b>vision-bridge <span>PowerShell · Vision LLM</span></b><p>为纯文本大模型装上「眼睛」：自动捕获剪贴板/截图并转译回传给终端 AI。</p></div>
+            <div class="rm-proj"><b>复古桌面博客 <span>Hexo · Retro OS UI</span></b><p>从零手搓的复古操作系统桌面博客主题，配 GitHub Actions 展示册自动同步管线。</p></div>
+          </div>
+        </div>
+        <div class="rm-sec">
+          <h3>Skills · 技术栈</h3>
+          <p>JavaScript / TypeScript / HTML5 / CSS3 / Three.js / GSAP / Node.js / Python / Flutter / Blender Python API / PowerShell / Linux / Nginx / GitHub Actions</p>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(resBg);
+  function openResumeModal() { resBg.classList.add('open'); SFX.paperSlap(); }
+  function closeResumeModal() { resBg.classList.remove('open'); }
+  document.getElementById('is-resume')?.addEventListener('click', openResumeModal);
+  resBg.querySelector('#rm-close')?.addEventListener('click', closeResumeModal);
+  resBg.querySelector('#rm-print')?.addEventListener('click', () => window.print());
+  resBg.addEventListener('click', (e) => { if (e.target === resBg) closeResumeModal(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resBg.classList.contains('open')) closeResumeModal(); });
 
   /* -------------------- 15. 本地化 Lenis + GSAP：6 大连续变形压叠转场 -------------------- */
   function loadScript(src) {

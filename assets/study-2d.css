@@ -825,6 +825,109 @@ body.cine-ready #projCards.polaroid-hidden { display: none !important; }
 .cd-foot .cd-secondary { border: 1px solid var(--ctl-line); color: var(--ink); background: transparent; }
 .cd-foot a:hover, .cd-foot button:hover { transform: translateY(-1px); opacity: 0.92; }
 
+/* ---------- 19. 键盘无障碍统一焦点环（A11y） ---------- */
+#site button:focus-visible,
+#site a:focus-visible,
+#site input:focus-visible,
+#site textarea:focus-visible,
+#case-drawer button:focus-visible,
+#case-drawer a:focus-visible,
+#cmd-palette button:focus-visible,
+#resume-modal button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 20. 极简建筑风在线简历 / 打印 PDF 弹层 ---------- */
+#resume-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(14, 12, 10, 0.54);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#resume-backdrop.open { display: flex; }
+#resume-modal {
+  width: min(760px, 100%);
+  max-height: 90svh;
+  background: #faf6ee;
+  color: #1b1815;
+  border-radius: 16px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(27, 24, 21, 0.14);
+}
+.rm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(27, 24, 21, 0.1);
+  background: #f2ebe0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6e655b;
+}
+.rm-actions { display: flex; gap: 8px; align-items: center; }
+.rm-print-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #1b1815;
+  color: #faf6ee;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rm-print-btn:hover { background: #b8621b; }
+.rm-sheet {
+  padding: 34px 40px 38px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.rm-sheet::-webkit-scrollbar { display: none; }
+.rm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid #1b1815;
+  margin-bottom: 22px;
+}
+.rm-head h2 { font-family: var(--font-serif); font-size: 28px; font-weight: 700; }
+.rm-head .rm-sub { font-size: 13px; color: #5c544b; margin-top: 4px; }
+.rm-head .rm-contact { text-align: right; font-family: var(--font-mono); font-size: 11px; line-height: 1.7; color: #5c544b; }
+.rm-sec { margin-bottom: 20px; }
+.rm-sec h3 {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #b8621b; margin-bottom: 10px;
+}
+.rm-sec p, .rm-sec li { font-size: 13px; line-height: 1.72; color: #362e26; }
+.rm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 22px; }
+.rm-proj { padding: 10px 12px; border: 1px solid rgba(27, 24, 21, 0.1); border-radius: 8px; background: rgba(255, 255, 255, 0.45); }
+.rm-proj b { font-size: 13.5px; display: flex; justify-content: space-between; margin-bottom: 4px; }
+.rm-proj b span { font-family: var(--font-mono); font-size: 10.5px; color: #b8621b; font-weight: 500; }
+.rm-proj p { font-size: 12px; line-height: 1.55; color: #564e46; }
+@media (max-width: 640px) {
+  .rm-sheet { padding: 22px 20px; }
+  .rm-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .rm-head .rm-contact { text-align: left; }
+  .rm-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  body > *:not(#resume-backdrop) { display: none !important; }
+  #resume-backdrop { position: static !important; background: #fff !important; padding: 0 !important; display: block !important; }
+  #resume-modal { width: 100% !important; max-height: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; }
+  .rm-bar { display: none !important; }
+  .rm-sheet { padding: 12mm 14mm !important; overflow: visible !important; }
+}
+
 #ide-status {
   position: fixed; left: 0; right: 0; bottom: 0; height: 26px; z-index: 85;
   padding: 0 18px; display: flex; align-items: center; justify-content: space-between;

@@ -5,7 +5,7 @@
 **一间会呼吸的屋子 —— 你可以在浏览器里推门进去。**
 
 [![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.ccwu.cc/)
-[![版本](https://img.shields.io/badge/release-v3.0.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.0.0)
+[![版本](https://img.shields.io/badge/release-v3.1.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.1.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)
 [![30s 短片](https://img.shields.io/badge/film-30s%20%C2%B7%20120%20BPM-b8621b?style=flat-square)](#三十秒先看个片子)
@@ -16,6 +16,17 @@
 没有框架、没有构建步骤、没有一张图片素材，主体是**一个 HTML 文件**。
 
 > 🌐 **在线体验：<https://chenqiyue.ccwu.cc/>** —— 手机也能进，拖动环顾，点发光的物件。
+
+---
+
+## V3.1.0 专业级收官升级
+
+在 [v3.0.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.0.0) 的基础上，全面对齐市面上顶级个人网站的生产级专业标准：
+
+- **社交分享与全套 SEO / PWA**：新增专属 1200×630 社交封面 [`og-cover.jpg`](og-cover.jpg)、完整 OpenGraph / Twitter Large Card、[`Person` JSON-LD](index.html)、[`sitemap.xml`](sitemap.xml)、[`site.webmanifest`](site.webmanifest) 与昼夜联动 `<meta name="theme-color">`。
+- **项目案例抽屉（Case Study Drawer）**：点击任意作品卡片右侧滑出精排建筑画册风案例抽屉，结构化呈现动机、工程亮点、技术栈与源码/在线双入口。
+- **实时 `中 / EN` 双语切换 & 极简打印简历（PDF）**：顶栏一键无刷新切换中英文；底栏与 `Ctrl + K` 新增「Resume / PDF」入口，内置 `@media print` 专属 A4 排版一键导出简历。
+- **全端体验与工程细节**：手机端拍立得补齐 6 款明信片翻面与 PNG 保存；拍立得 24 帧 WebP 改为 `IntersectionObserver` 懒预加载；Nginx `/assets/` 启用 30 天 `immutable` 强缓存；新增书房风定制 [`404.html`](404.html)；补齐键盘 `:focus-visible` 无障碍焦点环与 `/api/notes` 限流 `429` 优雅提示。
 
 ---
 
