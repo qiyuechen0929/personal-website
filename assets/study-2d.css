@@ -415,6 +415,49 @@ body.cine-ready #projCards.rail-mode .card.focus {
 .p-shot.is-rare:hover .p-img-win::after {
   background-position: 0% 0%, 0 0;
 }
+/* 全息虹彩限定款 */
+.p-shot.is-holo .p-front {
+  background: linear-gradient(135deg, #f7f4ff 0%, #e7f6ff 35%, #fff0f7 70%, #f5f9e8 100%);
+  box-shadow:
+    0 20px 44px rgba(108, 92, 186, 0.26),
+    0 0 0 1px rgba(164, 146, 232, 0.55),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.p-shot.is-holo .p-rare-tag {
+  background: linear-gradient(135deg, #7c5ce8, #d45ca8, #3aa8c8);
+}
+/* 赛博终端扫描线风格 */
+.p-img-win.st-cyber::before {
+  opacity: 0.42;
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0px, rgba(0, 0, 0, 0.34) 1px, transparent 1px, transparent 3px);
+  background-size: 100% 3px;
+  mix-blend-mode: normal;
+}
+.p-img-win.st-cyber h4,
+.p-img-win.st-pixel h4 {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+/* 像素风关闭柔光圆角，保持硬核 8-bit 质感 */
+.p-img-win.st-pixel::before {
+  opacity: 0.16;
+  background-image: linear-gradient(rgba(0,0,0,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.18) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+/* 纸品票据风 / 瑞士海报风：更干净的印刷纸面，不做重暗角 */
+.p-img-win.st-ticket::after,
+.p-img-win.st-swiss::after {
+  background: linear-gradient(180deg, transparent 0%, transparent 62%, rgba(244, 238, 226, 0.78) 100%);
+}
+.p-img-win.st-ukiyo::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(84, 58, 32, 0.16) 100%),
+    linear-gradient(180deg, transparent 0%, transparent 58%, rgba(245, 235, 214, 0.86) 100%);
+}
+.p-img-win.st-paint::after {
+  background: linear-gradient(180deg, transparent 0%, transparent 52%, rgba(36, 22, 34, 0.42) 100%);
+}
 
 .p-img-win {
   position: relative;

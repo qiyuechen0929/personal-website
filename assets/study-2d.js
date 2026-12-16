@@ -850,6 +850,72 @@
       id: 18, title: '烫金典藏 · 灵感永动机', tag: 'FOIL · NO.18', stamp: 'GOLD\nED.II', c1: '#132620', c2: '#07100d', glow: 'rgba(238,198,108,0.32)', rare: true,
       quote: '保持好奇，继续折腾。真正厉害的东西，永远诞生在下一次动手里。',
       art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="76" r="44" fill="none" stroke="rgba(234,194,106,0.55)" stroke-width="1.3"/><circle cx="100" cy="76" r="32" fill="none" stroke="rgba(234,194,106,0.35)" stroke-width="1" stroke-dasharray="2 3"/><polygon points="100,36 108,68 140,76 108,84 100,116 92,84 60,76 92,68" fill="rgba(234,194,106,0.18)" stroke="#f0ca74" stroke-width="1.4"/><circle cx="100" cy="76" r="6" fill="#f6d88e"/></svg>`
+    },
+    /* --- 风格 A：瑞士国际主义 / 包豪斯平面海报风 --- */
+    {
+      id: 19, title: '瑞士网格 · 0929', tag: 'SWISS · 19', stamp: 'GRID\nCH', c1: '#f4f0e6', c2: '#ebe5d8', glow: 'rgba(255,255,255,0.4)', light: true, style: 'swiss',
+      quote: '克制的网格、准确的留白与一块克莱因红，秩序本身就是美感。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="200" height="190" fill="#f3efe4"/><circle cx="136" cy="64" r="44" fill="#d93829"/><rect x="18" y="34" width="66" height="16" fill="#181715"/><rect x="18" y="56" width="44" height="6" fill="#181715"/><line x1="0" y1="112" x2="200" y2="112" stroke="#181715" stroke-width="1.5"/><line x1="92" y1="0" x2="92" y2="112" stroke="#181715" stroke-width="1"/><text x="20" y="102" fill="#181715" font-size="30" font-family="Helvetica, Arial, sans-serif" font-weight="900" letter-spacing="-1">0929</text></svg>`
+    },
+    {
+      id: 20, title: '包豪斯 · 代码几何', tag: 'BAUHAUS · 20', stamp: 'DE\n1919', c1: '#f2ece0', c2: '#e7dfd0', glow: 'rgba(255,255,255,0.35)', light: true, style: 'swiss',
+      quote: '形式追随功能——无论是一栋建筑，还是一段干净利落的函数。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="200" height="190" fill="#f2ece0"/><polygon points="24,116 86,28 148,116" fill="#1e4d8c"/><circle cx="136" cy="54" r="24" fill="#e0a426"/><rect x="24" y="96" width="54" height="20" fill="#c9362b"/><line x1="16" y1="116" x2="184" y2="116" stroke="#181715" stroke-width="2.2"/><circle cx="86" cy="78" r="7" fill="#f2ece0"/></svg>`
+    },
+    /* --- 风格 B：浮世绘 / 昭和复古版画风 --- */
+    {
+      id: 21, title: '浮世绘 · 深夜代码浪', tag: 'UKIYO · 21', stamp: '版画\n浮世', c1: '#efe4cc', c2: '#e1d1b0', glow: 'rgba(255,244,218,0.45)', light: true, style: 'ukiyo',
+      quote: '在信息的浪头里冲浪，顺手把惊涛骇浪刻成一幅安静的版画。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="144" cy="54" r="22" fill="#c93c28"/><path d="M0,118 Q36,68 78,86 Q104,98 122,74 Q148,104 200,90 L200,190 L0,190 Z" fill="#1f4166"/><path d="M0,124 Q42,88 86,104 Q124,116 156,96 Q178,108 200,102 L200,190 L0,190 Z" fill="#2d5b88"/><path d="M22,94 Q46,74 74,86" fill="none" stroke="#f6eedc" stroke-width="2.5" stroke-linecap="round"/><path d="M108,86 Q124,72 142,88" fill="none" stroke="#f6eedc" stroke-width="2" stroke-linecap="round"/><rect x="20" y="34" width="16" height="22" rx="1" fill="#c93c28"/><text x="28" y="49" text-anchor="middle" fill="#f8f1e0" font-size="11" font-family="serif" font-weight="700">粤</text></svg>`
+    },
+    {
+      id: 22, title: '昭和喫茶 · 落日电车', tag: 'SHOWA · 22', stamp: '昭和\n喫茶', c1: '#f0dfbe', c2: '#d9b584', glow: 'rgba(255,220,165,0.4)', light: true, style: 'ukiyo',
+      quote: '黄昏的高架电车驶过窗口，像极了老动画里慢半拍的夏天。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="0" y="0" width="200" height="86" fill="#5e8c87"/><circle cx="100" cy="82" r="34" fill="#df6a3c"/><rect x="0" y="86" width="200" height="20" fill="#2a353b"/><g fill="#f6d68e"><rect x="16" y="90" width="18" height="9" rx="1"/><rect x="40" y="90" width="18" height="9" rx="1"/><rect x="64" y="90" width="18" height="9" rx="1"/><rect x="96" y="90" width="18" height="9" rx="1"/><rect x="120" y="90" width="18" height="9" rx="1"/><rect x="144" y="90" width="18" height="9" rx="1"/><rect x="168" y="90" width="18" height="9" rx="1"/></g><line x1="0" y1="108" x2="200" y2="108" stroke="#1e2428" stroke-width="3"/><line x1="0" y1="54" x2="200" y2="62" stroke="rgba(26,34,38,0.35)" stroke-width="0.9"/></svg>`
+    },
+    /* --- 风格 C：像素艺术 / 8-Bit 掌机游戏风 --- */
+    {
+      id: 23, title: '8-BIT · 掌机书房', tag: 'GAMEBOY · 23', stamp: 'LVL\n99', c1: '#9bbc0f', c2: '#8bac0f', glow: 'rgba(180,214,36,0.3)', light: true, style: 'pixel',
+      quote: '如果把人生做成一台 8-Bit 掌机，这间书房就是我的存档点。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect x="24" y="34" width="152" height="82" fill="#8bac0f" stroke="#0f380f" stroke-width="4"/><rect x="44" y="54" width="44" height="32" fill="#306230"/><rect x="48" y="58" width="36" height="24" fill="#9bbc0f"/><rect x="52" y="64" width="14" height="4" fill="#0f380f"/><rect x="52" y="72" width="24" height="4" fill="#0f380f"/><rect x="36" y="90" width="128" height="8" fill="#0f380f"/><rect x="118" y="66" width="24" height="24" fill="#0f380f"/><rect x="118" y="60" width="6" height="6" fill="#0f380f"/><rect x="136" y="60" width="6" height="6" fill="#0f380f"/><rect x="122" y="72" width="4" height="4" fill="#9bbc0f"/><rect x="134" y="72" width="4" height="4" fill="#9bbc0f"/><rect x="142" y="78" width="10" height="4" fill="#0f380f"/></svg>`
+    },
+    {
+      id: 24, title: '像素落日 · 80s 霓虹', tag: 'SYNTH · 24', stamp: '8-BIT\n1984', c1: '#23103a', c2: '#0f061d', glow: 'rgba(255,78,162,0.35)', style: 'pixel',
+      quote: '落日被切成一条条霓虹像素，合成器响起，世界变成 60fps。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect x="70" y="32" width="60" height="10" fill="#ffd166"/><rect x="62" y="44" width="76" height="10" fill="#ff9f43"/><rect x="58" y="56" width="84" height="8" fill="#ff6b6b"/><rect x="62" y="68" width="76" height="7" fill="#ee5286"/><rect x="70" y="79" width="60" height="6" fill="#c4459c"/><polygon points="0,112 42,74 78,112 118,82 158,112 200,78 200,112" fill="#180a2b" stroke="#4cc9f0" stroke-width="2"/><g stroke="#f72585" stroke-width="1" opacity="0.65"><line x1="0" y1="114" x2="200" y2="114"/><line x1="0" y1="126" x2="200" y2="126"/><line x1="100" y1="112" x2="20" y2="190"/><line x1="100" y1="112" x2="180" y2="190"/></g></svg>`
+    },
+    /* --- 风格 D：实体纸品 / 登机牌 & 图书馆借书卡 --- */
+    {
+      id: 25, title: '书房登机牌 · CQ-0929', tag: 'BOARDING · 25', stamp: 'GATE\n03D', c1: '#f7f3ea', c2: '#ede6d8', glow: 'rgba(255,255,255,0.4)', light: true, style: 'ticket',
+      quote: '登机口已开放，目的地：一间装满奇思妙想的 3D 立体书房。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="14" y="28" width="172" height="88" rx="6" fill="#fffdf7" stroke="rgba(26,58,108,0.28)" stroke-width="1.2"/><rect x="14" y="28" width="172" height="22" rx="6" fill="#1b437a"/><text x="24" y="42" fill="#fff8ec" font-size="8.5" font-family="monospace" letter-spacing="1.5">BOARDING PASS · CQ0929</text><text x="24" y="74" fill="#1b1815" font-size="18" font-family="monospace" font-weight="700">DGG</text><text x="86" y="72" fill="#b8621b" font-size="13" font-family="monospace">✈</text><text x="116" y="74" fill="#1b1815" font-size="18" font-family="monospace" font-weight="700">3D</text><line x1="24" y1="84" x2="176" y2="84" stroke="rgba(27,24,21,0.16)" stroke-dasharray="3 2"/><g fill="#1b1815"><rect x="24" y="91" width="3" height="16"/><rect x="30" y="91" width="1.5" height="16"/><rect x="34" y="91" width="4" height="16"/><rect x="41" y="91" width="2" height="16"/><rect x="46" y="91" width="3" height="16"/><rect x="52" y="91" width="1.5" height="16"/><rect x="57" y="91" width="4" height="16"/><rect x="64" y="91" width="2" height="16"/><rect x="69" y="91" width="3" height="16"/><rect x="75" y="91" width="1.5" height="16"/><rect x="80" y="91" width="3" height="16"/></g><text x="174" y="103" text-anchor="end" fill="#1b437a" font-size="8.5" font-family="monospace" font-weight="700">SEAT 01A</text></svg>`
+    },
+    {
+      id: 26, title: '旧图书馆借书卡', tag: 'LIBRARY · 26', stamp: 'DUE\n2026', c1: '#f5ecd9', c2: '#e9dcc0', glow: 'rgba(255,250,235,0.4)', light: true, style: 'ticket',
+      quote: '每一行读过的代码与翻皱的书页，都在这张借书卡上盖了红章。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><line x1="16" y1="42" x2="184" y2="42" stroke="#c84b31" stroke-width="1.4"/><line x1="16" y1="45" x2="184" y2="45" stroke="#c84b31" stroke-width="0.6"/><g stroke="rgba(56,102,148,0.28)" stroke-width="0.9"><line x1="16" y1="62" x2="184" y2="62"/><line x1="16" y1="78" x2="184" y2="78"/><line x1="16" y1="94" x2="184" y2="94"/><line x1="16" y1="110" x2="184" y2="110"/><line x1="78" y1="45" x2="78" y2="114"/></g><text x="22" y="57" fill="#463d34" font-size="7.5" font-family="monospace">2026.03.14</text><text x="86" y="57" fill="#463d34" font-size="7.5" font-family="monospace">CHENQIYUE</text><text x="22" y="73" fill="#463d34" font-size="7.5" font-family="monospace">2026.09.29</text><text x="86" y="73" fill="#463d34" font-size="7.5" font-family="monospace">VISITOR #340+</text><g transform="rotate(-11 132 88)"><rect x="96" y="74" width="76" height="24" rx="2" fill="none" stroke="#c43b2b" stroke-width="1.6" opacity="0.82"/><text x="134" y="89" text-anchor="middle" fill="#c43b2b" font-size="8.5" font-family="monospace" font-weight="700" opacity="0.85">CHECKED OUT</text></g></svg>`
+    },
+    /* --- 风格 E：赛博终端 / 故障艺术风 --- */
+    {
+      id: 27, title: '绿色终端 · ROOT', tag: 'TERM · 27', stamp: 'BASH\nTTY1', c1: '#0a1610', c2: '#040a07', glow: 'rgba(32,255,148,0.2)', style: 'cyber',
+      quote: '$ whoami → 一个半夜还在跟终端对话的软件工程学生。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="20" y="34" width="160" height="82" rx="4" fill="rgba(0,255,136,0.05)" stroke="rgba(0,255,136,0.45)" stroke-width="1.2"/><line x1="20" y1="48" x2="180" y2="48" stroke="rgba(0,255,136,0.3)" stroke-width="1"/><circle cx="30" cy="41" r="2.2" fill="#00ff88"/><circle cx="38" cy="41" r="2.2" fill="rgba(0,255,136,0.45)"/><text x="28" y="64" fill="#00ff88" font-size="8.5" font-family="monospace">$ ssh study@23.02N</text><text x="28" y="78" fill="rgba(0,255,136,0.78)" font-size="8" font-family="monospace">&gt; lights: ON (warm)</text><text x="28" y="92" fill="rgba(0,255,136,0.78)" font-size="8" font-family="monospace">&gt; status: 0 errors</text><text x="28" y="106" fill="#00ff88" font-size="8.5" font-family="monospace">$ _</text><rect x="38" y="98" width="6" height="9" fill="#00ff88" opacity="0.85"/></svg>`
+    },
+    {
+      id: 28, title: '霓虹脉冲 · 信号过载', tag: 'GLITCH · 28', stamp: 'SYNC\n240HZ', c1: '#12131f', c2: '#07070c', glow: 'rgba(0,240,255,0.22)', style: 'cyber',
+      quote: '偶尔跳出常规轨道，在青色与洋红的错位里找一点新鲜感。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><text x="103" y="78" text-anchor="middle" fill="#ff2a85" font-size="30" font-family="monospace" font-weight="900" opacity="0.82">060929</text><text x="97" y="75" text-anchor="middle" fill="#00f0ff" font-size="30" font-family="monospace" font-weight="900" opacity="0.85">060929</text><text x="100" y="76" text-anchor="middle" fill="#ffffff" font-size="30" font-family="monospace" font-weight="900">060929</text><rect x="26" y="66" width="148" height="3" fill="#00f0ff" opacity="0.45"/><g fill="#00f0ff" opacity="0.72"><rect x="44" y="94" width="6" height="16"/><rect x="54" y="88" width="6" height="22"/><rect x="64" y="98" width="6" height="12"/><rect x="74" y="84" width="6" height="26"/><rect x="84" y="92" width="6" height="18"/><rect x="94" y="86" width="6" height="24" fill="#ff2a85"/><rect x="104" y="96" width="6" height="14" fill="#ff2a85"/><rect x="114" y="88" width="6" height="22" fill="#ff2a85"/><rect x="124" y="92" width="6" height="18"/><rect x="134" y="84" width="6" height="26"/><rect x="144" y="95" width="6" height="15"/></g></svg>`
+    },
+    /* --- 风格 F：水彩印象派晚霞 & 全息虹彩典藏 --- */
+    {
+      id: 29, title: '水彩黄昏 · 东莞晚霞', tag: 'WATERCOLOR · 29', stamp: 'DUSK\n18:45', c1: '#3d3054', c2: '#23182e', glow: 'rgba(255,168,142,0.45)', style: 'paint',
+      quote: '下课回宿舍的路上抬头看了一眼天，粉橘和暮紫刚好晕成一幅水彩。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><defs><filter id="wc29"><feGaussianBlur stdDeviation="12"/></filter></defs><g filter="url(#wc29)"><circle cx="52" cy="56" r="52" fill="#ff9e80" opacity="0.82"/><circle cx="142" cy="48" r="56" fill="#c77dff" opacity="0.75"/><circle cx="104" cy="96" r="54" fill="#ff6f91" opacity="0.78"/><circle cx="38" cy="112" r="44" fill="#ffc75f" opacity="0.65"/><circle cx="164" cy="110" r="48" fill="#5e60ce" opacity="0.72"/></g><path d="M0,118 Q56,108 112,116 T200,112" fill="none" stroke="rgba(255,248,240,0.62)" stroke-width="1.2"/></svg>`
+    },
+    {
+      id: 30, title: '全息典藏 · 虹彩书房', tag: 'HOLO · NO.30', stamp: 'PRISM\nSSR', c1: '#23203a', c2: '#111626', glow: 'rgba(180,224,255,0.38)', rare: true, holo: true,
+      quote: '万花筒般折射出所有可能——恭喜你抽中全库最稀有的虹彩典藏版。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hl30" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a0e9ff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="70%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs><polygon points="100,26 154,78 100,130 46,78" fill="url(#hl30)" fill-opacity="0.22" stroke="url(#hl30)" stroke-width="1.8"/><polygon points="100,42 138,78 100,114 62,78" fill="none" stroke="url(#hl30)" stroke-width="1.2" opacity="0.85"/><line x1="100" y1="26" x2="100" y2="130" stroke="url(#hl30)" stroke-width="0.9" opacity="0.65"/><line x1="46" y1="78" x2="154" y2="78" stroke="url(#hl30)" stroke-width="0.9" opacity="0.65"/><circle cx="100" cy="78" r="7" fill="url(#hl30)"/></svg>`
     }
   ];
 
@@ -964,10 +1030,12 @@
   function buildPostcardHTML(pc, withDevBadge) {
     const edStr = `ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`;
     const stampLines = (pc.stamp || 'STUDY\n2026').replace('\n', '<br>');
+    const stCls = pc.style ? ` st-${pc.style}` : '';
+    const rareLabel = pc.holo ? '★全息' : '★典藏';
     return `
       <div class="p-shot-inner">
         <div class="p-face p-front">
-          <div class="p-img-win${pc.light ? ' is-light' : ''}" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--p-glow:${pc.glow || 'rgba(255,220,160,0.2)'};--dev:${withDevBadge ? 0 : 1}">
+          <div class="p-img-win${pc.light ? ' is-light' : ''}${stCls}" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--p-glow:${pc.glow || 'rgba(255,220,160,0.2)'};--dev:${withDevBadge ? 0 : 1}">
             ${pc.art}
             <div class="pw-frame" aria-hidden="true"></div>
             <div class="pw-top"><span>${pc.tag}</span><span>${PC_DATE}</span></div>
@@ -975,13 +1043,13 @@
             ${withDevBadge ? '<div class="p-dev-badge">显影中 · 晃动加速</div>' : ''}
           </div>
           <div class="p-chin">
-            <div class="p-chin-l"><b>${pc.title}</b>${pc.rare ? '<span class="p-rare-tag">★典藏</span>' : ''}</div>
+            <div class="p-chin-l"><b>${pc.title}</b>${pc.rare ? `<span class="p-rare-tag">${rareLabel}</span>` : ''}</div>
             <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
           </div>
         </div>
         <div class="p-face p-back">
           <div class="pc-top">
-            <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? ' · ★ LIMITED' : ''}</span></div>
+            <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? (pc.holo ? ' · ★ HOLO SSR' : ' · ★ LIMITED') : ''}</span></div>
             <div class="pc-stamp">${stampLines}</div>
           </div>
           <div class="pc-msg">「${pc.quote}」</div>
@@ -1025,7 +1093,7 @@
         mDesk.classList.add('has-shots');
         SFX.shutterMotor(true);
         const c = document.createElement('div');
-        c.className = 'p-shot' + (pc.rare ? ' is-rare' : '');
+        c.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '');
         c.innerHTML = buildPostcardHTML(pc, false);
         c.querySelectorAll('[data-flip]').forEach((fb) => fb.addEventListener('click', () => c.classList.toggle('flipped')));
         c.querySelector('[data-save]')?.addEventListener('click', () => downloadPostcardPNG(pc));
@@ -1520,7 +1588,7 @@
               </div>
               <div class="polaroid-desk" id="polaroid-desk">
                 <div class="polaroid-desk-empty">
-                  <span>每盒随机装入 ${PACK_SIZE} 张书房明信片（共 ${POSTCARD_POOL.length} 款，含 2 款烫金典藏）</span>
+                  <span>每盒随机装入 ${PACK_SIZE} 张书房明信片（共 ${POSTCARD_POOL.length} 款 · 7 大风格含烫金与全息典藏）</span>
                   <span>支持自由拖拽 · 晃动加速显影 · 翻面可下载高清纪念图</span>
                 </div>
               </div>
@@ -1566,7 +1634,7 @@
               if (pc.rare) showToast(`抽中稀有烫金典藏款：${pc.title}`);
 
               const card = document.createElement('div');
-              card.className = 'p-shot' + (pc.rare ? ' is-rare' : '');
+              card.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '');
               card.style.zIndex = String(++topZ);
               card.style.left = '-140px'; card.style.top = '175px';
               card.style.transform = 'scale(0.65) rotate(-14deg)';
