@@ -753,44 +753,284 @@
   }
   updateProgressUI();
 
-  // 移动端/减弱动效兜底：与桌面端共享全部 6 款精致明信片 + 3D 翻面 + 一键保存 PNG！
+  /* -------------------- 14.55 书房 18 款典藏明信片库（随机 6 张一盒 · 桌面与移动端共享） -------------------- */
+  const PACK_SIZE = 6;
+  const nowDGlobal = new Date();
+  const PC_DATE = `${nowDGlobal.getFullYear()}.${String(nowDGlobal.getMonth() + 1).padStart(2, '0')}.${String(nowDGlobal.getDate()).padStart(2, '0')}`;
+  const PC_TIME = `${String(nowDGlobal.getHours()).padStart(2, '0')}:${String(nowDGlobal.getMinutes()).padStart(2, '0')}`;
+  const getVisitorNoGlobal = () => (document.querySelector('#vc b, #vc strong')?.textContent || '').trim() || '340+';
+
+  const POSTCARD_POOL = [
+    {
+      id: 1, title: '午后窗台光束', tag: 'STUDY · 01', stamp: 'SUN\n15:20', c1: '#b8763e', c2: '#4c2913', glow: 'rgba(255,226,168,0.34)',
+      quote: '一扇门，开成一间屋子。推门进来，光正好落在橡木地板上。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><polygon points="62,22 138,22 192,190 8,190" fill="rgba(255,236,192,0.22)"/><polygon points="78,22 122,22 152,190 48,190" fill="rgba(255,244,214,0.14)"/><path d="M68,126V60a32,32 0 0 1 64,0v66z" fill="none" stroke="rgba(255,244,218,0.72)" stroke-width="1.5"/><path d="M74,122V61a26,26 0 0 1 52,0v61z" fill="none" stroke="rgba(255,244,218,0.26)" stroke-width="0.9"/><line x1="100" y1="28" x2="100" y2="126" stroke="rgba(255,244,218,0.45)" stroke-width="1"/><line x1="68" y1="80" x2="132" y2="80" stroke="rgba(255,244,218,0.45)" stroke-width="1"/><circle cx="122" cy="96" r="1.4" fill="#fff3d6" opacity="0.8"/><circle cx="88" cy="112" r="1" fill="#fff3d6" opacity="0.65"/><circle cx="140" cy="134" r="1.3" fill="#fff3d6" opacity="0.5"/></svg>`
+    },
+    {
+      id: 2, title: '深夜留灯书桌', tag: 'MIDNIGHT · 02', stamp: '02:30\nLAMP', c1: '#26201b', c2: '#0f0c0a', glow: 'rgba(235,176,88,0.26)',
+      quote: '大部分看起来还不错的点子，都是凌晨两点半一拍脑袋开始敲的。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><polygon points="94,46 158,190 36,190" fill="rgba(242,184,96,0.18)"/><polygon points="98,48 134,190 62,190" fill="rgba(255,222,150,0.11)"/><path d="M74,48 Q98,28 124,48 Z" fill="#dca052"/><line x1="99" y1="0" x2="99" y2="34" stroke="rgba(220,160,82,0.55)" stroke-width="1.2"/><line x1="42" y1="130" x2="158" y2="130" stroke="rgba(245,224,186,0.34)" stroke-width="1"/><path d="M156,34 A11,11 0 1 1 144,46 A8.5,8.5 0 1 0 156,34 Z" fill="rgba(255,235,190,0.65)"/><circle cx="44" cy="48" r="1.2" fill="#f7e2b5" opacity="0.7"/><circle cx="58" cy="34" r="0.9" fill="#f7e2b5" opacity="0.5"/></svg>`
+    },
+    {
+      id: 3, title: '好奇心供电灯泡', tag: 'SPARK · 03', stamp: 'WATT\n220V', c1: '#3a291b', c2: '#17100a', glow: 'rgba(255,198,96,0.34)',
+      quote: '看到新鲜想法，第一反应不是有没有用，而是这玩意儿能不能做出来。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="74" r="54" fill="rgba(245,192,98,0.1)"/><circle cx="100" cy="74" r="38" fill="rgba(245,192,98,0.14)"/><circle cx="100" cy="74" r="26" fill="none" stroke="rgba(255,235,188,0.78)" stroke-width="1.5"/><line x1="100" y1="26" x2="100" y2="38" stroke="rgba(255,235,188,0.45)" stroke-width="1"/><line x1="56" y1="74" x2="66" y2="74" stroke="rgba(255,235,188,0.45)" stroke-width="1"/><line x1="134" y1="74" x2="144" y2="74" stroke="rgba(255,235,188,0.45)" stroke-width="1"/><rect x="89" y="102" width="22" height="13" rx="3" fill="none" stroke="rgba(226,162,84,0.8)" stroke-width="1.4"/><line x1="89" y1="108" x2="111" y2="108" stroke="rgba(226,162,84,0.5)" stroke-width="1"/><path d="M90,77 L96,63 L103,79 L110,65" fill="none" stroke="#fff3cf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      id: 4, title: '架子上的第 42 本书', tag: 'ARCHIVE · 04', stamp: 'VOL.\n042', c1: '#1f362d', c2: '#0e1915', glow: 'rgba(130,196,162,0.2)',
+      quote: '有些项目解决问题，有些项目制造问题。我主要负责把它们做出来。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="44" y="48" width="21" height="80" rx="2" fill="rgba(196,88,58,0.8)"/><line x1="44" y1="60" x2="65" y2="60" stroke="rgba(255,236,204,0.5)" stroke-width="1.2"/><rect x="69" y="38" width="23" height="90" rx="2" fill="rgba(54,132,114,0.82)"/><line x1="69" y1="52" x2="92" y2="52" stroke="rgba(255,236,204,0.5)" stroke-width="1.2"/><line x1="69" y1="114" x2="92" y2="114" stroke="rgba(255,236,204,0.45)" stroke-width="1"/><g transform="rotate(11 114 126)"><rect x="100" y="44" width="22" height="84" rx="2" fill="rgba(232,178,86,0.9)"/><line x1="100" y1="58" x2="122" y2="58" stroke="rgba(50,36,20,0.4)" stroke-width="1.2"/></g><line x1="26" y1="129" x2="174" y2="129" stroke="rgba(242,226,196,0.55)" stroke-width="2"/><line x1="26" y1="133" x2="174" y2="133" stroke="rgba(242,226,196,0.18)" stroke-width="1"/></svg>`
+    },
+    {
+      id: 5, title: '复古信号站 060929', tag: 'SIGNAL · 05', stamp: 'CRT\n60HZ', c1: '#252b3d', c2: '#10131d', glow: 'rgba(148,178,242,0.22)',
+      quote: '一直在折腾，偶尔有结果。踩过的坑和凌晨胡言乱语，都留在博客里。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="46" y="38" width="108" height="78" rx="10" fill="none" stroke="rgba(235,226,208,0.62)" stroke-width="1.6"/><rect x="57" y="48" width="86" height="54" rx="5" fill="rgba(240,186,102,0.12)" stroke="rgba(240,186,102,0.45)" stroke-width="1"/><line x1="57" y1="75" x2="143" y2="75" stroke="rgba(240,186,102,0.2)" stroke-width="0.8" stroke-dasharray="2 3"/><line x1="100" y1="48" x2="100" y2="102" stroke="rgba(240,186,102,0.2)" stroke-width="0.8" stroke-dasharray="2 3"/><path d="M62,75 Q74,56 86,75 T110,75 T138,75" fill="none" stroke="#f5cc8c" stroke-width="1.7"/><path d="M62,75 Q74,88 86,75 T110,75 T138,75" fill="none" stroke="rgba(164,206,255,0.45)" stroke-width="1"/><circle cx="140" cy="108" r="2.2" fill="#e2a254"/></svg>`
+    },
+    {
+      id: 6, title: '书房到访纪念凭证', tag: 'PASS · 06', stamp: '23°N\n113°E', c1: '#7e351e', c2: '#33140a', glow: 'rgba(248,176,120,0.26)',
+      quote: '感谢你推门走进 ChenQiyue 的书房。这张明信片只印给此刻的你。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="46" fill="none" stroke="rgba(255,235,198,0.48)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="100" cy="78" r="35" fill="none" stroke="rgba(255,235,198,0.8)" stroke-width="1.4"/><circle cx="100" cy="78" r="24" fill="none" stroke="rgba(255,235,198,0.32)" stroke-width="0.9"/><line x1="42" y1="78" x2="62" y2="78" stroke="rgba(255,235,198,0.5)" stroke-width="1"/><line x1="138" y1="78" x2="158" y2="78" stroke="rgba(255,235,198,0.5)" stroke-width="1"/><text x="100" y="75" text-anchor="middle" fill="#fff2d6" font-size="9.5" font-family="monospace" letter-spacing="2">DONGGUAN</text><text x="100" y="88" text-anchor="middle" fill="rgba(255,242,214,0.72)" font-size="7" font-family="monospace" letter-spacing="1.2">23.02°N · STUDY</text></svg>`
+    },
+    {
+      id: 7, title: '窗外微雨白噪音', tag: 'RAIN · 07', stamp: 'RAIN\nLO-FI', c1: '#2e4152', c2: '#131d26', glow: 'rgba(168,210,236,0.22)',
+      quote: '耳机里是窗外微雨，终端里是绿色的通过，这是写代码最安静的时刻。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="144" cy="54" r="18" fill="rgba(246,204,132,0.16)"/><circle cx="62" cy="72" r="11" fill="rgba(168,212,240,0.16)"/><circle cx="122" cy="86" r="7" fill="rgba(246,204,132,0.18)"/><g stroke="rgba(218,236,248,0.45)" stroke-width="1" stroke-linecap="round"><line x1="48" y1="24" x2="36" y2="54"/><line x1="82" y1="20" x2="68" y2="58"/><line x1="118" y1="28" x2="104" y2="66"/><line x1="158" y1="22" x2="144" y2="60"/><line x1="66" y1="74" x2="54" y2="108"/><line x1="106" y1="78" x2="92" y2="116"/><line x1="146" y1="80" x2="134" y2="112"/></g><circle cx="74" cy="96" r="2.2" fill="rgba(230,245,255,0.65)"/><circle cx="132" cy="64" r="1.6" fill="rgba(230,245,255,0.55)"/></svg>`
+    },
+    {
+      id: 8, title: '手冲咖啡与编译', tag: 'BREW · 08', stamp: '0 ERR\nBUILD', c1: '#efe4d0', c2: '#dfd0b6', glow: 'rgba(255,250,238,0.55)', light: true,
+      quote: '豆子刚闷蒸出香气，屏幕左下角刚好跳出 0 errors。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="44" fill="none" stroke="rgba(138,84,42,0.16)" stroke-width="8"/><circle cx="100" cy="78" r="44" fill="none" stroke="rgba(138,84,42,0.34)" stroke-width="1.2" stroke-dasharray="18 6"/><path d="M74,64 H122 V92 A22,22 0 0 1 74,92 Z" fill="none" stroke="#5c391e" stroke-width="1.8"/><path d="M122,70 H130 A7,7 0 0 1 130,84 H122" fill="none" stroke="#5c391e" stroke-width="1.6"/><path d="M88,54 Q84,44 90,36" fill="none" stroke="rgba(138,84,42,0.58)" stroke-width="1.3" stroke-linecap="round"/><path d="M100,52 Q96,40 102,32" fill="none" stroke="rgba(138,84,42,0.68)" stroke-width="1.3" stroke-linecap="round"/><path d="M112,54 Q108,44 114,36" fill="none" stroke="rgba(138,84,42,0.5)" stroke-width="1.3" stroke-linecap="round"/></svg>`
+    },
+    {
+      id: 9, title: '青花蓝图 · 架构草稿', tag: 'BLUEPRINT · 09', stamp: 'ARCH\n1:100', c1: '#1a436e', c2: '#0d2542', glow: 'rgba(130,196,255,0.24)',
+      quote: '所有复杂的系统，最初都只是餐巾纸背面画歪的三条连线。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(186,224,255,0.14)" stroke-width="0.7"><line x1="0" y1="40" x2="200" y2="40"/><line x1="0" y1="80" x2="200" y2="80"/><line x1="0" y1="120" x2="200" y2="120"/><line x1="50" y1="0" x2="50" y2="190"/><line x1="100" y1="0" x2="100" y2="190"/><line x1="150" y1="0" x2="150" y2="190"/></g><polygon points="100,34 142,58 100,82 58,58" fill="rgba(186,224,255,0.12)" stroke="rgba(224,242,255,0.85)" stroke-width="1.4"/><polygon points="58,58 100,82 100,124 58,100" fill="none" stroke="rgba(224,242,255,0.62)" stroke-width="1.2"/><polygon points="142,58 100,82 100,124 142,100" fill="none" stroke="rgba(224,242,255,0.75)" stroke-width="1.2"/><line x1="46" y1="58" x2="54" y2="58" stroke="#c8e6ff" stroke-width="1"/><line x1="146" y1="58" x2="154" y2="58" stroke="#c8e6ff" stroke-width="1"/></svg>`
+    },
+    {
+      id: 10, title: '机械键帽 · 凌晨敲击', tag: 'TACTILE · 10', stamp: 'PBT\n65%', c1: '#35312c', c2: '#1a1714', glow: 'rgba(226,158,92,0.22)',
+      quote: '每一声清脆的段落感，都是把脑海里的画面敲进现实的倒计时。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="34" y="54" width="38" height="38" rx="6" fill="rgba(201,98,52,0.86)" stroke="rgba(255,228,200,0.45)" stroke-width="1.2"/><text x="53" y="77" text-anchor="middle" fill="#fff5e6" font-size="9.5" font-family="monospace" font-weight="700">ESC</text><rect x="81" y="54" width="38" height="38" rx="6" fill="rgba(242,235,222,0.14)" stroke="rgba(242,235,222,0.58)" stroke-width="1.2"/><text x="100" y="77" text-anchor="middle" fill="#f5efe2" font-size="12" font-family="monospace">⌘</text><rect x="128" y="54" width="38" height="38" rx="6" fill="rgba(242,235,222,0.14)" stroke="rgba(242,235,222,0.58)" stroke-width="1.2"/><text x="147" y="77" text-anchor="middle" fill="#f5efe2" font-size="11" font-family="monospace">↵</text><rect x="52" y="100" width="96" height="18" rx="4" fill="rgba(242,235,222,0.1)" stroke="rgba(242,235,222,0.34)" stroke-width="1"/></svg>`
+    },
+    {
+      id: 11, title: '黑胶唱片 · 书房 BGM', tag: 'VINYL · 11', stamp: '33⅓\nRPM', c1: '#231c1b', c2: '#0e0b0a', glow: 'rgba(218,128,84,0.24)',
+      quote: '放一张慢速旋转的黑胶，让 120 BPM 的节拍替书房打底。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="96" cy="78" r="46" fill="rgba(255,255,255,0.03)" stroke="rgba(255,240,220,0.42)" stroke-width="1.2"/><circle cx="96" cy="78" r="38" fill="none" stroke="rgba(255,240,220,0.18)" stroke-width="0.9"/><circle cx="96" cy="78" r="30" fill="none" stroke="rgba(255,240,220,0.22)" stroke-width="0.9"/><circle cx="96" cy="78" r="18" fill="rgba(196,92,52,0.85)"/><circle cx="96" cy="78" r="3.5" fill="#181210"/><line x1="152" y1="36" x2="128" y2="86" stroke="rgba(242,222,190,0.72)" stroke-width="1.8" stroke-linecap="round"/><circle cx="152" cy="36" r="5" fill="none" stroke="rgba(242,222,190,0.65)" stroke-width="1.4"/></svg>`
+    },
+    {
+      id: 12, title: '纸飞机 · 开源漂流', tag: 'OPEN · 12', stamp: 'MIT\nFREE', c1: '#f0e9dc', c2: '#dfd5c3', glow: 'rgba(255,250,240,0.55)', light: true,
+      quote: '把代码折成纸飞机扔向 GitHub，说不定会落在某位陌生人的桌前。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="144" cy="48" r="16" fill="rgba(201,98,52,0.22)"/><path d="M24,124 Q74,110 104,76" fill="none" stroke="rgba(54,44,34,0.38)" stroke-width="1.2" stroke-dasharray="3 4"/><polygon points="88,68 150,48 112,92" fill="rgba(54,44,34,0.1)" stroke="#362c22" stroke-width="1.5" stroke-linejoin="round"/><line x1="150" y1="48" x2="102" y2="81" stroke="#362c22" stroke-width="1.2"/><line x1="102" y1="81" x2="104" y2="96" stroke="#362c22" stroke-width="1.2"/></svg>`
+    },
+    {
+      id: 13, title: '东方古建 · 飞檐斗拱', tag: 'HERITAGE · 13', stamp: '3D\nROOF', c1: '#592320', c2: '#230d0c', glow: 'rgba(242,172,110,0.28)',
+      quote: '用 Python 与 Blender 把千年飞檐一寸寸算出来，传统与代码也能同框。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="68" r="32" fill="rgba(245,198,128,0.22)"/><path d="M40,86 Q100,68 160,86 Q136,70 100,50 Q64,70 40,86 Z" fill="rgba(255,236,204,0.2)" stroke="rgba(255,236,204,0.82)" stroke-width="1.4"/><path d="M52,106 Q100,92 148,106" fill="none" stroke="rgba(255,236,204,0.72)" stroke-width="1.5"/><line x1="72" y1="86" x2="72" y2="122" stroke="rgba(255,236,204,0.48)" stroke-width="1.2"/><line x1="100" y1="84" x2="100" y2="122" stroke="rgba(255,236,204,0.48)" stroke-width="1.2"/><line x1="128" y1="86" x2="128" y2="122" stroke="rgba(255,236,204,0.48)" stroke-width="1.2"/><line x1="48" y1="122" x2="152" y2="122" stroke="rgba(255,236,204,0.55)" stroke-width="1.5"/></svg>`
+    },
+    {
+      id: 14, title: '视觉之桥 · 给文字装眼', tag: 'VISION · 14', stamp: 'f/1.4\n50MM', c1: '#1d2d35', c2: '#0d151a', glow: 'rgba(130,214,204,0.24)',
+      quote: '让看不见图的纯文本模型，也能一秒看懂屏幕上的光影与像素。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="44" fill="none" stroke="rgba(188,236,230,0.5)" stroke-width="1.3"/><circle cx="100" cy="78" r="32" fill="none" stroke="rgba(188,236,230,0.28)" stroke-width="1" stroke-dasharray="4 3"/><polygon points="100,52 122,65 122,91 100,104 78,91 78,65" fill="rgba(130,214,204,0.14)" stroke="rgba(220,248,244,0.82)" stroke-width="1.4"/><circle cx="100" cy="78" r="9" fill="none" stroke="#f3cf8a" stroke-width="1.5"/><circle cx="103" cy="75" r="2.2" fill="#fff5d8"/></svg>`
+    },
+    {
+      id: 15, title: '胶片色带 · 35MM 显影', tag: 'PORTRA · 15', stamp: 'ISO\n400', c1: '#8b4e2f', c2: '#2f1912', glow: 'rgba(255,192,126,0.34)',
+      quote: '有些瞬间不必完美对焦，带着一点暖色漏光和颗粒感反而更真实。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="30" y="42" width="140" height="72" rx="3" fill="rgba(20,12,8,0.35)" stroke="rgba(255,232,196,0.58)" stroke-width="1.3"/><rect x="46" y="54" width="108" height="48" fill="rgba(255,204,138,0.12)" stroke="rgba(255,232,196,0.38)" stroke-width="1"/><g fill="rgba(255,232,196,0.52)"><rect x="36" y="46" width="6" height="4" rx="1"/><rect x="52" y="46" width="6" height="4" rx="1"/><rect x="68" y="46" width="6" height="4" rx="1"/><rect x="84" y="46" width="6" height="4" rx="1"/><rect x="100" y="46" width="6" height="4" rx="1"/><rect x="116" y="46" width="6" height="4" rx="1"/><rect x="132" y="46" width="6" height="4" rx="1"/><rect x="148" y="46" width="6" height="4" rx="1"/><rect x="36" y="106" width="6" height="4" rx="1"/><rect x="52" y="106" width="6" height="4" rx="1"/><rect x="68" y="106" width="6" height="4" rx="1"/><rect x="84" y="106" width="6" height="4" rx="1"/><rect x="100" y="106" width="6" height="4" rx="1"/><rect x="116" y="106" width="6" height="4" rx="1"/><rect x="132" y="106" width="6" height="4" rx="1"/><rect x="148" y="106" width="6" height="4" rx="1"/></g><text x="100" y="82" text-anchor="middle" fill="#ffe9c2" font-size="11" font-family="monospace" letter-spacing="3">36A · EXP</text></svg>`
+    },
+    {
+      id: 16, title: '星图坐标 · 23.02°N', tag: 'ATLAS · 16', stamp: 'STAR\nMAP', c1: '#1d2238', c2: '#0b0d18', glow: 'rgba(182,194,255,0.22)',
+      quote: '从东莞的一盏台灯出发，把每一个好奇的坐标连成自己的星图。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="48" fill="none" stroke="rgba(210,220,255,0.22)" stroke-width="0.9"/><ellipse cx="100" cy="78" rx="48" ry="18" fill="none" stroke="rgba(210,220,255,0.26)" stroke-width="0.9" transform="rotate(-18 100 78)"/><polyline points="58,92 84,64 108,74 134,48 148,86" fill="none" stroke="rgba(246,218,154,0.68)" stroke-width="1.2"/><circle cx="58" cy="92" r="2.2" fill="#fff2cf"/><circle cx="84" cy="64" r="2.8" fill="#fff2cf"/><circle cx="108" cy="74" r="2" fill="#fff2cf"/><circle cx="134" cy="48" r="3" fill="#f5cc78"/><circle cx="148" cy="86" r="2.2" fill="#fff2cf"/></svg>`
+    },
+    {
+      id: 17, title: '烫金典藏 · 门没锁', tag: 'FOIL · NO.17', stamp: 'GOLD\nED.I', c1: '#1e1914', c2: '#0b0907', glow: 'rgba(242,202,116,0.34)', rare: true,
+      quote: '屋里的灯一直为你留着。推开门，书桌、相框和代码都随你翻阅。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="44" y="26" width="112" height="104" rx="2" fill="none" stroke="rgba(232,190,104,0.35)" stroke-width="1"/><path d="M72,122V62a28,28 0 0 1 56,0v60z" fill="rgba(232,190,104,0.12)" stroke="#e8be68" stroke-width="1.8"/><path d="M80,118V63a20,20 0 0 1 40,0v55z" fill="none" stroke="rgba(232,190,104,0.52)" stroke-width="1"/><circle cx="100" cy="62" r="4" fill="#f6d88e"/><line x1="100" y1="36" x2="100" y2="48" stroke="#e8be68" stroke-width="1.2"/><line x1="62" y1="122" x2="138" y2="122" stroke="#e8be68" stroke-width="1.4"/></svg>`
+    },
+    {
+      id: 18, title: '烫金典藏 · 灵感永动机', tag: 'FOIL · NO.18', stamp: 'GOLD\nED.II', c1: '#132620', c2: '#07100d', glow: 'rgba(238,198,108,0.32)', rare: true,
+      quote: '保持好奇，继续折腾。真正厉害的东西，永远诞生在下一次动手里。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="76" r="44" fill="none" stroke="rgba(234,194,106,0.55)" stroke-width="1.3"/><circle cx="100" cy="76" r="32" fill="none" stroke="rgba(234,194,106,0.35)" stroke-width="1" stroke-dasharray="2 3"/><polygon points="100,36 108,68 140,76 108,84 100,116 92,84 60,76 92,68" fill="rgba(234,194,106,0.18)" stroke="#f0ca74" stroke-width="1.4"/><circle cx="100" cy="76" r="6" fill="#f6d88e"/></svg>`
+    }
+  ];
+
+  const PC_SEEN_KEY = 'study_postcards_seen_v2';
+  function getSeenPostcards() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PC_SEEN_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch { return new Set(); }
+  }
+  function markSeenPostcard(id) {
+    const s = getSeenPostcards();
+    s.add(id);
+    try { localStorage.setItem(PC_SEEN_KEY, JSON.stringify([...s])); } catch {}
+    return s.size;
+  }
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  // 智能盲盒抽卡：每盒随机 6 张，优先抽访客未收集的款式，集齐后全库自由洗牌
+  function drawRandomPack(excludeIds = []) {
+    const seen = getSeenPostcards();
+    const unseen = shuffleArr(POSTCARD_POOL.filter((p) => !seen.has(p.id)));
+    const rest = shuffleArr(POSTCARD_POOL.filter((p) => seen.has(p.id) && !excludeIds.includes(p.id)));
+    const fallback = shuffleArr(POSTCARD_POOL.filter((p) => excludeIds.includes(p.id)));
+    return [...unseen, ...rest, ...fallback].slice(0, PACK_SIZE);
+  }
+
+  function downloadPostcardPNG(pc) {
+    const c = document.createElement('canvas');
+    c.width = 1000; c.height = 1220;
+    const ctx = c.getContext('2d');
+    const isLight = !!pc.light;
+    const isRare = !!pc.rare;
+
+    // 拍立得相纸底（典藏款带温润香槟金纸面）
+    const bgG = ctx.createLinearGradient(0, 0, 1000, 1220);
+    if (isRare) { bgG.addColorStop(0, '#fcf5e3'); bgG.addColorStop(1, '#efe1be'); }
+    else { bgG.addColorStop(0, '#fcf9f2'); bgG.addColorStop(1, '#f4ede0'); }
+    ctx.fillStyle = bgG;
+    ctx.fillRect(0, 0, 1000, 1220);
+
+    // 相片画幅底色
+    const px = 52, py = 52, pw = 896, ph = 870;
+    const g = ctx.createLinearGradient(px, py, px + pw, py + ph);
+    g.addColorStop(0, pc.c1); g.addColorStop(1, pc.c2);
+    ctx.fillStyle = g;
+    ctx.fillRect(px, py, pw, ph);
+
+    const finalize = () => {
+      // 内嵌画册细线框
+      ctx.strokeStyle = isRare ? 'rgba(232,190,104,0.55)' : (isLight ? 'rgba(42,32,22,0.18)' : 'rgba(255,246,228,0.22)');
+      ctx.lineWidth = isRare ? 3 : 2;
+      ctx.strokeRect(px + 22, py + 22, pw - 44, ph - 44);
+
+      // 底部微暗角/渐层保证文字清晰
+      const scrim = ctx.createLinearGradient(px, py + ph * 0.58, px, py + ph);
+      if (isLight) { scrim.addColorStop(0, 'rgba(242,231,212,0)'); scrim.addColorStop(1, 'rgba(242,231,212,0.88)'); }
+      else { scrim.addColorStop(0, 'rgba(10,8,6,0)'); scrim.addColorStop(1, 'rgba(10,8,6,0.68)'); }
+      ctx.fillStyle = scrim;
+      ctx.fillRect(px, py + ph * 0.58, pw, ph * 0.42);
+
+      // 顶部标签与日期
+      ctx.fillStyle = isLight ? 'rgba(36,29,23,0.78)' : 'rgba(255,244,224,0.84)';
+      ctx.font = '600 24px monospace';
+      ctx.fillText(pc.tag, px + 44, py + 68);
+      ctx.textAlign = 'right';
+      ctx.fillText(`${PC_DATE} · ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`, px + pw - 44, py + 68);
+      ctx.textAlign = 'left';
+
+      // 画幅内大标题与寄语
+      ctx.fillStyle = isLight ? '#241d17' : '#fff8ea';
+      ctx.font = '700 56px Georgia, serif';
+      ctx.fillText(pc.title, px + 44, py + ph - 114);
+      ctx.font = '400 28px sans-serif';
+      ctx.fillStyle = isLight ? 'rgba(36,29,23,0.84)' : 'rgba(255,244,224,0.88)';
+      ctx.fillText(pc.quote.slice(0, 24), px + 44, py + ph - 62);
+      if (pc.quote.length > 24) ctx.fillText(pc.quote.slice(24), px + 44, py + ph - 26);
+
+      // 底部拍立得白边手写签名 + 邮戳
+      ctx.fillStyle = '#26201a';
+      ctx.font = '700 36px Georgia, serif';
+      ctx.fillText(`ChenQiyue 的书房 · 第 ${getVisitorNoGlobal()} 位访客`, 56, 1028);
+      ctx.fillStyle = isRare ? '#9a6914' : '#8c4a27';
+      ctx.font = '600 22px monospace';
+      ctx.fillText(`${isRare ? '★ LIMITED GOLD FOIL · ' : ''}POSTMARK · DONGGUAN 23.02°N · chenqiyue.ccwu.cc`, 56, 1084);
+      ctx.fillStyle = 'rgba(38,32,26,0.45)';
+      ctx.font = '500 18px monospace';
+      ctx.fillText(`COLLECTOR ARCHIVE · ${PC_DATE} ${PC_TIME}`, 56, 1134);
+
+      const a = document.createElement('a');
+      a.download = `ChenQiyue-Study-Postcard-${String(pc.id).padStart(2, '0')}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast(`已保存第 ${String(pc.id).padStart(2, '0')} 号高清纪念明信片`);
+    };
+
+    const svgImg = new Image();
+    svgImg.onload = () => {
+      try { ctx.drawImage(svgImg, px, py, pw, ph); } catch {}
+      finalize();
+    };
+    svgImg.onerror = finalize;
+    svgImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pc.art);
+  }
+
+  function buildPostcardHTML(pc, withDevBadge) {
+    const edStr = `ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`;
+    const stampLines = (pc.stamp || 'STUDY\n2026').replace('\n', '<br>');
+    return `
+      <div class="p-shot-inner">
+        <div class="p-face p-front">
+          <div class="p-img-win${pc.light ? ' is-light' : ''}" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--p-glow:${pc.glow || 'rgba(255,220,160,0.2)'};--dev:${withDevBadge ? 0 : 1}">
+            ${pc.art}
+            <div class="pw-frame" aria-hidden="true"></div>
+            <div class="pw-top"><span>${pc.tag}</span><span>${PC_DATE}</span></div>
+            <div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div>
+            ${withDevBadge ? '<div class="p-dev-badge">显影中 · 晃动加速</div>' : ''}
+          </div>
+          <div class="p-chin">
+            <div class="p-chin-l"><b>${pc.title}</b>${pc.rare ? '<span class="p-rare-tag">★典藏</span>' : ''}</div>
+            <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
+          </div>
+        </div>
+        <div class="p-face p-back">
+          <div class="pc-top">
+            <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? ' · ★ LIMITED' : ''}</span></div>
+            <div class="pc-stamp">${stampLines}</div>
+          </div>
+          <div class="pc-msg">「${pc.quote}」</div>
+          <div class="pc-meta">TO: 第 ${getVisitorNoGlobal()} 位来访的朋友<br>FROM: ChenQiyue 的书房</div>
+          <div class="pb-foot">
+            <button type="button" class="p-save-btn" data-save="1">保存 PNG ↓</button>
+            <button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 移动端/减弱动效兜底：与桌面端共享全部 18 款随机盲盒明信片 + 3D 翻面 + 高清 PNG 导出！
   if (REDUCED || TOUCH) {
     const pm = document.getElementById('polaroid-mount');
     if (pm) {
-      const nowD = new Date();
-      const dStr = `${nowD.getFullYear()}.${String(nowD.getMonth() + 1).padStart(2, '0')}.${String(nowD.getDate()).padStart(2, '0')}`;
-      const mCards = [
-        { idx: 1, title: '午后窗台光束', tag: 'STUDY · NO.01', c1: '#c68344', c2: '#5c3419', quote: '一扇门，开成一间屋子。推门进来，光正好落在橡木地板上。' },
-        { idx: 2, title: '深夜留灯书桌', tag: 'MIDNIGHT · NO.02', c1: '#2a221c', c2: '#120e0b', quote: '大部分看起来还不错的点子，都是凌晨两点半一拍脑袋开始敲的。' },
-        { idx: 3, title: '好奇心供电灯泡', tag: 'SPARK · NO.03', c1: '#3b2b1d', c2: '#19120c', quote: '看到新鲜想法，第一反应不是有没有用，而是这玩意儿能不能做出来。' },
-        { idx: 4, title: '架子上的第 42 本书', tag: 'SHELF · NO.04', c1: '#233830', c2: '#111c18', quote: '有些项目解决问题，有些项目制造问题。我主要负责把它们做出来。' },
-        { idx: 5, title: '复古信号站 060929', tag: 'SIGNAL · NO.05', c1: '#2d3142', c2: '#151822', quote: '一直在折腾，偶尔有结果。踩过的坑和凌晨胡言乱语，都留在博客里。' },
-        { idx: 6, title: '书房到访纪念凭证', tag: 'PASS · NO.06', c1: '#8c3c22', c2: '#3d190d', quote: '感谢你推门走进 ChenQiyue 的书房。这张明信片只印给此刻的你。' }
-      ];
-      pm.innerHTML = '<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">拍一张纪念明信片</button></div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>点击上方按钮印出你的书房明信片（支持翻面保存 PNG）</span></div></div></div>';
-      const mDesk = pm.querySelector('#m-desk');
+      let mPack = drawRandomPack([]);
       let mIdx = 0;
-      pm.querySelector('#m-shoot')?.addEventListener('click', () => {
-        if (mIdx >= mCards.length) { mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove()); mIdx = 0; }
-        const pc = mCards[mIdx++];
+      pm.innerHTML = `<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">随机拍一张明信片</button></div><div class="p-film-meta">PACK <b id="m-pack-cnt">00</b> / 0${PACK_SIZE} · 已收集 <b id="m-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款</div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>每盒随机装入 ${PACK_SIZE} 张（共 ${POSTCARD_POOL.length} 款含烫金典藏）</span></div></div></div>`;
+      const mDesk = pm.querySelector('#m-desk');
+      const mBtn = pm.querySelector('#m-shoot');
+      const mPackCnt = pm.querySelector('#m-pack-cnt');
+      const mSeenCnt = pm.querySelector('#m-seen-cnt');
+      mBtn?.addEventListener('click', () => {
+        if (mIdx >= mPack.length) {
+          mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove());
+          mDesk.classList.remove('has-shots');
+          mPack = drawRandomPack(mPack.map((x) => x.id));
+          mIdx = 0;
+          if (mPackCnt) mPackCnt.textContent = '00';
+          mBtn.textContent = '随机拍一张明信片';
+          showToast(`已装入一盒全新随机相纸（共 ${POSTCARD_POOL.length} 款）`);
+          return;
+        }
+        const pc = mPack[mIdx++];
+        const seenTotal = markSeenPostcard(pc.id);
+        if (mPackCnt) mPackCnt.textContent = String(mIdx).padStart(2, '0');
+        if (mSeenCnt) mSeenCnt.textContent = String(seenTotal).padStart(2, '0');
+        if (mIdx >= mPack.length) mBtn.textContent = '换一盒随机相纸';
         mDesk.classList.add('has-shots');
         SFX.shutterMotor(true);
         const c = document.createElement('div');
-        c.className = 'p-shot';
-        c.innerHTML = `<div class="p-shot-inner"><div class="p-face p-front"><div class="p-img-win" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--dev:1"><div class="pw-top"><span>${pc.tag}</span><span>${dStr}</span></div><div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div></div><div class="p-chin"><b>${pc.title}</b><button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button></div></div><div class="p-face p-back"><div class="pc-top"><div class="pc-postmark">POSTCARD · DONGGUAN<br>${dStr}</div><div class="pc-stamp">STUDY<br>2026</div></div><div class="pc-msg">「${pc.quote}」</div><div class="pc-meta">FROM: ChenQiyue 的书房</div><div class="pb-foot"><button type="button" class="p-save-btn" data-msave="1">保存 PNG ↓</button><button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button></div></div></div>`;
+        c.className = 'p-shot' + (pc.rare ? ' is-rare' : '');
+        c.innerHTML = buildPostcardHTML(pc, false);
         c.querySelectorAll('[data-flip]').forEach((fb) => fb.addEventListener('click', () => c.classList.toggle('flipped')));
-        c.querySelector('[data-msave]')?.addEventListener('click', () => {
-          const cv = document.createElement('canvas'); cv.width = 800; cv.height = 960;
-          const x = cv.getContext('2d'); x.fillStyle = '#faf6ee'; x.fillRect(0, 0, 800, 960);
-          const g = x.createLinearGradient(44, 44, 756, 740); g.addColorStop(0, pc.c1); g.addColorStop(1, pc.c2);
-          x.fillStyle = g; x.fillRect(44, 44, 712, 680);
-          x.fillStyle = '#fff8ea'; x.font = '700 46px Georgia, serif'; x.fillText(pc.title, 72, 600);
-          x.font = '400 24px sans-serif'; x.fillText(pc.quote.slice(0, 22), 72, 650);
-          x.fillStyle = '#26201a'; x.font = '700 30px Georgia, serif'; x.fillText(`ChenQiyue 的书房 · ${dStr}`, 48, 820);
-          const a = document.createElement('a'); a.download = `ChenQiyue-Postcard-0${pc.idx}.png`; a.href = cv.toDataURL('image/png'); a.click();
-          showToast('纪念明信片已保存');
-        });
+        c.querySelector('[data-save]')?.addEventListener('click', () => downloadPostcardPNG(pc));
         mDesk.appendChild(c);
+        if (pc.rare) showToast(`抽中稀有烫金典藏款：${pc.title}`);
       });
     }
   }
@@ -962,8 +1202,8 @@
       });
       const shootBtn = document.getElementById('p-shoot-btn');
       const burstBtn = document.getElementById('p-burst-btn');
-      if (shootBtn) shootBtn.textContent = isEn ? 'Shoot a Postcard' : '拍一张纪念明信片';
-      if (burstBtn) burstBtn.textContent = isEn ? 'Burst All' : '全部连拍';
+      if (shootBtn) shootBtn.textContent = isEn ? 'Shoot Random Postcard' : '随机拍一张明信片';
+      if (burstBtn) burstBtn.textContent = isEn ? 'Burst Pack' : '全部连拍';
       const inkStage = document.querySelector('.ink-quote-text');
       if (inkStage) {
         if (!ORIG.has('ink')) ORIG.set('ink', inkStage.innerHTML);
@@ -1259,95 +1499,9 @@
           vp.addEventListener('pointerup', endDrag); vp.addEventListener('pointercancel', endDrag);
         }
 
-        // 6B) 第 4 幕：独立 Blender 5.0 Cycles 复古拍立得 × 6 款书房纪念明信片（支持一键保存 PNG！）
+        // 6B) 第 4 幕：独立 Blender 5.0 Cycles 复古拍立得 × 18 款随机盲盒明信片（每盒随机 6 张 · 支持高清 PNG 导出）
         const polaroidMount = document.getElementById('polaroid-mount');
         if (polaroidMount && polaroidStage) {
-          const nowD = new Date();
-          const dateStr = `${nowD.getFullYear()}.${String(nowD.getMonth() + 1).padStart(2, '0')}.${String(nowD.getDate()).padStart(2, '0')}`;
-          const timeStr = `${String(nowD.getHours()).padStart(2, '0')}:${String(nowD.getMinutes()).padStart(2, '0')}`;
-          const getVisitorNo = () => (document.querySelector('#vc b, #vc strong')?.textContent || '').trim() || '340+';
-
-          const POSTCARDS = [
-            {
-              idx: 1, title: '午后窗台光束', tag: 'STUDY · NO.01', c1: '#c68344', c2: '#5c3419',
-              quote: '一扇门，开成一间屋子。推门进来，光正好落在橡木地板上。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><polygon points="62,18 138,18 188,180 12,180" fill="rgba(255,238,195,0.22)"/><path d="M68,125V58a32,32 0 0 1 64,0v67z" fill="none" stroke="rgba(255,244,215,0.65)" stroke-width="2"/><line x1="100" y1="26" x2="100" y2="125" stroke="rgba(255,244,215,0.35)" stroke-width="1.2"/><line x1="68" y1="78" x2="132" y2="78" stroke="rgba(255,244,215,0.35)" stroke-width="1.2"/></svg>`
-            },
-            {
-              idx: 2, title: '深夜留灯书桌', tag: 'MIDNIGHT · NO.02', c1: '#2a221c', c2: '#120e0b',
-              quote: '大部分看起来还不错的点子，都是凌晨两点半一拍脑袋开始敲的。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><polygon points="96,42 152,180 42,180" fill="rgba(240,182,92,0.18)"/><path d="M76,46 Q98,28 122,46 Z" fill="#e2a254"/><line x1="56" y1="128" x2="146" y2="128" stroke="rgba(242,220,180,0.4)" stroke-width="1.5"/><circle cx="152" cy="36" r="1.6" fill="#f7e2b5"/><circle cx="42" cy="52" r="1.2" fill="#f7e2b5" opacity="0.6"/></svg>`
-            },
-            {
-              idx: 3, title: '好奇心供电灯泡', tag: 'SPARK · NO.03', c1: '#3b2b1d', c2: '#19120c',
-              quote: '看到新鲜想法，第一反应不是有没有用，而是这玩意儿能不能做出来。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="72" r="46" fill="rgba(245,192,98,0.16)"/><circle cx="100" cy="72" r="28" fill="none" stroke="rgba(255,235,188,0.72)" stroke-width="1.8"/><rect x="88" y="102" width="24" height="14" rx="3" fill="rgba(226,162,84,0.65)"/><path d="M90,74 L97,62 L103,76 L110,64" fill="none" stroke="#fff3cf" stroke-width="1.6"/></svg>`
-            },
-            {
-              idx: 4, title: '架子上的第 42 本书', tag: 'SHELF · NO.04', c1: '#233830', c2: '#111c18',
-              quote: '有些项目解决问题，有些项目制造问题。我主要负责把它们做出来。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect x="42" y="48" width="22" height="82" rx="3" fill="rgba(200,90,58,0.75)"/><rect x="68" y="38" width="24" height="92" rx="3" fill="rgba(59,138,120,0.75)"/><g transform="rotate(11 112 126)"><rect x="98" y="44" width="24" height="86" rx="3" fill="rgba(242,186,88,0.9)"/></g><line x1="28" y1="132" x2="172" y2="132" stroke="rgba(242,226,196,0.5)" stroke-width="2.5"/></svg>`
-            },
-            {
-              idx: 5, title: '复古信号站 060929', tag: 'SIGNAL · NO.05', c1: '#2d3142', c2: '#151822',
-              quote: '一直在折腾，偶尔有结果。踩过的坑和凌晨胡言乱语，都留在博客里。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><rect x="52" y="36" width="96" height="74" rx="10" fill="none" stroke="rgba(235,226,208,0.65)" stroke-width="2"/><rect x="64" y="48" width="72" height="46" rx="4" fill="rgba(240,186,102,0.16)" stroke="rgba(240,186,102,0.5)" stroke-width="1.2"/><path d="M74,71 Q86,58 98,71 T126,71" fill="none" stroke="#f5cc8c" stroke-width="1.8"/></svg>`
-            },
-            {
-              idx: 6, title: '书房到访纪念凭证', tag: 'PASS · NO.06', c1: '#8c3c22', c2: '#3d190d',
-              quote: '感谢你推门走进 ChenQiyue 的书房。这张明信片只印给此刻的你。',
-              art: `<svg class="pw-art" viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice"><circle cx="100" cy="78" r="42" fill="none" stroke="rgba(255,235,198,0.55)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="100" cy="78" r="30" fill="none" stroke="rgba(255,235,198,0.8)" stroke-width="1.6"/><text x="100" y="82" text-anchor="middle" fill="#fff2d6" font-size="11" font-family="monospace" letter-spacing="2">DONGGUAN</text></svg>`
-            }
-          ];
-
-          function downloadPostcardPNG(pc) {
-            const c = document.createElement('canvas');
-            c.width = 800; c.height = 960;
-            const ctx = c.getContext('2d');
-            // 暖白拍立得相纸底
-            ctx.fillStyle = '#faf6ee';
-            ctx.fillRect(0, 0, 800, 960);
-            // 相片画幅
-            const g = ctx.createLinearGradient(44, 44, 756, 740);
-            g.addColorStop(0, pc.c1); g.addColorStop(1, pc.c2);
-            ctx.fillStyle = g;
-            ctx.fillRect(44, 44, 712, 680);
-            // 极简拱门建筑线框装饰
-            ctx.strokeStyle = 'rgba(255, 240, 210, 0.42)';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(400, 320, 130, Math.PI, 0);
-            ctx.lineTo(530, 560); ctx.lineTo(270, 560); ctx.closePath();
-            ctx.stroke();
-            // 顶部编号与时间
-            ctx.fillStyle = 'rgba(255, 244, 224, 0.85)';
-            ctx.font = '600 22px monospace';
-            ctx.fillText(pc.tag, 76, 98);
-            ctx.textAlign = 'right';
-            ctx.fillText(`${dateStr} ${timeStr}`, 724, 98);
-            ctx.textAlign = 'left';
-            // 画幅内大标题与寄语
-            ctx.fillStyle = '#fff8ea';
-            ctx.font = '700 48px Georgia, serif';
-            ctx.fillText(pc.title, 76, 610);
-            ctx.font = '400 24px sans-serif';
-            ctx.fillStyle = 'rgba(255, 244, 224, 0.88)';
-            ctx.fillText(pc.quote.slice(0, 22), 76, 658);
-            if (pc.quote.length > 22) ctx.fillText(pc.quote.slice(22), 76, 692);
-            // 底部拍立得白边手写签名 + 邮戳
-            ctx.fillStyle = '#26201a';
-            ctx.font = '700 32px Georgia, serif';
-            ctx.fillText(`ChenQiyue 的书房 · 第 ${getVisitorNo()} 位访客`, 48, 816);
-            ctx.fillStyle = '#8c4a27';
-            ctx.font = '600 20px monospace';
-            ctx.fillText(`POSTMARK · DONGGUAN 23.02°N · chenqiyue.ccwu.cc`, 48, 864);
-            const a = document.createElement('a');
-            a.download = `ChenQiyue-Study-Postcard-0${pc.idx}.png`;
-            a.href = c.toDataURL('image/png');
-            a.click();
-            showToast('纪念明信片已保存为高清 PNG');
-          }
-
           {
             const studio = document.createElement('div');
             studio.className = 'polaroid-studio';
@@ -1359,14 +1513,14 @@
                   <button type="button" class="polaroid-shutter-hit" id="polaroid-shutter-hit" data-ctx="SHUTTER 咔嚓" aria-label="按下拍立得红色快门"></button>
                 </div>
                 <div class="polaroid-controls">
-                  <button type="button" class="p-btn primary" id="p-shoot-btn">拍一张纪念明信片</button>
+                  <button type="button" class="p-btn primary" id="p-shoot-btn">随机拍一张明信片</button>
                   <button type="button" class="p-btn ghost" id="p-burst-btn">全部连拍</button>
                 </div>
-                <div class="p-film-meta">POSTCARD <b id="p-film-cnt">00</b> / 0${POSTCARDS.length} · 晃动加速显影 · 翻面可保存 PNG</div>
+                <div class="p-film-meta">PACK <b id="p-film-cnt">00</b> / 0${PACK_SIZE} · 已收集 <b id="p-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款 · 晃动显影 · 翻面存 PNG</div>
               </div>
               <div class="polaroid-desk" id="polaroid-desk">
                 <div class="polaroid-desk-empty">
-                  <span>按下左侧红色快门，印出你的专属书房明信片</span>
+                  <span>每盒随机装入 ${PACK_SIZE} 张书房明信片（共 ${POSTCARD_POOL.length} 款，含 2 款烫金典藏）</span>
                   <span>支持自由拖拽 · 晃动加速显影 · 翻面可下载高清纪念图</span>
                 </div>
               </div>
@@ -1377,13 +1531,13 @@
             const flashEl = studio.querySelector('#polaroid-flash');
             const desk = studio.querySelector('#polaroid-desk');
             const cntEl = studio.querySelector('#p-film-cnt');
+            const seenEl = studio.querySelector('#p-seen-cnt');
             const shootBtn = studio.querySelector('#p-shoot-btn');
             const burstBtn = studio.querySelector('#p-burst-btn');
             const hitBtn = studio.querySelector('#polaroid-shutter-hit');
 
             const FRAME_COUNT = 24;
             const frameSrcs = Array.from({ length: FRAME_COUNT }, (_, i) => `assets/polaroid/p_${String(i).padStart(2, '0')}.webp`);
-            // 懒预加载：滚动靠近拍立得板块前再批量预取 24 帧 WebP，不占首屏带宽
             let preloadedFrames = false;
             const preloadPolaroidFrames = () => {
               if (preloadedFrames) return;
@@ -1399,54 +1553,31 @@
               preloadPolaroidFrames();
             }
 
+            let currentPack = drawRandomPack([]);
             let shotIdx = 0, topZ = 10;
 
-            function ejectPhoto(pc) {
+            function ejectPhoto(pc, slotIdx) {
               desk.classList.add('has-shots');
               flashEl.classList.remove('pop'); void flashEl.offsetWidth; flashEl.classList.add('pop');
               SFX.shutterMotor(true);
 
+              const seenTotal = markSeenPostcard(pc.id);
+              if (seenEl) seenEl.textContent = String(seenTotal).padStart(2, '0');
+              if (pc.rare) showToast(`抽中稀有烫金典藏款：${pc.title}`);
+
               const card = document.createElement('div');
-              card.className = 'p-shot';
+              card.className = 'p-shot' + (pc.rare ? ' is-rare' : '');
               card.style.zIndex = String(++topZ);
               card.style.left = '-140px'; card.style.top = '175px';
               card.style.transform = 'scale(0.65) rotate(-14deg)';
-              card.innerHTML = `
-                <div class="p-shot-inner">
-                  <div class="p-face p-front">
-                    <div class="p-img-win" style="--p-c1:${pc.c1};--p-c2:${pc.c2};--dev:0">
-                      ${pc.art}
-                      <div class="pw-top"><span>${pc.tag}</span><span>${dateStr}</span></div>
-                      <div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div>
-                      <div class="p-dev-badge">显影中 · 晃动加速</div>
-                    </div>
-                    <div class="p-chin">
-                      <b>${pc.title}</b>
-                      <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
-                    </div>
-                  </div>
-                  <div class="p-face p-back">
-                    <div class="pc-top">
-                      <div class="pc-postmark">POSTCARD · DONGGUAN<br>${dateStr} ${timeStr}</div>
-                      <div class="pc-stamp">STUDY<br>2026</div>
-                    </div>
-                    <div class="pc-msg">「${pc.quote}」</div>
-                    <div class="pc-meta">TO: 第 ${getVisitorNo()} 位来访的朋友<br>FROM: ChenQiyue 的书房</div>
-                    <div class="pb-foot">
-                      <button type="button" class="p-save-btn" data-save="1">保存 PNG ↓</button>
-                      <button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button>
-                    </div>
-                  </div>
-                </div>
-              `;
+              card.innerHTML = buildPostcardHTML(pc, true);
               desk.appendChild(card);
 
-              const idx = pc.idx - 1;
-              const col = idx % 3, row = Math.floor(idx / 3);
-              const deskW = Math.max(440, desk.clientWidth - 224);
-              const targetX = Math.round((col / 2) * (deskW - 20) + 10 + (Math.random() - 0.5) * 24);
-              const targetY = Math.round(18 + row * 224 + (Math.random() - 0.5) * 18);
-              const rot = ((idx % 2 === 0 ? -1 : 1) * (1.5 + Math.random() * 4.2)).toFixed(1);
+              const col = slotIdx % 3, row = Math.floor(slotIdx / 3);
+              const deskW = Math.max(450, desk.clientWidth - 230);
+              const targetX = Math.round((col / 2) * (deskW - 20) + 10 + (Math.random() - 0.5) * 22);
+              const targetY = Math.round(14 + row * 234 + (Math.random() - 0.5) * 16);
+              const rot = ((slotIdx % 2 === 0 ? -1 : 1) * (1.2 + Math.random() * 3.8)).toFixed(1);
 
               requestAnimationFrame(() => {
                 card.style.left = Math.max(8, Math.min(deskW, targetX)) + 'px';
@@ -1503,25 +1634,37 @@
               card.addEventListener('pointerup', endDrag); card.addEventListener('pointercancel', endDrag);
             }
 
+            function reloadRandomPack() {
+              desk.querySelectorAll('.p-shot').forEach((s) => s.remove());
+              desk.classList.remove('has-shots');
+              currentPack = drawRandomPack(currentPack.map((x) => x.id));
+              shotIdx = 0;
+              cntEl.textContent = '00';
+              const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+              shootBtn.textContent = isEn ? 'Shoot Random Postcard' : '随机拍一张明信片';
+              SFX.click();
+              showToast(`已装入新一盒随机相纸（从 ${POSTCARD_POOL.length} 款中随机抽取 ${PACK_SIZE} 张）`);
+            }
+
             function shootNext(isUserClick) {
-              if (shotIdx < POSTCARDS.length) {
-                ejectPhoto(POSTCARDS[shotIdx]);
+              if (shotIdx < currentPack.length) {
+                ejectPhoto(currentPack[shotIdx], shotIdx);
                 shotIdx++;
                 cntEl.textContent = String(shotIdx).padStart(2, '0');
-                if (shotIdx >= POSTCARDS.length) shootBtn.textContent = '装一盒新明信片';
+                if (shotIdx >= currentPack.length) {
+                  const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+                  shootBtn.textContent = isEn ? 'Reload Random Pack' : '换一盒随机相纸';
+                }
               } else if (isUserClick) {
-                desk.querySelectorAll('.p-shot').forEach((s) => s.remove());
-                desk.classList.remove('has-shots');
-                shotIdx = 0; cntEl.textContent = '00';
-                shootBtn.textContent = '拍一张纪念明信片';
-                SFX.click();
+                reloadRandomPack();
               }
             }
 
             shootBtn.addEventListener('click', () => shootNext(true));
             hitBtn.addEventListener('click', () => shootNext(true));
             burstBtn.addEventListener('click', () => {
-              const iv = setInterval(() => { if (shotIdx >= POSTCARDS.length) { clearInterval(iv); return; } shootNext(false); }, 280);
+              if (shotIdx >= currentPack.length) reloadRandomPack();
+              const iv = setInterval(() => { if (shotIdx >= currentPack.length) { clearInterval(iv); return; } shootNext(false); }, 260);
             });
 
             ST.create({
@@ -1530,7 +1673,7 @@
               onUpdate: (self) => {
                 const fIdx = Math.min(FRAME_COUNT - 1, Math.floor(Math.min(1, self.progress * 2.2) * (FRAME_COUNT - 1)));
                 if (seqImg.dataset.f !== String(fIdx)) { seqImg.dataset.f = String(fIdx); seqImg.src = frameSrcs[fIdx]; }
-                const wantShots = Math.min(POSTCARDS.length, Math.floor(Math.max(0, (self.progress - 0.14) / 0.78) * POSTCARDS.length));
+                const wantShots = Math.min(currentPack.length, Math.floor(Math.max(0, (self.progress - 0.14) / 0.78) * currentPack.length));
                 while (shotIdx < wantShots) shootNext(false);
               }
             });

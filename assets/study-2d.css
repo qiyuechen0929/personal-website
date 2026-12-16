@@ -352,14 +352,15 @@ body.cine-ready #projCards.rail-mode .card.focus {
 
 .p-shot {
   position: absolute;
-  width: 214px;
-  height: 256px;
-  perspective: 1000px;
+  width: 220px;
+  height: 266px;
+  perspective: 1100px;
   cursor: grab;
   user-select: none;
   touch-action: none;
   transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1), top 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.p-shot:hover { z-index: 60; }
 .p-shot.dragging { cursor: grabbing; transition: none; }
 .p-shot-inner {
   position: relative;
@@ -375,26 +376,60 @@ body.cine-ready #projCards.rail-mode .card.focus {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  border-radius: 4px;
-  box-shadow: 0 14px 32px rgba(20, 15, 10, 0.18), 0 1px 3px rgba(20, 15, 10, 0.12);
+  border-radius: 5px;
+  box-shadow:
+    0 18px 38px rgba(20, 15, 10, 0.2),
+    0 3px 8px rgba(20, 15, 10, 0.1),
+    0 0 0 1px rgba(38, 32, 26, 0.08);
 }
 .p-front {
-  background: #faf6ee;
-  padding: 11px 11px 42px;
+  background: linear-gradient(165deg, #fcf9f2 0%, #f5efe3 100%);
+  padding: 10px 10px 44px;
   display: flex;
   flex-direction: column;
 }
+.p-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  pointer-events: none;
+  background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55), transparent 55%);
+}
+/* 典藏烫金限定款 */
+.p-shot.is-rare .p-front {
+  background: linear-gradient(155deg, #fcf5e3 0%, #efe1be 50%, #f8eed4 100%);
+  box-shadow:
+    0 20px 44px rgba(138, 96, 28, 0.28),
+    0 0 0 1px rgba(196, 150, 62, 0.55),
+    inset 0 0 0 1.5px rgba(255, 245, 214, 0.8);
+}
+.p-shot.is-rare .p-img-win::after {
+  background:
+    linear-gradient(125deg, transparent 22%, rgba(246, 214, 134, 0.28) 46%, rgba(255, 246, 208, 0.42) 50%, rgba(246, 214, 134, 0.2) 54%, transparent 78%),
+    linear-gradient(180deg, rgba(10, 8, 6, 0.08) 0%, rgba(10, 8, 6, 0) 42%, rgba(10, 8, 6, 0.64) 100%);
+  background-size: 240% 240%, 100% 100%;
+  background-position: 100% 100%, 0 0;
+  transition: background-position 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.p-shot.is-rare:hover .p-img-win::after {
+  background-position: 0% 0%, 0 0;
+}
+
 .p-img-win {
   position: relative;
   flex: 1;
   border-radius: 2px;
   overflow: hidden;
-  padding: 12px 12px 10px;
+  padding: 11px 12px 11px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  color: #f6efe2;
-  background: linear-gradient(155deg, var(--p-c1, #2a221b) 0%, var(--p-c2, #171310) 100%);
+  color: #f8f1e4;
+  background:
+    radial-gradient(circle at 82% 18%, var(--p-glow, rgba(255, 220, 160, 0.2)), transparent 58%),
+    linear-gradient(155deg, var(--p-c1, #2a221b) 0%, var(--p-c2, #171310) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 232, 0.14);
   /* 显影液物理滤镜：--dev 从 0（暗灰雾）到 1（清晰显影） */
   filter:
     brightness(calc(0.24 + var(--dev, 0) * 0.76))
@@ -403,40 +438,90 @@ body.cine-ready #projCards.rail-mode .card.focus {
     blur(calc((1 - var(--dev, 0)) * 3.2px));
   transition: filter 0.18s linear;
 }
+/* 浅色复古画册纸面版 */
+.p-img-win.is-light {
+  color: #241d17;
+  box-shadow: inset 0 0 0 1px rgba(36, 29, 23, 0.14);
+}
+/* 极细胶片颗粒与暗角压边 */
+.p-img-win::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(255, 250, 240, 0.26) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: overlay;
+}
+.p-img-win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 44%, transparent 52%, rgba(10, 8, 6, 0.34) 100%),
+    linear-gradient(180deg, rgba(10, 8, 6, 0.14) 0%, transparent 32%, transparent 56%, rgba(10, 8, 6, 0.56) 100%);
+}
+.p-img-win.is-light::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(92, 68, 42, 0.14) 100%),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.15) 0%, transparent 34%, transparent 60%, rgba(242, 231, 212, 0.82) 100%);
+}
+/* 内嵌细线画框 */
+.p-img-win .pw-frame {
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(255, 246, 228, 0.16);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+.p-img-win.is-light .pw-frame { border-color: rgba(42, 32, 22, 0.16); }
 .p-img-win .pw-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.92;
+  opacity: 0.96;
+  z-index: 0;
 }
 .p-img-win .pw-top {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 8.5px;
   letter-spacing: 0.08em;
-  opacity: 0.84;
+  opacity: 0.86;
+  text-transform: uppercase;
 }
+.p-img-win .pw-top span { white-space: nowrap; }
 .p-img-win .pw-bot {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   margin-top: auto;
+  padding-top: 8px;
 }
 .p-img-win h4 {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
-  line-height: 1.25;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  line-height: 1.24;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
 }
+.p-img-win.is-light h4 { text-shadow: none; }
 .p-img-win .pw-desc {
-  font-size: 10.5px;
-  line-height: 1.45;
-  opacity: 0.86;
+  font-size: 10px;
+  line-height: 1.48;
+  opacity: 0.88;
   margin-top: 4px;
 }
 .p-dev-badge {
@@ -446,79 +531,111 @@ body.cine-ready #projCards.rail-mode .card.focus {
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.08em;
-  color: rgba(255, 244, 224, 0.9);
-  background: rgba(16, 18, 17, 0.25);
+  color: rgba(255, 244, 224, 0.92);
+  background: rgba(16, 18, 17, 0.28);
   pointer-events: none;
   opacity: calc(1 - var(--dev, 0));
   transition: opacity 0.25s ease;
 }
 .p-chin {
   position: absolute; left: 11px; right: 11px; bottom: 9px;
-  display: flex; align-items: center; justify-content: space-between; color: #26201a;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #26201a;
+}
+.p-chin-l {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
 }
 .p-chin b {
-  font-family: var(--font-serif); font-size: 12.5px; font-weight: 600;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 132px;
+  font-family: var(--font-serif); font-size: 12px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 116px;
+}
+.p-rare-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #c9942d, #9a6914);
+  color: #fff8e6;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
 }
 .p-flip-btn {
-  font-family: var(--font-mono); font-size: 10px; color: #7c6f60;
-  padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(38, 32, 26, 0.16); cursor: pointer;
+  font-family: var(--font-mono); font-size: 9.5px; color: #7c6f60;
+  padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(38, 32, 26, 0.16);
+  background: rgba(255, 252, 246, 0.6); cursor: pointer; flex-shrink: 0;
 }
 .p-flip-btn:hover { color: #1b1815; border-color: #1b1815; }
 
-/* 相纸背面：复古明信片背面（邮票框 + 邮戳 + 寄语 + 下载 PNG） */
+/* 相纸背面：复古航空明信片背面（锯齿邮票 + 圆形邮戳 + 版号 + 下载 PNG） */
 .p-back {
-  background: #f6efe2;
+  background: linear-gradient(165deg, #f8f2e6 0%, #f1e7d5 100%);
   color: #26201a;
   transform: rotateY(180deg);
   padding: 13px 13px 11px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid rgba(38, 32, 26, 0.12);
+  border: 1px solid rgba(38, 32, 26, 0.14);
+}
+.p-shot.is-rare .p-back {
+  background: linear-gradient(160deg, #fbf4e2 0%, #efe0bd 100%);
+  border-color: rgba(180, 134, 48, 0.5);
 }
 .p-back .pc-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(38, 32, 26, 0.12);
+  border-bottom: 1px solid rgba(38, 32, 26, 0.14);
 }
 .p-back .pc-postmark {
   font-family: var(--font-mono);
-  font-size: 9px;
-  line-height: 1.45;
+  font-size: 8.5px;
+  line-height: 1.5;
   color: #8c4a27;
   letter-spacing: 0.05em;
 }
-.p-back .pc-stamp {
-  width: 34px;
-  height: 40px;
-  border: 1.5px dashed rgba(140, 74, 39, 0.55);
+.p-back .pc-edition {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 5px;
   border-radius: 2px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
+  background: rgba(38, 32, 26, 0.07);
+  color: #4f463d;
   font-size: 8px;
+}
+.p-back .pc-stamp {
+  width: 36px;
+  height: 44px;
+  border: 1.5px dashed rgba(140, 74, 39, 0.62);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
   color: #8c4a27;
   text-align: center;
   line-height: 1.15;
-  background: rgba(184, 98, 27, 0.06);
+  background: rgba(184, 98, 27, 0.08);
+  flex-shrink: 0;
 }
 .p-back .pc-msg {
   font-family: var(--font-serif);
-  font-size: 12px;
-  line-height: 1.65;
-  color: #362e26;
+  font-size: 11.5px;
+  line-height: 1.68;
+  color: #322a22;
   margin: 8px 0 6px;
 }
 .p-back .pc-meta {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   color: #7c7267;
-  border-top: 1px dashed rgba(38, 32, 26, 0.14);
+  border-top: 1px dashed rgba(38, 32, 26, 0.15);
   padding-top: 6px;
   line-height: 1.55;
 }
@@ -531,13 +648,14 @@ body.cine-ready #projCards.rail-mode .card.focus {
 }
 .p-save-btn {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   color: #faf6ee;
   background: #221d18;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 4px;
   cursor: pointer;
+  transition: background-color 0.18s ease;
 }
 .p-save-btn:hover { background: #b8621b; }
 
