@@ -426,6 +426,17 @@ body.cine-ready #projCards.rail-mode .card.focus {
 .p-shot.is-holo .p-rare-tag {
   background: linear-gradient(135deg, #7c5ce8, #d45ca8, #3aa8c8);
 }
+/* 黑曜银箔限定款 */
+.p-shot.is-silver .p-front {
+  background: linear-gradient(145deg, #f3f5f8 0%, #dce1e8 48%, #f7f9fc 100%);
+  box-shadow:
+    0 20px 44px rgba(32, 42, 58, 0.28),
+    0 0 0 1px rgba(140, 156, 178, 0.6),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+}
+.p-shot.is-silver .p-rare-tag {
+  background: linear-gradient(135deg, #4b5563, #9ca3af, #374151);
+}
 /* 赛博终端扫描线风格 */
 .p-img-win.st-cyber::before {
   opacity: 0.42;
@@ -434,29 +445,58 @@ body.cine-ready #projCards.rail-mode .card.focus {
   mix-blend-mode: normal;
 }
 .p-img-win.st-cyber h4,
-.p-img-win.st-pixel h4 {
+.p-img-win.st-pixel h4,
+.p-img-win.st-mac84 h4 {
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
 }
-/* 像素风关闭柔光圆角，保持硬核 8-bit 质感 */
+/* 像素风 & 1984 1-Bit Mac 桌面风 */
 .p-img-win.st-pixel::before {
   opacity: 0.16;
   background-image: linear-gradient(rgba(0,0,0,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.18) 1px, transparent 1px);
   background-size: 4px 4px;
   mix-blend-mode: multiply;
 }
-/* 纸品票据风 / 瑞士海报风：更干净的印刷纸面，不做重暗角 */
-.p-img-win.st-ticket::after,
-.p-img-win.st-swiss::after {
-  background: linear-gradient(180deg, transparent 0%, transparent 62%, rgba(244, 238, 226, 0.78) 100%);
+.p-img-win.st-mac84::before {
+  opacity: 0.18;
+  background-image: radial-gradient(#000 0.7px, transparent 0.7px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
 }
-.p-img-win.st-ukiyo::after {
+.p-img-win.st-mac84::after {
+  background: linear-gradient(180deg, transparent 0%, transparent 60%, rgba(235, 235, 235, 0.88) 100%);
+}
+/* 波普漫画 Ben-Day 网点风 */
+.p-img-win.st-pop::before {
+  opacity: 0.24;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.35) 1px, transparent 1px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+}
+.p-img-win.st-pop::after {
+  background: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(255, 238, 120, 0.82) 100%);
+}
+/* 纸品票据 / 瑞士海报 / 植物标本 / 水墨宣纸 / Risograph */
+.p-img-win.st-ticket::after,
+.p-img-win.st-swiss::after,
+.p-img-win.st-botanic::after,
+.p-img-win.st-riso::after {
+  background: linear-gradient(180deg, transparent 0%, transparent 62%, rgba(244, 238, 226, 0.82) 100%);
+}
+.p-img-win.st-ukiyo::after,
+.p-img-win.st-ink::after {
   background:
-    radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(84, 58, 32, 0.16) 100%),
-    linear-gradient(180deg, transparent 0%, transparent 58%, rgba(245, 235, 214, 0.86) 100%);
+    radial-gradient(ellipse at 50% 42%, transparent 56%, rgba(84, 58, 32, 0.14) 100%),
+    linear-gradient(180deg, transparent 0%, transparent 58%, rgba(245, 238, 224, 0.88) 100%);
 }
 .p-img-win.st-paint::after {
   background: linear-gradient(180deg, transparent 0%, transparent 52%, rgba(36, 22, 34, 0.42) 100%);
+}
+.p-img-win.st-glass::after,
+.p-img-win.st-deco::after,
+.p-img-win.st-topo::after,
+.p-img-win.st-tape::after {
+  background: linear-gradient(180deg, rgba(10, 8, 6, 0.1) 0%, transparent 32%, transparent 54%, rgba(10, 8, 6, 0.64) 100%);
 }
 
 .p-img-win {

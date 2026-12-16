@@ -916,6 +916,105 @@
       id: 30, title: '全息典藏 · 虹彩书房', tag: 'HOLO · NO.30', stamp: 'PRISM\nSSR', c1: '#23203a', c2: '#111626', glow: 'rgba(180,224,255,0.38)', rare: true, holo: true,
       quote: '万花筒般折射出所有可能——恭喜你抽中全库最稀有的虹彩典藏版。',
       art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hl30" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a0e9ff"/><stop offset="35%" stop-color="#d8b4fe"/><stop offset="70%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs><polygon points="100,26 154,78 100,130 46,78" fill="url(#hl30)" fill-opacity="0.22" stroke="url(#hl30)" stroke-width="1.8"/><polygon points="100,42 138,78 100,114 62,78" fill="none" stroke="url(#hl30)" stroke-width="1.2" opacity="0.85"/><line x1="100" y1="26" x2="100" y2="130" stroke="url(#hl30)" stroke-width="0.9" opacity="0.65"/><line x1="46" y1="78" x2="154" y2="78" stroke="url(#hl30)" stroke-width="0.9" opacity="0.65"/><circle cx="100" cy="78" r="7" fill="url(#hl30)"/></svg>`
+    },
+    /* --- 风格 G：中国传统水墨山水 / 宣纸朱印风 --- */
+    {
+      id: 31, title: '水墨远山 · 留白', tag: 'INK · 31', stamp: '水墨\n宣纸', c1: '#f5efe2', c2: '#e8dec9', glow: 'rgba(255,252,244,0.5)', light: true, style: 'ink',
+      quote: '代码和国画一样，最难写好的往往不是浓墨重彩，而是恰到好处的留白。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><defs><filter id="ink31"><feGaussianBlur stdDeviation="2.5"/></filter></defs><path d="M0,108 Q38,56 76,84 Q118,44 162,78 Q184,64 200,74 L200,140 L0,140 Z" fill="rgba(48,54,58,0.22)" filter="url(#ink31)"/><path d="M0,118 Q52,72 104,96 Q146,66 200,98 L200,150 L0,150 Z" fill="rgba(28,32,35,0.48)"/><path d="M0,126 Q64,104 128,118 Q166,108 200,116 L200,160 L0,160 Z" fill="rgba(20,22,24,0.72)"/><circle cx="152" cy="40" r="11" fill="rgba(210,196,172,0.55)"/><rect x="22" y="34" width="14" height="24" rx="1" fill="#b83227"/><text x="29" y="45" text-anchor="middle" fill="#f7f1e3" font-size="8" font-family="serif">书</text><text x="29" y="54" text-anchor="middle" fill="#f7f1e3" font-size="8" font-family="serif">房</text></svg>`
+    },
+    {
+      id: 32, title: '宣纸竹影 · 听风', tag: 'BAMBOO · 32', stamp: '清风\n竹影', c1: '#f4efe3', c2: '#e6decb', glow: 'rgba(255,252,244,0.5)', light: true, style: 'ink',
+      quote: '窗外风吹过几竿清竹，桌面上的架构也跟着静了下来。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="#2a302b" stroke-linecap="round"><line x1="68" y1="126" x2="78" y2="26" stroke-width="2.6" opacity="0.72"/><line x1="118" y1="126" x2="108" y2="34" stroke-width="1.8" opacity="0.42"/></g><g fill="#262d27" opacity="0.78"><path d="M76,54 Q98,42 114,48 Q94,58 76,54 Z"/><path d="M74,72 Q52,60 36,68 Q56,78 74,72 Z"/><path d="M78,42 Q94,26 108,28 Q94,42 78,42 Z"/><path d="M112,68 Q134,56 150,64 Q130,74 112,68 Z" opacity="0.5"/></g><circle cx="154" cy="42" r="8" fill="#b83227" opacity="0.88"/><text x="154" y="45" text-anchor="middle" fill="#f6efe0" font-size="8" font-family="serif">静</text></svg>`
+    },
+    /* --- 风格 H：彩绘玻璃 / 哥特玫瑰窗风 --- */
+    {
+      id: 33, title: '玫瑰花窗 · 光之教堂', tag: 'GLASS · 33', stamp: 'ROSE\nGLASS', c1: '#151926', c2: '#090b12', glow: 'rgba(240,180,90,0.28)', style: 'glass',
+      quote: '把每一束光切成宝石的颜色，代码也可以像教堂花窗一样对称迷人。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="#0b0c10" stroke-width="2.2"><circle cx="100" cy="76" r="46" fill="#1d3557"/><polygon points="100,30 116,60 146,76 116,92 100,122 84,92 54,76 84,60" fill="#e63946"/><polygon points="68,44 100,56 132,44 120,76 132,108 100,96 68,108 80,76" fill="#f4a261" opacity="0.9"/><circle cx="100" cy="76" r="18" fill="#2a9d8f"/><circle cx="100" cy="76" r="8" fill="#ffe599"/></g></svg>`
+    },
+    {
+      id: 34, title: '几何彩玻 · 棱镜窗', tag: 'MOSAIC · 34', stamp: 'PRISM\nDECO', c1: '#1b1d24', c2: '#0e1015', glow: 'rgba(130,200,240,0.2)', style: 'glass',
+      quote: '红黄蓝绿被黑铅框牢牢锁在画幅里，阳光一照就活了过来。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="#111216" stroke-width="2.5"><polygon points="18,28 100,28 64,74 18,74" fill="#2b59c3"/><polygon points="100,28 182,28 182,74 136,74" fill="#d64045"/><polygon points="100,28 136,74 100,118 64,74" fill="#f4b942"/><polygon points="18,74 64,74 100,118 18,118" fill="#2a9d8f"/><polygon points="136,74 182,74 182,118 100,118" fill="#5e548e"/></g></svg>`
+    },
+    /* --- 风格 I：波普艺术 / 复古美漫网点风 --- */
+    {
+      id: 35, title: '波普漫画 · SHIP IT!', tag: 'POP · 35', stamp: 'POW!\nCOMIC', c1: '#ffdf2b', c2: '#f5be0b', glow: 'rgba(255,255,200,0.4)', light: true, style: 'pop',
+      quote: '灵感炸裂的那一秒不要犹豫，先敲出来跑通再说——SHIP IT!',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><polygon points="100,18 116,46 150,30 136,62 174,66 142,88 164,116 126,108 112,132 94,106 60,124 72,92 32,84 64,66 44,36 82,48" fill="#ff3b5c" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,32 112,52 138,42 126,64 154,70 130,84 144,104 118,98 106,116 94,96 70,108 80,86 52,80 76,66 64,46 88,54" fill="#ffffff" stroke="#141414" stroke-width="2"/><text x="102" y="81" text-anchor="middle" fill="#141414" font-size="14" font-family="Impact, Arial Black, sans-serif" letter-spacing="1" transform="rotate(-7 102 78)">SHIP IT!</text></svg>`
+    },
+    {
+      id: 36, title: '安迪波普 · 四色镜头', tag: 'WARHOL · 36', stamp: 'POP\n4-CLR', c1: '#ffe866', c2: '#ffd43b', glow: 'rgba(255,255,220,0.3)', light: true, style: 'pop',
+      quote: '把同一台拍立得印成四种高饱和撞色，致敬工厂时代的波普精神。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="26" y="28" width="74" height="48" fill="#00d2ff" stroke="#141414" stroke-width="2"/><rect x="100" y="28" width="74" height="48" fill="#ff4d94" stroke="#141414" stroke-width="2"/><rect x="26" y="76" width="74" height="48" fill="#a8e61d" stroke="#141414" stroke-width="2"/><rect x="100" y="76" width="74" height="48" fill="#ff7b29" stroke="#141414" stroke-width="2"/><circle cx="63" cy="52" r="14" fill="#ff4d94" stroke="#141414" stroke-width="2"/><circle cx="137" cy="52" r="14" fill="#ffe866" stroke="#141414" stroke-width="2"/><circle cx="63" cy="100" r="14" fill="#141414" stroke="#ffffff" stroke-width="2"/><circle cx="137" cy="100" r="14" fill="#00d2ff" stroke="#141414" stroke-width="2"/></svg>`
+    },
+    /* --- 风格 J：等高线地形图 / 航海海图测绘风 --- */
+    {
+      id: 37, title: '等高线 · 灵感海拔', tag: 'TOPO · 37', stamp: '929M\nPEAK', c1: '#1e3226', c2: '#0f1b14', glow: 'rgba(154,212,168,0.2)', style: 'topo',
+      quote: '每一条闭合的等高线，都是从山脚慢慢爬到 1.0 版本的脚印。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="rgba(232,226,200,0.45)" stroke-width="1.1"><path d="M18,96 C26,44 82,22 138,34 C182,44 190,94 156,118 C118,144 12,138 18,96 Z"/><path d="M36,92 C42,54 88,36 128,46 C164,54 168,90 142,108 C112,128 32,124 36,92 Z"/><path d="M56,88 C62,64 94,52 120,58 C144,64 146,86 128,98 C108,112 52,108 56,88 Z"/><path d="M78,82 C82,70 100,66 112,70 C122,74 122,84 114,90 C102,96 76,92 78,82 Z"/></g><polygon points="100,74 105,83 95,83" fill="#f3cf8a"/><text x="108" y="83" fill="#f3cf8a" font-size="8" font-family="monospace">929M</text></svg>`
+    },
+    {
+      id: 38, title: '航海海图 · 经纬航线', tag: 'NAUTICAL · 38', stamp: 'N·E\nCHART', c1: '#efe4cf', c2: '#dfd0b4', glow: 'rgba(255,250,238,0.45)', light: true, style: 'ticket',
+      quote: '顺着经纬线去探索未知的技术海域，罗盘永远指向好奇心。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(34,64,92,0.2)" stroke-width="0.8"><line x1="100" y1="16" x2="100" y2="128"/><line x1="20" y1="74" x2="180" y2="74"/><line x1="42" y1="30" x2="158" y2="118"/><line x1="158" y1="30" x2="42" y2="118"/></g><circle cx="100" cy="74" r="34" fill="none" stroke="#22405c" stroke-width="1.2"/><polygon points="100,36 107,67 138,74 107,81 100,112 93,81 62,74 93,67" fill="rgba(34,64,92,0.18)" stroke="#22405c" stroke-width="1.2"/><path d="M24,106 Q72,88 118,54 T176,42" fill="none" stroke="#b83b27" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="176" cy="42" r="3" fill="#b83b27"/></svg>`
+    },
+    /* --- 风格 K：复古磁带 / 随身听标签风 --- */
+    {
+      id: 39, title: 'C-90 磁带 · SIDE A', tag: 'TAPE · 39', stamp: 'C-90\nSIDE A', c1: '#2b241f', c2: '#14110f', glow: 'rgba(244,148,68,0.28)', style: 'tape',
+      quote: '把 2026 年的深夜歌单录进这盘 C-90，A 面写代码，B 面发呆。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="22" y="34" width="156" height="86" rx="8" fill="#1e1a17" stroke="rgba(255,240,218,0.5)" stroke-width="1.5"/><rect x="30" y="42" width="140" height="22" rx="2" fill="#f5ead6"/><rect x="30" y="56" width="140" height="4" fill="#e86a2c"/><rect x="30" y="60" width="140" height="4" fill="#2c7a7b"/><text x="38" y="53" fill="#1e1a17" font-size="8.5" font-family="monospace" font-weight="700">STUDY MIX · 90 MIN</text><rect x="52" y="72" width="96" height="26" rx="4" fill="#0d0b0a" stroke="rgba(255,240,218,0.35)" stroke-width="1"/><circle cx="74" cy="85" r="9" fill="none" stroke="#f5ead6" stroke-width="2" stroke-dasharray="4 2"/><circle cx="126" cy="85" r="9" fill="none" stroke="#f5ead6" stroke-width="2" stroke-dasharray="4 2"/><line x1="83" y1="85" x2="117" y2="85" stroke="#e86a2c" stroke-width="1.5"/></svg>`
+    },
+    {
+      id: 40, title: '深夜电台 · VU 电平表', tag: 'FM · 40', stamp: '101.7\nMHZ', c1: '#1a1816', c2: '#0b0a09', glow: 'rgba(245,180,72,0.3)', style: 'tape',
+      quote: '指针在 -3dB 附近轻轻摆动，这是书房夜晚最舒服的背景音量。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><rect x="26" y="38" width="148" height="74" rx="6" fill="#2b2216" stroke="#d8a24a" stroke-width="1.5"/><path d="M46,96 A58,58 0 0 1 154,96" fill="none" stroke="#f5d284" stroke-width="1.4"/><path d="M124,60 A58,58 0 0 1 154,96" fill="none" stroke="#e04f3e" stroke-width="3"/><line x1="100" y1="104" x2="128" y2="58" stroke="#ff5e4d" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="104" r="4" fill="#d8a24a"/><text x="100" y="88" text-anchor="middle" fill="#f5d284" font-size="11" font-family="monospace" font-weight="700">VU</text></svg>`
+    },
+    /* --- 风格 L：植物标本 / 博物学铜版画风 --- */
+    {
+      id: 41, title: '银杏标本 · 书签压花', tag: 'HERBARIUM · 41', stamp: 'NO.41\nFLORA', c1: '#f5efe1', c2: '#e9dec6', glow: 'rgba(255,250,238,0.5)', light: true, style: 'botanic',
+      quote: '把一片秋天夹进算法书里，来年翻开时还留着淡淡的阳光味。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><path d="M100,116 Q100,92 100,82" fill="none" stroke="#7d6428" stroke-width="2"/><path d="M100,84 C72,78 52,58 64,42 C76,34 94,42 100,56 C106,42 124,34 136,42 C148,58 128,78 100,84 Z" fill="rgba(224,174,56,0.72)" stroke="#8a6820" stroke-width="1.2"/><line x1="100" y1="82" x2="82" y2="48" stroke="rgba(138,104,32,0.45)" stroke-width="0.9"/><line x1="100" y1="82" x2="118" y2="48" stroke="rgba(138,104,32,0.45)" stroke-width="0.9"/><rect x="78" y="92" width="44" height="11" fill="rgba(255,250,234,0.75)" stroke="rgba(120,100,70,0.28)" transform="rotate(-8 100 98)"/><text x="100" y="122" text-anchor="middle" fill="#6e5a3e" font-size="7.5" font-family="Georgia, serif" font-style="italic">Ginkgo biloba · Study Herbarium</text></svg>`
+    },
+    {
+      id: 42, title: '蕨类图鉴 · 博物志', tag: 'FLORA · 42', stamp: 'PLATE\nXLII', c1: '#f2f0e6', c2: '#e2dfd0', glow: 'rgba(255,255,248,0.45)', light: true, style: 'botanic',
+      quote: '自然界本身就是最优雅的分形递归算法，一片蕨叶里藏着整片森林。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><path d="M100,124 Q96,76 104,28" fill="none" stroke="#2d5a43" stroke-width="1.8"/><g fill="rgba(45,90,67,0.78)"><ellipse cx="86" cy="102" rx="16" ry="4.5" transform="rotate(-18 86 102)"/><ellipse cx="114" cy="100" rx="16" ry="4.5" transform="rotate(18 114 100)"/><ellipse cx="84" cy="84" rx="19" ry="4.5" transform="rotate(-16 84 84)"/><ellipse cx="116" cy="82" rx="19" ry="4.5" transform="rotate(16 116 82)"/><ellipse cx="86" cy="66" rx="16" ry="4" transform="rotate(-16 86 66)"/><ellipse cx="114" cy="64" rx="16" ry="4" transform="rotate(16 114 64)"/><ellipse cx="90" cy="49" rx="12" ry="3.5" transform="rotate(-16 90 49)"/><ellipse cx="112" cy="47" rx="12" ry="3.5" transform="rotate(16 112 47)"/><ellipse cx="102" cy="34" rx="7" ry="3"/></g></svg>`
+    },
+    /* --- 风格 M：1984 麦金塔 / 1-Bit 像素桌面风 --- */
+    {
+      id: 43, title: '1984 桌面 · HELLO', tag: 'MAC84 · 43', stamp: '1-BIT\n1984', c1: '#e4e4e4', c2: '#d2d2d2', glow: 'rgba(255,255,255,0.4)', light: true, style: 'mac84',
+      quote: '只需要黑与白两个色值，就能造出一台让人爱不释手的个人电脑。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect x="26" y="32" width="148" height="86" fill="#ffffff" stroke="#111111" stroke-width="2"/><rect x="28" y="34" width="144" height="14" fill="#ffffff"/><line x1="28" y1="37" x2="172" y2="37" stroke="#111111" stroke-width="1"/><line x1="28" y1="41" x2="172" y2="41" stroke="#111111" stroke-width="1"/><line x1="28" y1="45" x2="172" y2="45" stroke="#111111" stroke-width="1"/><rect x="34" y="36" width="10" height="10" fill="#ffffff" stroke="#111111" stroke-width="1.5"/><rect x="66" y="35" width="68" height="12" fill="#ffffff"/><text x="100" y="44" text-anchor="middle" fill="#111111" font-size="8.5" font-family="monospace" font-weight="700">Study OS</text><line x1="26" y1="49" x2="174" y2="49" stroke="#111111" stroke-width="1.5"/><text x="100" y="78" text-anchor="middle" fill="#111111" font-size="11" font-family="monospace" font-weight="700">Hello, Visitor!</text><rect x="74" y="90" width="52" height="18" rx="3" fill="#ffffff" stroke="#111111" stroke-width="2"/><text x="100" y="102" text-anchor="middle" fill="#111111" font-size="8.5" font-family="monospace" font-weight="700">OK</text></svg>`
+    },
+    {
+      id: 44, title: '软盘存档 · 1.44MB', tag: 'FLOPPY · 44', stamp: '3.5"\nDISK', c1: '#e6e8ec', c2: '#cfd4dc', glow: 'rgba(255,255,255,0.4)', light: true, style: 'mac84',
+      quote: '以前 1.44MB 就能装下整个世界，如今我们依然怀念那种轻巧克制。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><polygon points="56,30 134,30 144,40 144,116 56,116" fill="#22262e" stroke="#111111" stroke-width="2"/><rect x="74" y="30" width="46" height="32" fill="#d8dde4" stroke="#111111" stroke-width="1.5"/><rect x="104" y="35" width="10" height="20" fill="#22262e"/><rect x="68" y="70" width="64" height="40" fill="#faf6ec" stroke="#111111" stroke-width="1.2"/><line x1="74" y1="84" x2="126" y2="84" stroke="#c84b31" stroke-width="1.5"/><line x1="74" y1="96" x2="126" y2="96" stroke="#999999" stroke-width="1"/><text x="100" y="81" text-anchor="middle" fill="#181818" font-size="7.5" font-family="monospace" font-weight="700">STUDY_2026</text></svg>`
+    },
+    /* --- 风格 N：装饰艺术 / 盖茨比黑金几何风 --- */
+    {
+      id: 45, title: '装饰艺术 · 黄金年代', tag: 'DECO · 45', stamp: '1920s\nDECO', c1: '#171412', c2: '#090807', glow: 'rgba(232,188,96,0.28)', style: 'deco',
+      quote: '对称的几何金线与放射状日光，把黑夜雕琢出歌剧院般的仪式感。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="#d9b15f" fill="none"><path d="M24,118 A76,76 0 0 1 176,118" stroke-width="1.4"/><path d="M44,118 A56,56 0 0 1 156,118" stroke-width="1.1"/><path d="M66,118 A34,34 0 0 1 134,118" stroke-width="1.1"/><line x1="100" y1="118" x2="100" y2="28" stroke-width="1.3"/><line x1="100" y1="118" x2="46" y2="44" stroke-width="1"/><line x1="100" y1="118" x2="154" y2="44" stroke-width="1"/><line x1="100" y1="118" x2="26" y2="78" stroke-width="1"/><line x1="100" y1="118" x2="174" y2="78" stroke-width="1"/><polygon points="100,48 112,72 100,96 88,72" fill="rgba(217,177,95,0.2)" stroke-width="1.3"/></g></svg>`
+    },
+    {
+      id: 46, title: '爵士夜曲 · 1929 剧院', tag: 'JAZZ · 46', stamp: 'NOCT\n1929', c1: '#141c2c', c2: '#080c14', glow: 'rgba(226,184,104,0.25)', style: 'deco',
+      quote: '深夜的萨克斯与低音贝斯响起，适合给一个老项目重写最优雅的接口。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><g stroke="#e0bc70" fill="none"><rect x="34" y="28" width="132" height="92" stroke-width="1"/><rect x="44" y="38" width="112" height="82" stroke-width="1.2"/><path d="M68,120 V68 A32,32 0 0 1 132,68 V120" stroke-width="1.6"/><path d="M112,56 A14,14 0 1 1 94,74 A10,10 0 1 0 112,56 Z" fill="#e0bc70" stroke="none"/><line x1="100" y1="38" x2="100" y2="48" stroke-width="1.2"/></g></svg>`
+    },
+    /* --- 风格 O：Risograph 双色孔版印刷 & 黑曜银箔终极典藏 --- */
+    {
+      id: 47, title: '孔版印刷 · RISO 双色', tag: 'RISO · 47', stamp: '2-INK\nRISO', c1: '#f6f1e6', c2: '#ece4d4', glow: 'rgba(255,250,242,0.45)', light: true, style: 'riso',
+      quote: '荧光珊瑚红与钴蓝微微错位叠印，不完美的手工套色恰是最迷人的温度。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><circle cx="84" cy="72" r="36" fill="#ff5252" opacity="0.78" style="mix-blend-mode:multiply"/><circle cx="118" cy="78" r="36" fill="#1e56d9" opacity="0.78" style="mix-blend-mode:multiply"/><rect x="52" y="96" width="96" height="14" fill="#ffb703" opacity="0.72" style="mix-blend-mode:multiply"/><text x="100" y="106" text-anchor="middle" fill="#1e1b18" font-size="8" font-family="monospace" letter-spacing="2" font-weight="700">OVERPRINT · 047</text></svg>`
+    },
+    {
+      id: 48, title: '黑曜银箔 · 书房秘钥', tag: 'SILVER · NO.48', stamp: 'AG999\nSSR', c1: '#181c22', c2: '#090b0e', glow: 'rgba(216,228,244,0.34)', rare: true, silver: true,
+      quote: '液态冷银与黑曜石的交锋——送给把这间书房翻了个底朝天的极客访客。',
+      art: `<svg xmlns="http://www.w3.org/2000/svg" class="pw-art" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ag48" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#9aa5b4"/><stop offset="100%" stop-color="#eef2f7"/></linearGradient></defs><circle cx="100" cy="56" r="18" fill="none" stroke="url(#ag48)" stroke-width="2"/><circle cx="100" cy="56" r="8" fill="none" stroke="url(#ag48)" stroke-width="1.2"/><line x1="100" y1="74" x2="100" y2="122" stroke="url(#ag48)" stroke-width="2.2"/><line x1="100" y1="98" x2="116" y2="98" stroke="url(#ag48)" stroke-width="2"/><line x1="100" y1="110" x2="112" y2="110" stroke="url(#ag48)" stroke-width="2"/><circle cx="100" cy="76" r="46" fill="none" stroke="url(#ag48)" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.65"/></svg>`
     }
   ];
 
@@ -940,13 +1039,25 @@
     }
     return a;
   }
-  // 智能盲盒抽卡：每盒随机 6 张，优先抽访客未收集的款式，集齐后全库自由洗牌
+  // 智能盲盒抽卡：每盒随机 6 张，优先抽未收集款式，并尽量混搭不同画风
   function drawRandomPack(excludeIds = []) {
     const seen = getSeenPostcards();
     const unseen = shuffleArr(POSTCARD_POOL.filter((p) => !seen.has(p.id)));
     const rest = shuffleArr(POSTCARD_POOL.filter((p) => seen.has(p.id) && !excludeIds.includes(p.id)));
     const fallback = shuffleArr(POSTCARD_POOL.filter((p) => excludeIds.includes(p.id)));
-    return [...unseen, ...rest, ...fallback].slice(0, PACK_SIZE);
+    const candidates = [...unseen, ...rest, ...fallback];
+    const picked = [];
+    const usedStyles = new Set();
+    for (const c of candidates) {
+      if (picked.length >= PACK_SIZE) break;
+      const st = c.style || 'study';
+      if (!usedStyles.has(st)) { picked.push(c); usedStyles.add(st); }
+    }
+    for (const c of candidates) {
+      if (picked.length >= PACK_SIZE) break;
+      if (!picked.includes(c)) picked.push(c);
+    }
+    return shuffleArr(picked);
   }
 
   function downloadPostcardPNG(pc) {
@@ -1031,7 +1142,8 @@
     const edStr = `ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`;
     const stampLines = (pc.stamp || 'STUDY\n2026').replace('\n', '<br>');
     const stCls = pc.style ? ` st-${pc.style}` : '';
-    const rareLabel = pc.holo ? '★全息' : '★典藏';
+    const rareLabel = pc.holo ? '★全息' : (pc.silver ? '★银箔' : '★典藏');
+    const rareBack = pc.holo ? ' · ★ HOLO SSR' : (pc.silver ? ' · ★ SILVER SSR' : ' · ★ LIMITED');
     return `
       <div class="p-shot-inner">
         <div class="p-face p-front">
@@ -1049,7 +1161,7 @@
         </div>
         <div class="p-face p-back">
           <div class="pc-top">
-            <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? (pc.holo ? ' · ★ HOLO SSR' : ' · ★ LIMITED') : ''}</span></div>
+            <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? rareBack : ''}</span></div>
             <div class="pc-stamp">${stampLines}</div>
           </div>
           <div class="pc-msg">「${pc.quote}」</div>
@@ -1093,7 +1205,7 @@
         mDesk.classList.add('has-shots');
         SFX.shutterMotor(true);
         const c = document.createElement('div');
-        c.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '');
+        c.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '') + (pc.silver ? ' is-silver' : '');
         c.innerHTML = buildPostcardHTML(pc, false);
         c.querySelectorAll('[data-flip]').forEach((fb) => fb.addEventListener('click', () => c.classList.toggle('flipped')));
         c.querySelector('[data-save]')?.addEventListener('click', () => downloadPostcardPNG(pc));
@@ -1588,7 +1700,7 @@
               </div>
               <div class="polaroid-desk" id="polaroid-desk">
                 <div class="polaroid-desk-empty">
-                  <span>每盒随机装入 ${PACK_SIZE} 张书房明信片（共 ${POSTCARD_POOL.length} 款 · 7 大风格含烫金与全息典藏）</span>
+                  <span>每盒随机混搭 ${PACK_SIZE} 张书房明信片（共 ${POSTCARD_POOL.length} 款 · 16 大艺术风格含烫金/全息/银箔典藏）</span>
                   <span>支持自由拖拽 · 晃动加速显影 · 翻面可下载高清纪念图</span>
                 </div>
               </div>
@@ -1634,7 +1746,7 @@
               if (pc.rare) showToast(`抽中稀有烫金典藏款：${pc.title}`);
 
               const card = document.createElement('div');
-              card.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '');
+              card.className = 'p-shot' + (pc.rare ? ' is-rare' : '') + (pc.holo ? ' is-holo' : '') + (pc.silver ? ' is-silver' : '');
               card.style.zIndex = String(++topZ);
               card.style.left = '-140px'; card.style.top = '175px';
               card.style.transform = 'scale(0.65) rotate(-14deg)';
