@@ -5,7 +5,7 @@
 **一间会呼吸的屋子 —— 你可以在浏览器里推门进去。**
 
 [![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.ccwu.cc/)
-[![版本](https://img.shields.io/badge/release-v3.1.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.1.0)
+[![版本](https://img.shields.io/badge/release-v3.2.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)
 [![30s 短片](https://img.shields.io/badge/film-30s%20%C2%B7%20120%20BPM-b8621b?style=flat-square)](#三十秒先看个片子)
@@ -16,6 +16,29 @@
 没有框架、没有构建步骤、没有一张图片素材，主体是**一个 HTML 文件**。
 
 > 🌐 **在线体验：<https://chenqiyue.ccwu.cc/>** —— 手机也能进，拖动环顾，点发光的物件。
+
+---
+
+## V3.2.0 拍立得盲盒明信片大扩充（48 款 · 16 大艺术风格）
+
+在 [v3.1.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.1.0) 的基础上，将 **04 桌上的拍立得** 升级为一套可收集的 **48 款 × 16 大艺术风格盲盒相纸系统**（含 4 款稀有典藏：2 款烫金、1 款全息虹彩、1 款黑曜银箔）：
+
+- **随机 6 张一盒 · 智能混搭抽卡**：每次装弹随机抽取 6 张不重复明信片，优先抽未收集款式并自动混搭不同画风；桌面与移动端共享完整 48 款图鉴与实时收集进度（`已收集 XX / 48 款`）。
+- **画册级材质与真实专属 PNG 导出**：升级胶片颗粒、暗角压边、内嵌细线框、浅色复古纸面、烫金/全息/银箔悬停金属扫光与背面主题邮票；导出升级为 `1000×1220` 高清 PNG，真实渲染每张明信片的专属插画。
+
+### 🃏 全部 48 款拍立得明信片图鉴
+
+**① 建筑画册 / 复古胶片系列（NO.01 – NO.18，含 2 款浅色纸面 + 2 款烫金典藏）**
+
+![拍立得明信片图鉴 NO.01-18](docs/screenshots/26-postcards-01-18.jpg)
+
+**② 跨界视觉风格第一批（NO.19 – NO.30：瑞士网格 / 包豪斯 / 浮世绘 / 昭和 / 8-Bit 掌机 / 像素落日 / 登机牌 / 借书卡 / 赛博终端 / 故障艺术 / 水彩晚霞 / 全息虹彩 SSR）**
+
+![拍立得明信片图鉴 NO.19-30](docs/screenshots/27-postcards-19-30.jpg)
+
+**③ 艺术流派大扩充第二批（NO.31 – NO.48：水墨山水 / 宣纸竹影 / 玫瑰花窗 / 几何彩玻 / 波普漫画 / 沃霍尔四色 / 等高线 / 航海海图 / C-90 磁带 / VU 电平表 / 银杏压花 / 蕨类图鉴 / 1984 麦金塔 / 1.44MB 软盘 / 装饰艺术 / 爵士剧院 / RISO 孔版印刷 / 黑曜银箔 SSR）**
+
+![拍立得明信片图鉴 NO.31-48](docs/screenshots/28-postcards-31-48.jpg)
 
 ---
 
