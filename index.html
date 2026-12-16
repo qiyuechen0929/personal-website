@@ -5267,7 +5267,7 @@ window.__room={openPanel,toggleDay,toggleLamp,toggleMusic,interact,applyDayNight
     if (loaded) return;
     loaded = true;
     v.src = pickSrc();
-    v.preload = "auto";
+    v.preload = "metadata";
     v.load();
   }
   // 离屏幕还有一屏的时候再开始预取，不占别人流量

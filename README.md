@@ -8,22 +8,22 @@
 [![版本](https://img.shields.io/badge/release-v3.2.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)
-[![30s 短片](https://img.shields.io/badge/film-30s%20%C2%B7%20120%20BPM-b8621b?style=flat-square)](#三十秒先看个片子)
+[![90s 短片](https://img.shields.io/badge/film-90s%20%C2%B7%20128%20BPM-b8621b?style=flat-square)](docs/media/README.md)
 [![License](https://img.shields.io/badge/license-MIT-6e6e78?style=flat-square)](LICENSE)
 
-一个纯手搓的个人网站。**门厅是 2D 的**，推门进去是一间 **Three.js 手写的 3D 书房**，屋里每件东西都能点；首页还藏着一支 **30 秒的代码生成短片**。
+一个纯手搓的个人网站。**门厅是 2D 的**，推门进去是一间 **Three.js 手写的 3D 书房**，屋里每件东西都能点；首页与 3D 书房电视里还藏着一支 **90 秒的个人宣传短片**。
 
 没有框架、没有构建步骤、没有一张图片素材，主体是**一个 HTML 文件**。
 
 > 🌐 **在线体验：<https://chenqiyue.ccwu.cc/>** —— 手机也能进，拖动环顾，点发光的物件。
 >
-> 📦 **版本更新记录**：各版本详细更新内容已整理在 [GitHub Releases](https://github.com/qiyuechen0929/personal-website/releases)（最新：[v3.2.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)）。
+> 📦 **版本更新记录 & 各版本宣传片**：各版本更新说明见 [GitHub Releases](https://github.com/qiyuechen0929/personal-website/releases)（最新：[v3.2.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)），V1.0.0 / V2.0.0 / V3.2.0 全部三支宣传片已按版本归档在 [`docs/media/README.md`](docs/media/README.md)。
 
 ---
 
 ## 目录
 
-- [宣传片与短片](#宣传片与短片v200--v100-完整保留)
+- [各版本宣传片归档（V3.2.0 / V2.0.0 / V1.0.0）](docs/media/README.md)
 - [桌上的拍立得 · 48 款盲盒明信片](#桌上的拍立得--48-款盲盒明信片)
 - [这是什么](#这是什么)
 - [截图](#截图)
@@ -38,45 +38,6 @@
 - [作品区的自动同步](#作品区的自动同步)
 - [已知限制（说实话）](#已知限制说实话)
 - [许可证](#许可证)
-
----
-
-## 宣传片与短片（V2.0.0 & V1.0.0 完整保留）
-
-### 🎬 V2.0.0 终极高燃宣传大片（36s · 1080p 60fps · 128 BPM）
-
-![V2.0.0 宣传大片动图预览](docs/screenshots/21-v2-promo-preview.gif)
-
-为 V2.0.0 量身打造的 **36 秒 1080p 60fps 电影级宣传片**：融合 **GLSL 丝绸流体光场 Shader**、**macOS 真实光标点击穿屏**、**14 秒真实 Three.js 3D 书房一镜到底实景运镜（实时正午→黄昏→深夜暖灯）**、**广角 3D 弧形作品穹顶**、**3D 钛金手机横竖翻转**、**RGB 光学色散脉冲** 与 **180° 快门运动模糊**，配以纯 DSP 合成的 128 BPM 高燃纯音乐。
-
-👉 [**下载 / 观看 1080p 60fps 有声原片（`docs/media/v2.0.0-promo-60fps.mp4`）**](docs/media/v2.0.0-promo-60fps.mp4) · 🖼️ [**4×3 高清分镜总览**](docs/screenshots/21-v2-promo-storyboard.jpg) · 💻 源码见 [`reel/v4-ultimate/`](reel/v4-ultimate/)
-
-> 制作模型：由 **gemini4 neno** 制作
-
----
-
-### 🎞️ V1.0.0 原版短片《一扇门，开成一间屋子》（30s · 完整保留）
-
-![V1.0.0 短片预览：一扇门，开成一间屋子](docs/screenshots/07-reel-preview.gif)
-
-**V1.0.0 初代经典短片** —— 30 秒 / 120 BPM / 十个场景 / 60 fps（已完整保留在 [`vendor/reel/reel-1080.mp4`](vendor/reel/reel-1080.mp4)，早期 V1.0.0 演示视频保留在 [`docs/media/demo.mp4`](docs/media/demo.mp4)）。
-
-> 制作模型：由 **deepseek V4.1flash（1017）** 制作
-
-没有一个剪辑软件参与：画面是一个 HTML 文件里**逐帧算出来**的，音轨是 **Web Audio 合成**的。
-一个字体、三种颜色、每拍一个动作，每一场都由上一场变形而来；首帧和末帧是同一条线，所以它能一直循环。
-
-👉 [**在网站里看（有声音）**](https://chenqiyue.ccwu.cc/#reel) · 👉 [**在 3D 房间的电视里看**](https://chenqiyue.ccwu.cc/)（推门进去，点电视）
-
-<details>
-<summary>短片是怎么做的（点开）</summary>
-
-- 画面：`reel/reel30.html`，单文件 1920×1080。所有样式由 `window.seek(t)` 这个**纯函数**算出来 —— 没有 CSS 动画、没有计时器、没有跨帧状态，所以任意一帧都能独立重现。
-- 渲染：Playwright 驱动页面，逐帧截 **1800 张 PNG**（60 fps × 30 s），每帧再取 3 个子帧做快门运动模糊；ffmpeg 编码。
-- 声音：`reel/audio30.mjs` 用 `OfflineAudioContext` 合成 —— 4/4 底鼓、侧链压缩、16 分音符 hats、A 小调贝斯线、三音动机在四个节点重现，直接写出 WAV。
-- 源码都在 [`reel/`](reel/)，重渲命令见 [`reel/README.md`](reel/README.md)。
-
-</details>
 
 ---
 
@@ -101,7 +62,7 @@
 | 🚪 **门厅** | 暖宣纸质感的 2D 落地页：我是谁、在折腾什么、做过什么。右边那扇拱门就是入口。 |
 | 🏠 **推门进去** | 切到 3D 书房，拖动环顾、缩放、用底部导演栏一键切机位或开启自动漫游。 |
 | 📺 **屋里每件东西都有故事** | 挂钟、鱼缸、吉他、电视、地球仪、纸飞机、窗台气象、桌上便利贴与抽屉手稿…… |
-| 🎬 **一支短片** | 首页第一屏之下，以及 3D 房间那台电视里，都在放这 30 秒。 |
+| 🎬 **一支短片** | 首页第一屏之下，以及 3D 房间那台电视里，都在放这支 90 秒短片（[各版本视频归档](docs/media/README.md)）。 |
 | 🌧 **藏了彩蛋** | 连点台灯三次进入「凌晨三点」雨夜模式；键盘输入 `上上下下左右左右 BA` 可玩「抓 Bug」小游戏。 |
 | 📊 **真实的访客计数器** | 首页与 3D 房间里的数字是真的人在访问时才增长，不是假数据。 |
 
@@ -177,7 +138,7 @@
 | 🕰 **挂钟** | 指针按**北京时间**实时走动（时区无关实现） |
 | 🐟 **鱼缸** | 视角推近看鱼，还能撒一把鱼食 |
 | 🎸 **吉他** | 能拨响 —— WebAudio 实时合成，没有音频文件 |
-| 📺 **电视** | 点开就放那支 30 秒短片；关掉时画面**定格在屏幕上**，再点从断点继续 |
+| 📺 **电视** | 点开就放那支 90 秒短片；关掉时画面**定格在屏幕上**，再点从断点继续 |
 | 🌍 **地球仪** | 随机去一个城市，显示**距离 + 当地时间 + 时差** |
 | ✈️ **纸飞机** | 桌上纸堆点一下，飞出一架 |
 | 📝 **桌上那叠便利贴** | **便签墙**：撕一张，写一句话贴上去，全站访客都看得见；桌上那张会显示最新的留言 |
