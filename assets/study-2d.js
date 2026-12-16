@@ -142,10 +142,15 @@
 
   const siteTools = document.getElementById('site-tools');
   if (siteTools) {
+    const langBtn = document.createElement('button');
+    langBtn.className = 'tbtn glass'; langBtn.id = 'st-lang'; langBtn.title = '切换中英文（ZH / EN）';
+    langBtn.textContent = 'EN';
+    siteTools.insertBefore(langBtn, siteTools.firstChild);
+
     const cmdBtn = document.createElement('button');
     cmdBtn.className = 'tbtn glass'; cmdBtn.id = 'st-cmd'; cmdBtn.title = '快捷指令面板（Ctrl + K）';
     cmdBtn.innerHTML = '<span>⌘K</span>'; cmdBtn.addEventListener('click', () => openCmdPalette());
-    siteTools.insertBefore(cmdBtn, siteTools.firstChild);
+    siteTools.insertBefore(cmdBtn, langBtn.nextSibling);
 
     const sfxBtn = document.createElement('button');
     sfxBtn.className = 'tbtn glass' + (SFX.on ? ' on' : ''); sfxBtn.id = 'st-sfx';
@@ -656,6 +661,7 @@
   const COMMANDS = [
     { name: '推门进入 3D 书房', hint: 'enter', kw: '3d room enter 书房 推门', run: () => document.getElementById('open-space')?.click() },
     { name: '拉动灯绳（切换昼夜光波）', hint: 'lights', kw: 'theme dark light 灯 昼夜 主题', run: () => toggleThemeWithWave() },
+    { name: '切换中 / 英文界面（ZH / EN）', hint: 'lang', kw: 'lang english chinese 英文 中文 双语', run: () => document.getElementById('st-lang')?.click() },
     { name: '前往 · 3D 弧形作品长廊', hint: '#work', kw: 'projects work 作品 项目', run: () => scrollToSec('#work') },
     { name: '前往 · 复古拍立得相片桌', hint: '#polaroid-sec', kw: 'polaroid camera 拍立得 相机 照片', run: () => scrollToSec('#polaroid-sec') },
     { name: '前往 · 架子上的书', hint: '#life', kw: 'books life 书架 阅读', run: () => scrollToSec('#life') },
@@ -758,6 +764,183 @@
       });
     }
   }
+
+  /* -------------------- 14.6 项目案例抽屉（Case Study Drawer） -------------------- */
+  const CASE_STUDIES = {
+    '似你 · Sini': {
+      why: '想把聊天的语气、记忆和声音留在端侧设备里，不依赖云端黑盒，也能还原熟悉人的说话节奏。',
+      points: ['Flutter 跨端原生体验，聊天记录本地解析与人格风格建模', '端侧语音克隆管线，离线即可合成贴近本人的声线', '注重隐私与响应延迟，对话数据完全归用户本地掌控'],
+      stack: ['Flutter', 'Dart', 'On-Device AI', 'Voice Cloning']
+    },
+    'vision-bridge': {
+      why: '很多纯文本大模型逻辑极强却“看不见图”——与其换模型，不如给它们装一双随叫随到的眼睛。',
+      points: ['监听剪贴板与快捷截图，一键交给视觉模型转译结构化文本', '无缝回传给 Codex / Claude / 终端 AI，零人工粘贴摩擦', '轻量 PowerShell 架构，开箱即用、低资源常驻'],
+      stack: ['PowerShell', 'Vision LLM', 'Clipboard Automation']
+    },
+    'MagnetRush': {
+      why: '不依赖任何游戏引擎，挑战用纯 HTML5 Canvas 做出带手感和爽感的高帧率动作小游戏。',
+      points: ['纯 Canvas 60fps 粒子特效、磁力吸附物理与速度感镜头震动', '内置技能冷却系统、车库改装升级与实时语音助手播报', '零外部素材包，单页即开即玩'],
+      stack: ['HTML5 Canvas', 'JavaScript', 'Web Audio', 'Game Loop']
+    },
+    '古建场景生成': {
+      why: '尝试让 AI 直接驱动 Blender Python API，把中国传统古建筑的榫卯与对称美学实时程序化建出来。',
+      points: ['覆盖北京天坛与佛山祖庙双场景，自动生成斗拱、琉璃瓦与基座', '内置昼夜光照切换与电影级巡游运镜脚本', '全流程代码驱动，可复现、可扩展更多古建地标'],
+      stack: ['Python', 'Blender API', 'Cycles PBR', 'Procedural 3D']
+    },
+    'WinCleanPro': {
+      why: '受够了臃肿带广告的商业清理软件，决定自己写一个干净透明、界面顺眼的 Windows 清理工具。',
+      points: ['精准扫描系统缓存、临时文件与残留日志，安全可审计', '自绘清爽现代桌面界面，零后台常驻流氓进程', '一键扫描清理，轻量单脚本交付'],
+      stack: ['PowerShell', 'Windows UI', 'System Utilities']
+    },
+    '这间书房': {
+      why: '个人主页不该只是冷冰冰的简历模板——我想做一间真正可以推门走进去、随手翻物件的屋子。',
+      points: ['2D 门厅融合 Lenis+GSAP 压叠转场、Blender 5.0 Cycles 光追拍立得与 3D 精装访客簿', '推门进入 Three.js 零素材纯代码 3D 书房，含 6 机位导演栏与昼夜体积光', '自带实时访客计数与便签墙 API，支持 GitHub Actions 自动同步作品'],
+      stack: ['Three.js', 'Blender 5.0', 'GSAP + Lenis', 'Node.js'],
+      liveAction: { label: '直接推门进去 →', run: () => document.getElementById('open-space')?.click() }
+    },
+    'personal-website': {
+      why: '把「这间书房」的完整源码、宣传短片渲染管线与自动同步工具全部开源沉淀下来。',
+      points: ['单文件核心架构 + 模块化 2D 动效与 Blender 光追资产', '包含 30s / 36s 代码生成宣传短片与 DSP 合成配乐源码', '内置 GitHub Actions 作品自动同步与每日站点健康脉搏'],
+      stack: ['HTML/CSS/JS', 'WebGL', 'Playwright', 'GitHub Actions']
+    },
+    'retro-desktop-blog': {
+      why: '把个人博客做成一台可以点开窗口、听磁带、翻目录的复古操作系统桌面。',
+      points: ['基于 Hexo 从零手写复古桌面主题，多窗口交互与极简排版', '内置展示册自动同步脚本，星数与语言自动跟随 GitHub 更新', '记录 AI、工程折腾与凌晨随笔的长期归档'],
+      stack: ['Hexo', 'JavaScript', 'CSS Retro OS', 'GitHub Actions'],
+      liveUrl: { label: '打开博客 060929.xyz ↗', url: 'https://060929.xyz' }
+    }
+  };
+
+  const caseBg = document.createElement('div');
+  caseBg.id = 'case-backdrop';
+  const caseDr = document.createElement('aside');
+  caseDr.id = 'case-drawer';
+  caseDr.setAttribute('aria-hidden', 'true');
+  caseDr.innerHTML = `
+    <div class="cd-top"><span id="cd-num">CASE STUDY · 01</span><button type="button" class="cd-close" id="cd-close" aria-label="关闭">×</button></div>
+    <div class="cd-body" id="cd-body"></div>
+    <div class="cd-foot" id="cd-foot"></div>
+  `;
+  document.body.append(caseBg, caseDr);
+
+  function closeCaseDrawer() {
+    caseBg.classList.remove('open');
+    caseDr.classList.remove('open');
+    caseDr.setAttribute('aria-hidden', 'true');
+  }
+  function openCaseDrawer(card) {
+    const num = (card.querySelector('.num')?.textContent || '01').trim();
+    const tag = (card.querySelector('.tag')?.textContent || 'Code').trim();
+    const name = (card.querySelector('h3')?.textContent || '').trim();
+    const desc = (card.querySelector('p')?.textContent || '').trim();
+    const link = card.getAttribute('href') || 'https://github.com/qiyuechen0929';
+    const info = CASE_STUDIES[name] || {
+      why: '在日常折腾与开发中遇到的真实痛点，干脆动手写成一个顺手的开源工具。',
+      points: [desc || '代码结构清晰、开箱即用，持续在 GitHub 迭代维护。', '由仓库自动同步脚本实时拉取自 GitHub 最新状态。'],
+      stack: [tag, 'Open Source', 'GitHub']
+    };
+    const isEn = document.documentElement.getAttribute('data-lang') === 'en';
+    caseDr.querySelector('#cd-num').textContent = `CASE STUDY · ${num}`;
+    caseDr.querySelector('#cd-body').innerHTML = `
+      <span class="cd-tag">${tag}</span>
+      <h3 class="cd-title">${name}</h3>
+      <p class="cd-lead">${desc}</p>
+      <div class="cd-sec"><h4>${isEn ? 'MOTIVATION' : '为什么做它'}</h4><p>${info.why}</p></div>
+      <div class="cd-sec"><h4>${isEn ? 'ENGINEERING HIGHLIGHTS' : '工程实现亮点'}</h4><ul class="cd-list">${info.points.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="cd-sec"><h4>${isEn ? 'TECH STACK' : '技术关键词'}</h4><div class="cd-chips">${info.stack.map((x) => `<span class="cd-chip">${x}</span>`).join('')}</div></div>
+    `;
+    const foot = caseDr.querySelector('#cd-foot');
+    foot.innerHTML = `<a class="cd-primary" href="${link}" target="_blank" rel="noopener">${isEn ? 'View on GitHub ↗' : '打开 GitHub 源码 ↗'}</a>`;
+    if (info.liveAction) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cd-secondary'; b.textContent = info.liveAction.label;
+      b.addEventListener('click', () => { closeCaseDrawer(); info.liveAction.run(); });
+      foot.appendChild(b);
+    } else if (info.liveUrl) {
+      const a = document.createElement('a');
+      a.className = 'cd-secondary'; a.href = info.liveUrl.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = info.liveUrl.label;
+      foot.appendChild(a);
+    }
+    caseBg.classList.add('open');
+    caseDr.classList.add('open');
+    caseDr.setAttribute('aria-hidden', 'false');
+    SFX.paperSlap();
+  }
+
+  caseBg.addEventListener('click', closeCaseDrawer);
+  caseDr.querySelector('#cd-close').addEventListener('click', closeCaseDrawer);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && caseDr.classList.contains('open')) closeCaseDrawer(); });
+
+  // 拦截 #projCards 卡片点击，优先打开精致项目案例抽屉（按住 Ctrl/Cmd 仍可直接新标签开 GitHub）
+  siteEl.addEventListener('click', (e) => {
+    const card = e.target && e.target.closest && e.target.closest('#projCards .card');
+    if (!card || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openCaseDrawer(card);
+  });
+
+  /* -------------------- 14.7 顶栏克制 中 / EN 双语切换 -------------------- */
+  (function initBilingual() {
+    const btn = document.getElementById('st-lang');
+    if (!btn) return;
+    const EN_MAP = [
+      ['#site-top .sb b', "ChenQiyue's Study"],
+      ['#hero .eyebrow', '<i></i>Software Engineering Student · An Interactive Study You Can Walk Into', true],
+      ['#hero h1', 'Put everything I love,<br>inside this room', true],
+      ['#open-space', 'Enter the Study <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>', true],
+      ['#to-work', 'Explore Projects'],
+      ['#reel .sec-head h2', 'One Door, One Living Room'],
+      ['#about .sec-head h2', 'About the Host'],
+      ['#work .sec-head h2', 'On the Desk'],
+      ['#polaroid-sec .sec-head h2', 'Polaroid on the Desk'],
+      ['#life .sec-head h2', 'On the Shelf'],
+      ['#notes-sec .sec-head h2', 'Desk Guestbook'],
+      ['#contact .sec-head h2', 'Knock on the Window'],
+      ['#portal-cta h2', 'The Door Is Unlocked'],
+      ['#portal-cta p', 'The lamp is already on — the computer, frames, and books are all yours to explore.'],
+      ['#open-space-2', 'Step Inside <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7"/></svg>', true],
+      ['#thinking .sec-head h2', 'My Blog'],
+      ['#cork-btn', 'Tear & Stick'],
+      ['#gb-prev', '← Prev'],
+      ['#gb-next', 'Next →']
+    ];
+    const ORIG = new Map();
+    function applyLang(lang) {
+      const isEn = lang === 'en';
+      document.documentElement.setAttribute('data-lang', lang);
+      try { localStorage.setItem('site_lang', lang); } catch {}
+      btn.textContent = isEn ? '中' : 'EN';
+      EN_MAP.forEach(([sel, enVal, isHtml]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        if (!ORIG.has(sel)) ORIG.set(sel, isHtml ? el.innerHTML : el.textContent);
+        if (isHtml) el.innerHTML = isEn ? enVal : ORIG.get(sel);
+        else el.textContent = isEn ? enVal : ORIG.get(sel);
+      });
+      const shootBtn = document.getElementById('p-shoot-btn');
+      const burstBtn = document.getElementById('p-burst-btn');
+      if (shootBtn) shootBtn.textContent = isEn ? 'Shoot a Postcard' : '拍一张纪念明信片';
+      if (burstBtn) burstBtn.textContent = isEn ? 'Burst All' : '全部连拍';
+      const inkStage = document.querySelector('.ink-quote-text');
+      if (inkStage) {
+        if (!ORIG.has('ink')) ORIG.set('ink', inkStage.innerHTML);
+        if (isEn) {
+          inkStage.innerHTML = `<span class="ik lit">Some projects solve problems, some create them.</span><br><span class="ik em lit">I mostly just build them.</span>`;
+        } else {
+          inkStage.innerHTML = ORIG.get('ink');
+          inkStage.querySelectorAll('.ik').forEach((c) => c.classList.add('lit'));
+        }
+      }
+    }
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
+      applyLang(next);
+      SFX.click();
+      showToast(next === 'en' ? 'Switched to English' : '已切换回中文');
+    });
+    if (localStorage.getItem('site_lang') === 'en') applyLang('en');
+  })();
 
   /* -------------------- 15. 本地化 Lenis + GSAP：6 大连续变形压叠转场 -------------------- */
   function loadScript(src) {

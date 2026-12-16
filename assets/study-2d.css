@@ -658,7 +658,172 @@ body.cine-ready #projCards.polaroid-hidden { display: none !important; }
   width: auto !important; padding: 0 12px !important; font-family: var(--font-mono);
   font-size: 11px; letter-spacing: 0.06em; gap: 5px; display: inline-flex !important; align-items: center;
 }
+#st-lang {
+  width: auto !important; padding: 0 11px !important; font-family: var(--font-mono);
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+}
 #st-sfx.on { color: var(--accent) !important; border-color: var(--accent); }
+
+/* ---------- 18. 建筑画册风项目案例抽屉（Case Study Drawer） ---------- */
+#case-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(14, 12, 10, 0.44);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#case-backdrop.open { opacity: 1; pointer-events: auto; }
+#case-drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(490px, calc(100vw - 32px));
+  z-index: 1060;
+  background: var(--mat-solid);
+  color: var(--ink);
+  border: 1px solid var(--ctl-line);
+  border-radius: 20px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(calc(100% + 28px));
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#case-drawer.open { transform: translateX(0); }
+.cd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.cd-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--ctl-line);
+  background: var(--ctl);
+  color: var(--ink-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.18s ease;
+}
+.cd-close:hover { border-color: var(--accent); color: var(--ink); }
+.cd-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 24px 24px 20px;
+}
+.cd-body::-webkit-scrollbar { display: none; }
+.cd-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  margin-bottom: 12px;
+}
+.cd-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+.cd-lead {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+.cd-sec {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.cd-sec h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.cd-sec p {
+  font-size: 13.5px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+.cd-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cd-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.cd-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.cd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.cd-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ctl-line);
+  background: var(--ctl);
+  color: var(--ink-soft);
+}
+.cd-foot {
+  padding: 16px 22px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--ctl);
+}
+.cd-foot a, .cd-foot button {
+  flex: 1;
+  text-align: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.cd-foot .cd-primary { background: var(--ink); color: var(--page-bg); }
+.cd-foot .cd-secondary { border: 1px solid var(--ctl-line); color: var(--ink); background: transparent; }
+.cd-foot a:hover, .cd-foot button:hover { transform: translateY(-1px); opacity: 0.92; }
 
 #ide-status {
   position: fixed; left: 0; right: 0; bottom: 0; height: 26px; z-index: 85;
