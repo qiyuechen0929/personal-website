@@ -7,8 +7,8 @@ const JSON_FILE = path.join(OUT_DIR, 'daily-pulse.json');
 const MD_FILE = path.join(OUT_DIR, 'PULSE.md');
 
 const TARGETS = [
-  { name: '个人网站 · 书房', url: 'https://chenqiyue.ccwu.cc/' },
-  { name: '便签墙 API',     url: 'https://chenqiyue.ccwu.cc/api/notes?limit=1' },
+  { name: '个人网站 · 书房', url: 'https://chenqiyue.cn/' },
+  { name: '便签墙 API',     url: 'https://chenqiyue.cn/api/notes?limit=1' },
   { name: '复古桌面博客',   url: 'https://060929.xyz/' }
 ];
 

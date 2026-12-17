@@ -4,7 +4,7 @@
 
 **一间会呼吸的屋子 —— 你可以在浏览器里推门进去。**
 
-[![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.ccwu.cc/)
+[![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.cn/)
 [![版本](https://img.shields.io/badge/release-v3.2.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)
@@ -15,7 +15,7 @@
 
 没有框架、没有构建步骤、没有一张图片素材，主体是**一个 HTML 文件**。
 
-> 🌐 **在线体验：<https://chenqiyue.ccwu.cc/>** —— 手机也能进，拖动环顾，点发光的物件。
+> 🌐 **在线体验：<https://chenqiyue.cn/>** —— 手机也能进，拖动环顾，点发光的物件。
 >
 > 📦 **版本更新记录 & 各版本宣传片**：各版本更新说明见 [GitHub Releases](https://github.com/qiyuechen0929/personal-website/releases)（最新：[v3.2.0](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)），V1.0.0 / V2.0.0 / V3.2.0 全部三支宣传片已按版本归档在 [`docs/media/README.md`](docs/media/README.md)。
 

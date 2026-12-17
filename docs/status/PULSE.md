@@ -4,8 +4,8 @@
 
 | 站点 / 接口 | 状态 | 耗时 |
 |---|---|---|
-| [个人网站 · 书房](https://chenqiyue.ccwu.cc/) | ✅ 200 | 1864 ms |
-| [便签墙 API](https://chenqiyue.ccwu.cc/api/notes?limit=1) | ✅ 200 | 1093 ms |
+| [个人网站 · 书房](https://chenqiyue.cn/) | ✅ 200 | 1864 ms |
+| [便签墙 API](https://chenqiyue.cn/api/notes?limit=1) | ✅ 200 | 1093 ms |
 | [复古桌面博客](https://060929.xyz/) | ✅ 200 | 1891 ms |
 
 ## 最近记录（保留 90 天）

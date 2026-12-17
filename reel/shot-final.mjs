@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 const b = await chromium.launch({ args: ["--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
 
 async function seed() {
-  const r = await fetch("https://chenqiyue.ccwu.cc/api/notes", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:"这间屋子比简历好看多了",name:"凌晨的路人"})});
+  const r = await fetch("https://chenqiyue.cn/api/notes", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:"这间屋子比简历好看多了",name:"凌晨的路人"})});
   return r.json();
 }
 await seed();
@@ -11,7 +11,7 @@ await seed();
 
 const ctx = await b.newContext({ viewport: { width: 1280, height: 820 } });
 const p = await ctx.newPage();
-await p.goto("https://chenqiyue.ccwu.cc/", { waitUntil: "load", timeout: 45000 });
+await p.goto("https://chenqiyue.cn/", { waitUntil: "load", timeout: 45000 });
 await p.waitForTimeout(1200);
 await p.evaluate(() => document.getElementById("enter")?.click());
 await p.waitForTimeout(1200);
@@ -32,7 +32,7 @@ await p.screenshot({ path: "final-drawer.png" });
 
 const m = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 const q = await m.newPage();
-await q.goto("https://chenqiyue.ccwu.cc/", { waitUntil: "load", timeout: 45000 });
+await q.goto("https://chenqiyue.cn/", { waitUntil: "load", timeout: 45000 });
 await q.waitForTimeout(1400);
 await q.evaluate(() => document.getElementById("enter")?.click());
 await q.waitForTimeout(1400);

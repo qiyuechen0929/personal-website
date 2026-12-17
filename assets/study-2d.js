@@ -1117,7 +1117,7 @@
       ctx.fillText(`ChenQiyue 的书房 · 第 ${getVisitorNoGlobal()} 位访客`, 56, 1028);
       ctx.fillStyle = isRare ? '#9a6914' : '#8c4a27';
       ctx.font = '600 22px monospace';
-      ctx.fillText(`${isRare ? '★ LIMITED GOLD FOIL · ' : ''}POSTMARK · DONGGUAN 23.02°N · chenqiyue.ccwu.cc`, 56, 1084);
+      ctx.fillText(`${isRare ? '★ LIMITED GOLD FOIL · ' : ''}POSTMARK · DONGGUAN 23.02°N · chenqiyue.cn`, 56, 1084);
       ctx.fillStyle = 'rgba(38,32,26,0.45)';
       ctx.font = '500 18px monospace';
       ctx.fillText(`COLLECTOR ARCHIVE · ${PC_DATE} ${PC_TIME}`, 56, 1134);
@@ -1423,7 +1423,7 @@
             <div class="rm-sub">软件工程本科在读 · AI 应用 / Web 交互 / 开源工具开发者</div>
           </div>
           <div class="rm-contact">
-            chenqiyue.ccwu.cc<br>
+            chenqiyue.cn<br>
             github.com/qiyuechen0929<br>
             qiyuechen114@gmail.com · 广东东莞
           </div>
