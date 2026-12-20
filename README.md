@@ -4,7 +4,7 @@
 
 **一间会呼吸的屋子 —— 你可以在浏览器里推门进去。**
 
-[![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.ccwu.cc-b8621b?style=flat-square)](https://chenqiyue.cn/)
+[![在线体验](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-chenqiyue.cn-b8621b?style=flat-square)](https://chenqiyue.cn/)
 [![版本](https://img.shields.io/badge/release-v3.2.0-b8621b?style=flat-square)](https://github.com/qiyuechen0929/personal-website/releases/tag/v3.2.0)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-2ea44f?style=flat-square)](#工程上的讲究)
 [![单文件](https://img.shields.io/badge/build-single%20html-2ea44f?style=flat-square)](#工程上的讲究)

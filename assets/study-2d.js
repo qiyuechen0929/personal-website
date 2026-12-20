@@ -1018,7 +1018,146 @@
     }
   ];
 
+
+  const POSTCARD_EN = {
+    1: { title: 'Afternoon Window Beam', quote: 'A single door opens into a whole room. Step inside, and sunlight falls right across the oak floor.' },
+    2: { title: '2:30 AM Desk Lamp', quote: 'Most half-decent ideas start at 2:30 AM with a sudden spark and a keyboard.' },
+    3: { title: 'Curiosity-Powered Bulb', quote: 'When a wild idea strikes, my first question is never "is it useful?" — it is "can I build it?"' },
+    4: { title: 'Book #42 on the Shelf', quote: 'Some projects solve problems; some create them. My job is mostly building them into reality.' },
+    5: { title: 'Retro Signal 060929', quote: 'Always tinkering, occasionally shipping. Late-night ramblings and lessons learned all live on the blog.' },
+    6: { title: 'Study Visitor Pass', quote: 'Thanks for pushing open the door to ChenQiyue’s study. This postcard is printed only for you, right now.' },
+    7: { title: 'Rainy Window White Noise', quote: 'Soft rain in the headphones, green tests in the terminal — the quietest hour for writing code.' },
+    8: { title: 'Pour-Over & Compile', quote: 'Just as the coffee blooms with aroma, the bottom-left status bar flips to 0 errors.' },
+    9: { title: 'Blueprint · Architecture', quote: 'Every complex system begins as three crooked lines sketched on the back of a napkin.' },
+    10: { title: 'Mechanical Keycaps · Night', quote: 'Every crisp tactile click is a countdown turning an image in my head into something real.' },
+    11: { title: 'Vinyl Record · Study BGM', quote: 'Drop the needle on a slow-spinning record and let a 120 BPM groove underscore the room.' },
+    12: { title: 'Paper Plane · Open Source', quote: 'Fold code into a paper plane and launch it onto GitHub — it might just land on a stranger’s desk.' },
+    13: { title: 'Ancient Eaves · Blender', quote: 'Computing centuries-old timber brackets inch by inch in Python and Blender — heritage meets code.' },
+    14: { title: 'Vision Bridge · Eyes for AI', quote: 'Giving text-only models a pair of eyes so they can read pixels and light in a single second.' },
+    15: { title: '35MM Film · Warm Grain', quote: 'Some moments do not need razor-sharp focus — a touch of warm light leak and grain feels more alive.' },
+    16: { title: 'Star Chart · 23.02°N', quote: 'Starting from one desk lamp in Dongguan, connecting every curious coordinate into my own star map.' },
+    17: { title: 'Gold Foil · Door Unlocked', quote: 'The light inside is always left on for you. Push the door open — desk, frames, and code are all yours to browse.' },
+    18: { title: 'Gold Foil · Perpetual Spark', quote: 'Stay curious and keep tinkering. The best things are always born in the very next build.' },
+    19: { title: 'Swiss Grid · 0929', quote: 'Disciplined grids, deliberate whitespace, and a bold block of Klein red — order itself is beauty.' },
+    20: { title: 'Bauhaus · Code Geometry', quote: 'Form follows function — whether in a landmark building or a clean, well-crafted function.' },
+    21: { title: 'Ukiyo-e · Midnight Wave', quote: 'Surfing the crests of information and carving the storm into a quiet woodblock print.' },
+    22: { title: 'Showa Cafe · Sunset Tram', quote: 'An elevated tram glides past at dusk, just like a unhurried summer frame from an old anime.' },
+    23: { title: '8-BIT · Pocket Study', quote: 'If life were an 8-bit handheld console, this study would be my favorite save point.' },
+    24: { title: 'Pixel Sunset · 80s Neon', quote: 'The setting sun slices into neon stripes, the synth kicks in, and the world runs at 60fps.' },
+    25: { title: 'Boarding Pass · CQ-0929', quote: 'Gate is now open. Destination: a 3D interactive study packed with curious experiments.' },
+    26: { title: 'Old Library Borrow Card', quote: 'Every line of code read and every dog-eared page leaves its red ink stamp on this card.' },
+    27: { title: 'Green Terminal · ROOT', quote: '$ whoami -> A software engineering student still chatting with the terminal past midnight.' },
+    28: { title: 'Neon Pulse · Signal Drift', quote: 'Step off the beaten track once in a while and find something fresh between cyan and magenta.' },
+    29: { title: 'Watercolor Dusk · Dongguan', quote: 'Looked up walking back to the dorm — peach orange and twilight violet bled into a watercolor sky.' },
+    30: { title: 'Holo SSR · Prism Study', quote: 'A kaleidoscope refracting every possibility — congrats on pulling the rarest holographic edition.' },
+    31: { title: 'Ink Mountains · Negative Space', quote: 'Code is like ink-wash painting: the hardest part is never the bold stroke, but knowing what to leave blank.' },
+    32: { title: 'Rice Paper · Bamboo Wind', quote: 'Evening wind brushes the bamboo outside, and the architecture on the desk settles into calm.' },
+    33: { title: 'Rose Window · Chapel of Light', quote: 'Slicing each sunbeam into jewel tones — code can be just as symmetrical and luminous.' },
+    34: { title: 'Stained Glass · Prism Pane', quote: 'Red, yellow, blue, and green framed in dark lead — the moment sunlight hits, the whole pane wakes up.' },
+    35: { title: 'Pop Comic · SHIP IT!', quote: 'When lightning strikes, do not hesitate — build it, run it, and SHIP IT!' },
+    36: { title: 'Pop Art · Quad Lens', quote: 'Printing the same Polaroid in four bold colorways — a nod to the electric spirit of Factory pop art.' },
+    37: { title: 'Contour Map · Idea Altitude', quote: 'Every closed contour line marks the footsteps climbed from base camp up to version 1.0.' },
+    38: { title: 'Nautical Chart · Course', quote: 'Sailing along latitude and longitude into uncharted tech waters, compass locked onto curiosity.' },
+    39: { title: 'C-90 Cassette · SIDE A', quote: 'Recording 2026’s late-night playlist onto a C-90: Side A for shipping code, Side B for daydreaming.' },
+    40: { title: 'Midnight Radio · VU Meter', quote: 'The needle sways gently around -3dB — the most comfortable soundtrack for a quiet night.' },
+    41: { title: 'Ginkgo · Pressed Bookmark', quote: 'Press a golden autumn leaf inside an algorithms book; open it next year and it still smells like sun.' },
+    42: { title: 'Fern Plate · Natural History', quote: 'Nature writes the most elegant fractal recursion — a single fern frond holds an entire forest.' },
+    43: { title: '1984 Desktop · HELLO', quote: 'Just black and white — two pixel values were enough to build a personal computer people fell in love with.' },
+    44: { title: 'Floppy Archive · 1.44MB', quote: 'Once upon a time, 1.44MB held a whole world. We still miss that lightweight restraint.' },
+    45: { title: 'Art Deco · Golden Age', quote: 'Symmetrical gold geometry and sunburst lines turn the midnight study into an opera house.' },
+    46: { title: 'Jazz Nocturne · 1929', quote: 'Late-night saxophone and upright bass — the perfect mood to refactor an old API until it sings.' },
+    47: { title: 'Risograph · 2-Ink Print', quote: 'Fluorescent coral and cobalt blue slightly off-register — imperfect handmade overprint has the warmest soul.' },
+    48: { title: 'Obsidian Silver · Master Key', quote: 'Liquid silver meets obsidian — reserved for the curious visitor who explored every corner of this study.' }
+  };
+
+  function isLangEn() {
+    return document.documentElement.getAttribute('data-lang') === 'en';
+  }
+  function pcText(pc) {
+    if (isLangEn() && POSTCARD_EN[pc.id]) return POSTCARD_EN[pc.id];
+    return { title: pc.title, quote: pc.quote };
+  }
+
   const PC_SEEN_KEY = 'study_postcards_seen_v2';
+
+  function openPostcardAlbum() {
+    let modal = document.getElementById('pc-album-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'pc-album-modal';
+      modal.className = 'pc-album-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.innerHTML = `<div class="pc-album-dialog"><div class="pc-album-head"><div class="pc-album-title"><h3 id="pc-alb-h"></h3><div class="pc-album-sub" id="pc-alb-sub"></div><div class="pc-album-bar"><i id="pc-alb-bar"></i></div></div><div class="pc-album-actions"><button type="button" class="pc-album-tab active" data-filter="all"></button><button type="button" class="pc-album-tab" data-filter="seen"></button><button type="button" class="pc-album-tab" data-filter="rare"></button><button type="button" class="pc-album-close" id="pc-alb-x" aria-label="Close">×</button></div></div><div class="pc-album-grid" id="pc-alb-grid"></div></div>`;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      modal.querySelector('#pc-alb-x')?.addEventListener('click', () => modal.classList.remove('open'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) modal.classList.remove('open'); });
+      modal.querySelectorAll('.pc-album-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modal.querySelectorAll('.pc-album-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAlbumGrid(btn.dataset.filter || 'all');
+        });
+      });
+    }
+
+    function renderAlbumGrid(filter) {
+      const en = isLangEn();
+      const seen = getSeenPostcards();
+      const pct = Math.round((seen.size / POSTCARD_POOL.length) * 100);
+      modal.querySelector('#pc-alb-h').textContent = en ? 'Postcard Collector Album' : '书房明信片收集册';
+      modal.querySelector('#pc-alb-sub').textContent = en
+        ? `COLLECTED ${String(seen.size).padStart(2, '0')} / ${POSTCARD_POOL.length} (${pct}%) · 16 ART STYLES`
+        : `已收集 ${String(seen.size).padStart(2, '0')} / ${POSTCARD_POOL.length} 款（${pct}%）· 16 大艺术风格`;
+      modal.querySelector('#pc-alb-bar').style.width = pct + '%';
+      const tabs = modal.querySelectorAll('.pc-album-tab');
+      if (tabs[0]) tabs[0].textContent = en ? `All (${POSTCARD_POOL.length})` : `全部 (${POSTCARD_POOL.length})`;
+      if (tabs[1]) tabs[1].textContent = en ? `Collected (${seen.size})` : `已收集 (${seen.size})`;
+      if (tabs[2]) tabs[2].textContent = en ? 'Rare SSR (4)' : '稀有典藏 (4)';
+
+      let list = POSTCARD_POOL;
+      if (filter === 'seen') list = POSTCARD_POOL.filter((p) => seen.has(p.id));
+      else if (filter === 'rare') list = POSTCARD_POOL.filter((p) => p.rare);
+
+      const grid = modal.querySelector('#pc-alb-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 16px;opacity:.65;font-size:13.5px;">${en ? 'No postcards collected yet — press the Polaroid shutter to pull your first one!' : '还没有收集到明信片，快去按下拍立得快门抽第一张吧！'}</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((pc) => {
+        const unlocked = seen.has(pc.id);
+        const txt = pcText(pc);
+        const ed = `#${String(pc.id).padStart(2, '0')}`;
+        const rareBadge = pc.rare ? `<span class="pc-album-badge">${pc.holo ? '★ HOLO' : (pc.silver ? '★ SILVER' : '★ GOLD')}</span>` : '';
+        return `<div class="pc-album-item ${unlocked ? 'unlocked' : 'locked'}${pc.rare ? ' is-rare' : ''}" data-pc-id="${pc.id}">
+          <div class="pc-album-art" style="--p-c1:${pc.c1};--p-c2:${pc.c2};">
+            ${pc.art}
+            ${rareBadge}
+            ${unlocked ? '' : `<div class="pc-album-lock"><span>${ed}</span><span>${en ? 'LOCKED' : '未解锁'}</span></div>`}
+          </div>
+          <div class="pc-album-meta">
+            <span class="pc-album-name" title="${unlocked ? txt.title : ''}">${unlocked ? txt.title : (en ? 'Unknown Edition' : '待抽取款式')}</span>
+            <span class="pc-album-ed">${ed}</span>
+          </div>
+          ${unlocked ? `<button type="button" class="pc-album-dl" data-alb-dl="${pc.id}">${en ? 'Save HD PNG ↓' : '保存高清 PNG ↓'}</button>` : ''}
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-alb-dl]').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pc = POSTCARD_POOL.find((x) => x.id === Number(b.dataset.albDl));
+          if (pc) downloadPostcardPNG(pc);
+        });
+      });
+    }
+
+    const activeTab = modal.querySelector('.pc-album-tab.active');
+    renderAlbumGrid(activeTab ? activeTab.dataset.filter : 'all');
+    requestAnimationFrame(() => modal.classList.add('open'));
+  }
+
   function getSeenPostcards() {
     try {
       const arr = JSON.parse(localStorage.getItem(PC_SEEN_KEY) || '[]');
@@ -1102,19 +1241,22 @@
       ctx.fillText(`${PC_DATE} · ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`, px + pw - 44, py + 68);
       ctx.textAlign = 'left';
 
+      const txt = pcText(pc);
+      const en = isLangEn();
       // 画幅内大标题与寄语
       ctx.fillStyle = isLight ? '#241d17' : '#fff8ea';
-      ctx.font = '700 56px Georgia, serif';
-      ctx.fillText(pc.title, px + 44, py + ph - 114);
-      ctx.font = '400 28px sans-serif';
+      ctx.font = en ? '700 44px Georgia, serif' : '700 56px Georgia, serif';
+      ctx.fillText(txt.title, px + 44, py + ph - 114);
+      ctx.font = en ? '400 23px sans-serif' : '400 28px sans-serif';
       ctx.fillStyle = isLight ? 'rgba(36,29,23,0.84)' : 'rgba(255,244,224,0.88)';
-      ctx.fillText(pc.quote.slice(0, 24), px + 44, py + ph - 62);
-      if (pc.quote.length > 24) ctx.fillText(pc.quote.slice(24), px + 44, py + ph - 26);
+      const lineCut = en ? 48 : 24;
+      ctx.fillText(txt.quote.slice(0, lineCut), px + 44, py + ph - 62);
+      if (txt.quote.length > lineCut) ctx.fillText(txt.quote.slice(lineCut, lineCut * 2), px + 44, py + ph - 26);
 
       // 底部拍立得白边手写签名 + 邮戳
       ctx.fillStyle = '#26201a';
       ctx.font = '700 36px Georgia, serif';
-      ctx.fillText(`ChenQiyue 的书房 · 第 ${getVisitorNoGlobal()} 位访客`, 56, 1028);
+      ctx.fillText(en ? `ChenQiyue's Study · Visitor #${getVisitorNoGlobal()}` : `ChenQiyue 的书房 · 第 ${getVisitorNoGlobal()} 位访客`, 56, 1028);
       ctx.fillStyle = isRare ? '#9a6914' : '#8c4a27';
       ctx.font = '600 22px monospace';
       ctx.fillText(`${isRare ? '★ LIMITED GOLD FOIL · ' : ''}POSTMARK · DONGGUAN 23.02°N · chenqiyue.cn`, 56, 1084);
@@ -1139,10 +1281,14 @@
   }
 
   function buildPostcardHTML(pc, withDevBadge) {
+    const en = isLangEn();
+    const txt = pcText(pc);
     const edStr = `ED.${String(pc.id).padStart(2, '0')}/${POSTCARD_POOL.length}`;
     const stampLines = (pc.stamp || 'STUDY\n2026').replace('\n', '<br>');
     const stCls = pc.style ? ` st-${pc.style}` : '';
-    const rareLabel = pc.holo ? '★全息' : (pc.silver ? '★银箔' : '★典藏');
+    const rareLabel = en
+      ? (pc.holo ? '★HOLO' : (pc.silver ? '★SILVER' : '★GOLD'))
+      : (pc.holo ? '★全息' : (pc.silver ? '★银箔' : '★典藏'));
     const rareBack = pc.holo ? ' · ★ HOLO SSR' : (pc.silver ? ' · ★ SILVER SSR' : ' · ★ LIMITED');
     return `
       <div class="p-shot-inner">
@@ -1151,12 +1297,12 @@
             ${pc.art}
             <div class="pw-frame" aria-hidden="true"></div>
             <div class="pw-top"><span>${pc.tag}</span><span>${PC_DATE}</span></div>
-            <div class="pw-bot"><h4>${pc.title}</h4><div class="pw-desc">${pc.quote}</div></div>
-            ${withDevBadge ? '<div class="p-dev-badge">显影中 · 晃动加速</div>' : ''}
+            <div class="pw-bot"><h4>${txt.title}</h4><div class="pw-desc">${txt.quote}</div></div>
+            ${withDevBadge ? `<div class="p-dev-badge">${en ? 'Developing · Shake' : '显影中 · 晃动加速'}</div>` : ''}
           </div>
           <div class="p-chin">
-            <div class="p-chin-l"><b>${pc.title}</b>${pc.rare ? `<span class="p-rare-tag">${rareLabel}</span>` : ''}</div>
-            <button type="button" class="p-flip-btn" data-flip="1">↻ 翻面</button>
+            <div class="p-chin-l"><b>${txt.title}</b>${pc.rare ? `<span class="p-rare-tag">${rareLabel}</span>` : ''}</div>
+            <button type="button" class="p-flip-btn" data-flip="1">${en ? '↻ Flip' : '↻ 翻面'}</button>
           </div>
         </div>
         <div class="p-face p-back">
@@ -1164,11 +1310,11 @@
             <div class="pc-postmark">POSTCARD · DONGGUAN<br>${PC_DATE} ${PC_TIME}<br><span class="pc-edition">${edStr}${pc.rare ? rareBack : ''}</span></div>
             <div class="pc-stamp">${stampLines}</div>
           </div>
-          <div class="pc-msg">「${pc.quote}」</div>
-          <div class="pc-meta">TO: 第 ${getVisitorNoGlobal()} 位来访的朋友<br>FROM: ChenQiyue 的书房</div>
+          <div class="pc-msg">${en ? `“${txt.quote}”` : `「${txt.quote}」`}</div>
+          <div class="pc-meta">${en ? `TO: Visitor #${getVisitorNoGlobal()}<br>FROM: ChenQiyue's Study` : `TO: 第 ${getVisitorNoGlobal()} 位来访的朋友<br>FROM: ChenQiyue 的书房`}</div>
           <div class="pb-foot">
-            <button type="button" class="p-save-btn" data-save="1">保存 PNG ↓</button>
-            <button type="button" class="p-flip-btn" data-flip="1">↻ 正面</button>
+            <button type="button" class="p-save-btn" data-save="1">${en ? 'Save PNG ↓' : '保存 PNG ↓'}</button>
+            <button type="button" class="p-flip-btn" data-flip="1">${en ? '↻ Front' : '↻ 正面'}</button>
           </div>
         </div>
       </div>
@@ -1181,11 +1327,12 @@
     if (pm) {
       let mPack = drawRandomPack([]);
       let mIdx = 0;
-      pm.innerHTML = `<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">随机拍一张明信片</button></div><div class="p-film-meta">PACK <b id="m-pack-cnt">00</b> / 0${PACK_SIZE} · 已收集 <b id="m-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款</div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>每盒随机装入 ${PACK_SIZE} 张（共 ${POSTCARD_POOL.length} 款含烫金典藏）</span></div></div></div>`;
+      pm.innerHTML = `<div class="polaroid-studio"><div class="polaroid-cam-col"><div class="polaroid-cam-box"><img src="assets/polaroid/p_22.webp" alt="复古拍立得相机"></div><div class="polaroid-controls"><button type="button" class="p-btn primary" id="m-shoot">随机拍一张明信片</button></div><div class="p-film-meta">PACK <b id="m-pack-cnt">00</b> / 0${PACK_SIZE} · <button type="button" class="p-album-trigger" id="m-album-btn">已收集 <b id="m-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款 ↗</button></div></div><div class="polaroid-desk" id="m-desk"><div class="polaroid-desk-empty"><span>每盒随机装入 ${PACK_SIZE} 张（共 ${POSTCARD_POOL.length} 款含烫金典藏）</span></div></div></div>`;
       const mDesk = pm.querySelector('#m-desk');
       const mBtn = pm.querySelector('#m-shoot');
       const mPackCnt = pm.querySelector('#m-pack-cnt');
       const mSeenCnt = pm.querySelector('#m-seen-cnt');
+      pm.querySelector('#m-album-btn')?.addEventListener('click', openPostcardAlbum);
       mBtn?.addEventListener('click', () => {
         if (mIdx >= mPack.length) {
           mDesk.querySelectorAll('.p-shot').forEach((x) => x.remove());
@@ -1696,7 +1843,7 @@
                   <button type="button" class="p-btn primary" id="p-shoot-btn">随机拍一张明信片</button>
                   <button type="button" class="p-btn ghost" id="p-burst-btn">全部连拍</button>
                 </div>
-                <div class="p-film-meta">PACK <b id="p-film-cnt">00</b> / 0${PACK_SIZE} · 已收集 <b id="p-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款 · 晃动显影 · 翻面存 PNG</div>
+                <div class="p-film-meta">PACK <b id="p-film-cnt">00</b> / 0${PACK_SIZE} · <button type="button" class="p-album-trigger" id="p-album-btn">已收集 <b id="p-seen-cnt">${String(getSeenPostcards().size).padStart(2, '0')}</b> / ${POSTCARD_POOL.length} 款 ↗</button> · 晃动显影 · 翻面存 PNG</div>
               </div>
               <div class="polaroid-desk" id="polaroid-desk">
                 <div class="polaroid-desk-empty">
@@ -1712,6 +1859,7 @@
             const desk = studio.querySelector('#polaroid-desk');
             const cntEl = studio.querySelector('#p-film-cnt');
             const seenEl = studio.querySelector('#p-seen-cnt');
+            studio.querySelector('#p-album-btn')?.addEventListener('click', openPostcardAlbum);
             const shootBtn = studio.querySelector('#p-shoot-btn');
             const burstBtn = studio.querySelector('#p-burst-btn');
             const hitBtn = studio.querySelector('#polaroid-shutter-hit');
