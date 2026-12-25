@@ -32,8 +32,15 @@ async function fetchGithubStats(user) {
   try {
     const headers = { 'User-Agent': 'site-pulse-bot', 'Accept': 'application/vnd.github+json' };
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-    const res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, { headers });
-    if (!res.ok) return null;
+    let res = null;
+    for (let a = 0; a < 3; a++) {
+      try {
+        res = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, { headers, signal: AbortSignal.timeout(15000) });
+        if (res.ok || (res.status !== 403 && res.status !== 429 && res.status < 500)) break;
+      } catch {}
+      if (a < 2) await new Promise((r) => setTimeout(r, (a + 1) * 8000));
+    }
+    if (!res || !res.ok) return null;
     const repos = await res.json();
     const own = repos.filter((r) => !r.fork);
     const stars = own.reduce((s, r) => s + (r.stargazers_count || 0), 0);
