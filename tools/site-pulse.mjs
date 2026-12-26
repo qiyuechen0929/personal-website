@@ -50,15 +50,17 @@ async function fetchGithubStats(user) {
   }
 }
 
-function beijingDate() {
-  const d = new Date(Date.now() + 8 * 3600 * 1000);
+// 贡献图按 UTC 日期归桶：记录日期键必须用 UTC 日期，避免北京时间凌晨的提交算到前一天、却又把当天标记成已记录
+function pulseDate() {
+  const d = new Date();
+  const bj = new Date(d.getTime() + 8 * 3600 * 1000);
   return {
     date: d.toISOString().slice(0, 10),
-    time: d.toISOString().slice(0, 19).replace('T', ' ') + ' +08:00'
+    time: bj.toISOString().slice(0, 19).replace('T', ' ') + ' +08:00'
   };
 }
 
-const now = beijingDate();
+const now = pulseDate();
 const checks = [];
 for (const t of TARGETS) {
   const r = await probe(t.url);
