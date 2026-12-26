@@ -5,10 +5,11 @@ name: 每日站点运行脉搏
 
 on:
   schedule:
-    # 避开 UTC 00:00 全球整点/半点高峰，设置 3 个非整点错峰时段三重兜底（均落在同一 UTC 与北京时间日期内）
+    # 避开 UTC 00:00 全球整点/半点高峰，错峰 4 次兜底；贡献按 UTC 日期统计，日期键同样用 UTC 日期
     - cron: '17 1 * * *'   # UTC 01:17 = 北京时间 09:17
     - cron: '37 6 * * *'   # UTC 06:37 = 北京时间 14:37
     - cron: '43 11 * * *'  # UTC 11:43 = 北京时间 19:43
+    - cron: '23 17 * * *'  # UTC 17:23 = 北京时间次日 01:23（UTC 当日兜底）
   workflow_dispatch:
     inputs:
       force:
@@ -53,7 +54,7 @@ jobs:
           fi
           git config user.name  "qiyuechen0929"
           git config user.email "qiyuechen0929@users.noreply.github.com"
-          DATE=$(TZ='Asia/Shanghai' date +%F)
+          DATE=$(date -u +%F)
           git commit -m "chore(pulse): daily site health check ($DATE)"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
